@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCYhXmcP7xSyGd5RFe15YJOg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">パソコン博士TAIKI</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="ItYh94vpQBE"><summary><span class="title">【1本で全てわかる】ローカルAI完全ガイド！メリット・デメリットから導入・活用まで徹底解説【ASUS Agent Computer】</span><span class="core">공개된 AI 모델을 GPU가 달린 내 컴퓨터에 설치하면 월 요금과 사용 한도 없이, 데이터를 밖으로 보내지 않고 AI를 쓸 수 있으며, MCP를 붙이면 파일 작업, 웹 검색, 음성 받아쓰기까지 시킬 수 있다. 다만 성능은 최신 클라우드 AI보다 뒤처지고 GPU 메모리(VRAM)가 쓸 수 있는 모델의 수준을 정하므로, 개인정보 처리처럼 로컬이어야 할 일은 로컬에, 똑똑한 두뇌가 필요한 일은 클라우드에 맡기는 것이 좋다. 영상은 ASUS의 장비를 빌려 협업으로 제작됐고 ASUS 제품 소개가 포함돼 있다.</span><span class="meta">2026-12-11 · 37분 12초</span><button type="button" class="star" data-star="ItYh94vpQBE" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>공개된 AI 모델을 GPU가 달린 내 컴퓨터에 설치하면 월 요금과 사용 한도 없이, 데이터를 밖으로 보내지 않고 AI를 쓸 수 있으며, MCP를 붙이면 파일 작업, 웹 검색, 음성 받아쓰기까지 시킬 수 있다. 다만 성능은 최신 클라우드 AI보다 뒤처지고 GPU 메모리(VRAM)가 쓸 수 있는 모델의 수준을 정하므로, 개인정보 처리처럼 로컬이어야 할 일은 로컬에, 똑똑한 두뇌가 필요한 일은 클라우드에 맡기는 것이 좋다. 영상은 ASUS의 장비를 빌려 협업으로 제작됐고 ASUS 제품 소개가 포함돼 있다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 로컬 AI란 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=95s">01:35</a>)</h3>
+<ul>
+<li>로컬 LLM, 오픈 웨이트 AI라고도 부른다. 무료로 내려받은 AI를 GPU가 있는 컴퓨터에 설치하면 그 컴퓨터가 AI 서버가 된다.</li>
+<li>진행자는 평소 통합 메모리 방식을 쓰며, 이번에는 ASUS의 PC와 GPU를 빌려 GPU 방식을 시험한다.</li>
+</ul>
+<h3>2. 장점 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=95s">01:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=421s">07:01</a>)</h3>
+<ul>
+<li>요금: 클라우드 AI는 월 이용료가 들지만 로컬 AI는 요금과 사용 한도가 없다.</li>
+<li>제한: 안전 제한이 느슨하거나 없는 모델이 있어, 자사 시스템의 취약점 점검처럼 클라우드 AI가 거절하는 일에 쓸 수 있다. 악용도 늘고 있어 단점이기도 하다.</li>
+<li>개인정보(가장 큰 장점): 데이터가 밖으로 나가지 않고 인터넷을 끊어도 돌아간다.</li>
+<li>회의록과 통화 녹음을 받아쓰고 요약해 누가 언제 어떤 대화를 했는지 찾는 시스템을 만들 수 있다.</li>
+<li>GPU 방식은 AI 영상도 콘텐츠 제한 없이 무제한 만들 수 있다.</li>
+</ul>
+<h3>3. 단점 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=422s">07:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=574s">09:34</a>)</h3>
+<ul>
+<li>최신 클라우드 AI보다 약 4~6개월 뒤처진 수준이라고 한다. 로컬 AI의 성능도 계속 올라간다.</li>
+<li>고성능 컴퓨터가 필요하고 일반 사무용 컴퓨터로는 돌아가지 않는다.</li>
+<li>AI는 일반 메모리가 아니라 GPU의 VRAM에서 돌아가므로, VRAM 용량이 쓸 수 있는 모델의 크기를 정한다.</li>
+</ul>
+<h3>4. 사용 장비 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=578s">09:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=657s">10:57</a>)</h3>
+<ul>
+<li>RTX 5090(32GB)을 사용한다. 함께 빌린 RTX 5070 Ti(16GB)는 이번에 비교하지 않는다.</li>
+<li>24시간 돌릴 수 있게 냉각을 중시한 큰 PC지만, 로컬 AI에 꼭 이만한 크기가 필요한 것은 아니다.</li>
+</ul>
+<h3>5. LM Studio 설치와 모델 고르기 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=661s">11:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=930s">15:30</a>)</h3>
+<ul>
+<li>LM Studio와 Node.js를 설치한다. 주로 쓰는 메뉴는 Chat과 Model Search다.</li>
+<li>모델 아이콘은 이미지 인식, 도구(에이전트), 생각 기능을 뜻하며 셋 다 있는 모델을 추천한다.</li>
+<li>B는 10억 단위의 모델 크기다. Gemma 4 압축판(QAT)은 12B 7.15GB, 26B 15.63GB, 31B 18.85GB다.</li>
+<li>&quot;Full GPU Offload Possible&quot; 표시가 있는 모델만 쓴다. 용량을 넘는 모델은 제대로 돌아가지 않는다.</li>
+</ul>
+<h3>6. 메모리 여유와 공식 모델 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=934s">15:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1056s">17:36</a>)</h3>
+<ul>
+<li>모델 외에 대화 공간(컨텍스트)과 다른 앱도 메모리를 쓰므로 여유 있는 크기를 고른다.</li>
+<li>익숙해질 때까지는 공식 표시가 있는 모델만 받는다.</li>
+<li>개조 모델은 정확도가 떨어지거나 검열이 제거돼 있을 수 있고, 제작자에게 악의가 있으면 컴퓨터에 문제를 일으킬 가능성도 있다.</li>
+</ul>
+<h3>7. 실행과 속도 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1056s">17:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1234s">20:34</a>)</h3>
+<ul>
+<li>GPU Offload는 최대로 둔다. 컨텍스트를 늘리면 18GB 모델이 21GB를 쓰고, 45GB까지 올라가면 쓸 수 없다.</li>
+<li>Gemma 4 31B가 초당 56~59토큰, 응답 시작 0.13~0.17초로 답한다.</li>
+<li>진행자의 통합 메모리 환경보다 1.5~2배 빠르게 느껴진다고 한다.</li>
+</ul>
+<h3>8. 시스템 프롬프트와 MCP (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1234s">20:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1540s">25:40</a>)</h3>
+<ul>
+<li>시스템 프롬프트에 &quot;프로 소설가&quot; 같은 역할을 적고 프리셋으로 저장해 골라 쓸 수 있다.</li>
+<li>기본 상태의 로컬 AI는 채팅만 되고 파일에 접근하지 못한다.</li>
+<li>mcp.json에 코드를 넣어 지정 폴더 접근 권한을 주면, 폴더 확인과 텍스트 파일 작성이 된다. 도구 사용 전에 허용 여부를 묻고, 확인을 생략하게 설정할 수도 있다.</li>
+</ul>
+<h3>9. 클라우드 AI로 도구 만들기와 웹 검색 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1544s">25:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1756s">29:16</a>)</h3>
+<ul>
+<li>MCP 코드는 직접 쓸 필요 없이 Claude Code나 Codex에게 만들게 한다. 똑똑한 클라우드 AI로 로컬 AI의 능력을 먼저 키우는 것이 첫 단계다.</li>
+<li>로컬 AI는 인터넷에 접속하지 못하고 지식 컷오프가 있지만, 웹 MCP를 붙이면 최신 뉴스를 가져온다.</li>
+<li>보안 점검에도 응용할 수 있으나 전문가에게 맡기는 편이 좋다고 말한다.</li>
+</ul>
+<h3>10. 음성 받아쓰기와 통화 분석 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1761s">29:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1943s">32:23</a>)</h3>
+<ul>
+<li>Whisper MCP를 추가해 녹음 파일을 거의 정확하게 받아쓰고 텍스트 파일로 저장한다.</li>
+<li>쌓이는 녹음을 주기적으로 받아써 데이터베이스로 만드는 자동화 프로그램도 Claude Code나 Codex로 만들 수 있다.</li>
+<li>비싼 상용 제품과 달리 직접 만들면 컴퓨터값만 든다.</li>
+</ul>
+<h3>11. 파일 분류와 성능 한계 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=1943s">32:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=2090s">34:50</a>)</h3>
+<ul>
+<li>뒤섞인 음성, 이미지, 영상 파일을 종류별 폴더로 옮긴다. 결과는 맞지만 하나씩 처리해 오래 걸리며, 진행자는 50점 정도로 평가한다.</li>
+<li>모델 크기에 따라 결과가 크게 달라지므로 메모리 용량이 중요하다.</li>
+<li>특별한 목적이 없으면 일상이 크게 편해지지는 않는다. 개인정보 관리, 보안 진단, AI 영상 제작이 필요하면 설치할 가치가 있다.</li>
+</ul>
+<h3>12. ASUS 제품 소개와 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=2090s">34:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ItYh94vpQBE&amp;t=2216s">36:56</a>)</h3>
+<ul>
+<li>사용한 메인보드(ProArt Z890-CREATOR WIFI)와 ASUS 부품으로 조립한 완성품 PC(Powered by ASUS)를 소개한다.</li>
+<li>에이전트 컴퓨터 제품군에는 GPU 여러 장을 꽂는 기업용과 최대 784GB 메모리의 책상용 AI 슈퍼컴퓨터가 있다.</li>
+</ul>
+</article></details><!--77b78ef38cb04392b9535d117c2855d897952fa3--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

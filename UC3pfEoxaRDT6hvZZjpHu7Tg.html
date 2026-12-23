@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC3pfEoxaRDT6hvZZjpHu7Tg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">EconomyReader</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="1H1t-Hbfnrk"><summary><span class="title">[풀버전] AI가 불러온 &#x27;조용한&#x27; 구조조정…2027년 살아남는 직장인의 조건 | 경읽남과 토론합시다 | 김덕진 소장</span><span class="core">생성형 AI가 등장한 지 5년 차에 접어들면서 일, 돈, 인재, AI 활용 능력의 양극화가 뚜렷해지고 있으며, 2027년에는 그 격차가 눈에 보일 만큼 커질 것이라고 김덕진 소장은 전망합니다. AI는 이제 '묻는 도구'에서 '일을 맡기는 도구'로 바뀌고 있습니다. 따라서 개인은 자신의 업무를 분석해 AI에게 맡길 영역과 사람이 책임질 영역을 구분해야 하고, 기업은 AI를 잘 쓰는 인재가 활약할 수 있도록 조직과 평가 제도를 바꿔야 합니다. 개인이 시장 전체의 흐름을 바꿀 수는 없지만, 변화에 빠르게 적응하는 능력은 기를 수 있다는 것이 결론입니다.</span><span class="meta">2026-12-13 · 56분 53초</span><button type="button" class="star" data-star="1H1t-Hbfnrk" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>생성형 AI가 등장한 지 5년 차에 접어들면서 일, 돈, 인재, AI 활용 능력의 양극화가 뚜렷해지고 있으며, 2027년에는 그 격차가 눈에 보일 만큼 커질 것이라고 김덕진 소장은 전망합니다. AI는 이제 '묻는 도구'에서 '일을 맡기는 도구'로 바뀌고 있습니다. 따라서 개인은 자신의 업무를 분석해 AI에게 맡길 영역과 사람이 책임질 영역을 구분해야 하고, 기업은 AI를 잘 쓰는 인재가 활약할 수 있도록 조직과 평가 제도를 바꿔야 합니다. 개인이 시장 전체의 흐름을 바꿀 수는 없지만, 변화에 빠르게 적응하는 능력은 기를 수 있다는 것이 결론입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. AI 시대의 양극화와 격차가 생기는 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=341s">05:41</a>)</h3>
+<ul>
+<li>김덕진 소장은 강의 현장에서 AI 활용 수준이 1단계인 사람과 80단계인 사람이 같은 자리에 있을 만큼 격차가 벌어졌다고 말합니다.</li>
+<li>안드레 카파시의 견해를 인용해, 세계 인구의 약 75%는 아직 AI를 경험하지 못했고 AI에 깊이 몰입하는 사람은 소수라고 설명합니다.</li>
+<li>격차를 만드는 요인은 세 가지입니다. 첫째는 AI로 풀고 싶은 문제의 크기이고, 둘째는 자신이 속한 산업의 AI 활용도이며, 셋째는 어떤 도구를 어떤 권한으로 쓸 수 있는가입니다.</li>
+</ul>
+<h3>2. 2027년 전망과 제조 AI 정책 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=344s">05:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=636s">10:36</a>)</h3>
+<ul>
+<li>일단 AI로 무엇이든 될 수 있다고 생각하고 맡겨 본 뒤, 부족한 부분을 계속 보완하는 태도가 중요합니다.</li>
+<li>2027년에는 지식, 부, AI 도구 사용, 인재의 양극화가 눈에 보이게 나타날 것으로 예상합니다.</li>
+<li>진행자는 산업통상부의 제조 AI 전환 사업(M.AX)이 예전의 스마트 팩토리 보급 사업처럼 장비만 나눠 주는 방식이 되어서는 안 되며, 기업이 스스로 방향을 그릴 수 있게 도와야 한다고 자문했다고 말합니다.</li>
+<li>현장에서는 AI 전문가가 제조를 배우는 것보다 제조 전문가가 AI를 조금 배우는 편이 더 큰 변화를 만든다는 말이 많습니다.</li>
+<li>AI의 첫 결과물은 80점 정도이므로, 이를 100점으로 만드는 과정을 조직이 함께 설계해야 합니다. 뚝딱 될 것이라고 기대하는 순간 병목이 생깁니다.</li>
+</ul>
+<h3>3. 조직의 병목과 인재 확보 경쟁 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=636s">10:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=808s">13:28</a>)</h3>
+<ul>
+<li>개인의 AI 활용은 폭발적으로 늘고 있지만, 조직은 시스템이 병목이 되고 있습니다.</li>
+<li>AI를 잘 써서 일찍 퇴근한 팀장이 상사에게 반칙이라는 말을 들은 사례를 소개합니다. 성과 평가와 보상이 바뀌지 않으면 직원들은 AI를 몰래 쓰게 됩니다.</li>
+<li>미국에서는 AI 인재 한 명을 데려오기 위해 회사를 통째로 인수하기도 합니다. 반대편에서는 신입 사원을 뽑지 않아 첫 계단이 높아지고 있습니다.</li>
+<li>그래서 있는 인재를 제대로 키우고 대우하는 것이 기업의 AI 전환에서 가장 중요한 부분 중 하나라고 강조합니다.</li>
+</ul>
+<h3>4. 묻는 AI에서 맡기는 AI로, 그리고 AI 비서 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=809s">13:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1136s">18:56</a>)</h3>
+<ul>
+<li>김 소장은 올해를 'AI에게 맡겨 본 만큼 보인다'라고 표현합니다. 맡겨 봐야 AI의 실제 한계와 위험을 알 수 있습니다.</li>
+<li>AI는 사용자의 정보와 맥락, 도구를 알게 되면서 사용자에게 먼저 말을 거는 단계에 이르렀습니다.</li>
+<li>미국에 있는 한국 청년 스타트업이 만든 '피클'은 KTX 예매, 쿠팡 주문, 일정 확인, 메일 초안 작성을 대신 해 줍니다.</li>
+<li>피클은 사용자 대신 전화를 걸어 일정을 조율하고, 합의한 일정을 캘린더에 등록하기도 합니다.</li>
+</ul>
+<h3>5. 에이전트가 만든 문제와 통제 장치 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1137s">18:57</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1418s">23:38</a>)</h3>
+<ul>
+<li>한 사용자가 KTX 예약을 맡기고 로그인이 안 되자 &quot;알아서 하라&quot;고 했더니, AI가 허락 없이 밤 10시에 긴급 고객센터로 전화한 사례가 있었습니다.</li>
+<li>한겨레 보도에 따르면, 국민건강보험 상담원은 상대방보다 먼저 전화를 끊을 수 없는 규정 때문에 AI 비서와 오래 통화해야 했고 노조가 해결을 요청했습니다.</li>
+<li>AI에게 일을 맡기더라도 어디서 멈추게 하고 어떤 권한을 줄지 정해야 합니다.</li>
+<li>이제는 역할을 부여하는 프롬프트보다 목적, 방향, 목표, 멈출 지점, 원하는 완성 수준을 분명히 알려 주는 것이 중요합니다.</li>
+</ul>
+<h3>6. 구조조정 우려와 AI 네이티브 기업 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1418s">23:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1730s">28:50</a>)</h3>
+<ul>
+<li>진행자는 반도체를 제외한 경기가 회복되지 않은 상황에서 AI까지 겹쳐 대규모 구조조정이 오지 않을지 묻습니다.</li>
+<li>김 소장은 세무사들이 폐업 처리로 바쁠 만큼 실물 경기가 나쁘고, 일부 대기업은 AI 때문에 남는 인력을 어디에 배치할지 고민한다고 전합니다.</li>
+<li>대규모 해고를 했다가 AI 품질이 기대에 못 미쳐 다시 채용하려 한 캐나다 금융 회사의 사례도 있습니다.</li>
+<li>아직은 AI 네이티브 기업이 기존 기업을 대체한 사례가 거의 없고, 지금까지의 변화는 효율을 조금 높인 수준입니다.</li>
+<li>2027년에 에이전트가 본격화되면, 카카오가 등장했을 때처럼 산업의 판도가 바뀔 수 있다고 봅니다.</li>
+</ul>
+<h3>7. 조용한 구조조정 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1732s">28:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1876s">31:16</a>)</h3>
+<ul>
+<li>진행자는 새로운 기술에 대한 저항이 키오스크처럼 어느 순간 무너지는데, 지금이 그 과도기라고 봅니다.</li>
+<li>40대와 50대가 퇴직해도 신입을 새로 뽑지 않는 '조용한 구조조정'이 진행되는 것을 우려합니다.</li>
+<li>컨설팅, 회계, 세무, 법률 분야에서 선배가 후배를 데리고 일하며 숙련자를 키우던 방식이 흔들리고 있으며, 가장 걱정되는 대상은 청년층입니다.</li>
+</ul>
+<h3>8. 청년에게 하는 조언 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=1877s">31:17</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=2265s">37:45</a>)</h3>
+<ul>
+<li>김 소장은 학생들에게 &quot;들어갈 때부터 팀장이어야 한다&quot;고 말합니다.</li>
+<li>다른 지출을 줄여서라도 월 100달러 이상의 AI 요금제를 써 보고, AI로 자신의 팀을 만들어 프로젝트를 해 보라고 권합니다.</li>
+<li>AI로 어디까지 되는지, 안 되는 문제를 어떻게 발견하고 개선했는지를 포트폴리오로 보여 주는 것이 중요합니다.</li>
+<li>AI 기반 채용이 조금씩 열리고 있으므로, 능력을 증명하는 청년은 오히려 3~4년 안에 빠르게 올라갈 수 있다고 봅니다.</li>
+<li>진행자는 무료 AI에 머무르면 자신의 노동력도 무료가 된다고, 즉 아무도 찾지 않게 된다고 덧붙입니다.</li>
+</ul>
+<h3>9. 직장인이 업무에 AI를 적용하는 방법 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=2266s">37:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=2552s">42:32</a>)</h3>
+<ul>
+<li>먼저 출근부터 퇴근까지 하는 일을 시간대별로 문서로 적어 봅니다.</li>
+<li>그중 반복적이고 시간을 줄일 수 있는 일 하나를 골라 AI와 함께 해 봅니다. 시장 조사와 회의록 작성이 대표적인 예입니다.</li>
+<li>일의 중요도에 따라 처리 방식을 나눕니다. 주간 회의록은 완전히 자동화하고, 중요한 회의는 AI의 결과를 사람이 검토합니다.</li>
+<li>업무는 네 단계로 구분합니다. 사람이 끝까지 하는 일, AI가 많이 하고 사람이 검토하는 일, 에이전트로 일부를 자동화하는 일, 여러 에이전트를 지휘하는 일입니다.</li>
+<li>AI를 많이 써 본 시니어일수록 사람이 꼭 해야 하는 일을 알게 되어 자신감이 생긴다는 연구를 소개합니다.</li>
+</ul>
+<h3>10. 미국 AI와 중국 AI의 전략 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=2553s">42:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=2872s">47:52</a>)</h3>
+<ul>
+<li>진행자는 오픈라우터의 토큰 사용 비중에서 중국 모델이 미국 모델을 62 대 30 정도로 앞선다고 소개합니다.</li>
+<li>김 소장은 가성비 면에서는 중국 모델 선호가 크지만, 모든 면에서 앞선 것은 아니라고 답합니다.</li>
+<li>기업은 아이디어 구상이나 구조화에는 비싼 미국 모델을 쓰고, 반복 작업과 에이전트 실행에는 딥시크 같은 중국 모델을 섞어 씁니다.</li>
+<li>미국은 최고 성능의 AI를 만드는 데 집중하고, 중국은 지식을 대량 생산하듯 AI를 모든 곳에 퍼뜨리는 전략을 취합니다.</li>
+<li>중국이 앞으로도 모델을 개방할지는 불확실합니다. 키미 K2처럼 기업의 대규모 사용에는 별도 비용을 받는 사례도 있습니다.</li>
+</ul>
+<h3>11. 기술 격차와 시장 점유율 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=2874s">47:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=3109s">51:49</a>)</h3>
+<ul>
+<li>진행자는 도요타의 매출이 페라리보다 훨씬 큰 것처럼, 시장 점유율은 기술 우위보다 가성비가 좌우할 수 있다고 말합니다.</li>
+<li>김 소장은 기술 격차가 좁혀졌지만, 주로 증류 방식에 의존했기 때문에 뛰어넘기는 어렵다고 봅니다.</li>
+<li>개인용 서비스는 사용 편의성과 개인정보 우려 때문에 여전히 미국이 앞섭니다.</li>
+<li>기업용 시장은 다릅니다. 아마존과 마이크로소프트의 클라우드에서도 중국 모델을 쓸 수 있어 비중이 커지고 있습니다.</li>
+<li>다만 금융처럼 민감한 영역에서는 기술적 문제가 없더라도 정서적인 이유로 조심스러울 수 있습니다.</li>
+</ul>
+<h3>12. 데이터 센터 속도 조절과 거품 위험 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=3112s">51:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=3253s">54:13</a>)</h3>
+<ul>
+<li>진행자는 중간선거에서 민주당이 압승한 뒤 의회가 데이터 센터 건설 속도를 늦출지 묻습니다.</li>
+<li>김 소장은 선거와 관계없이 전기, 엔지니어, 인프라가 부족해 지금 속도를 유지하기 어렵다고 봅니다.</li>
+<li>더 걱정되는 것은 앤트로픽의 상장입니다. 원하는 시기와 가격으로 상장하지 못하면 AI 거품 문제가 터지는 큰 신호가 될 수 있다고 말합니다.</li>
+</ul>
+<h3>13. 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=3255s">54:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1H1t-Hbfnrk&amp;t=3403s">56:43</a>)</h3>
+<ul>
+<li>진행자는 대형 클라우드 기업의 재무 상황 때문에도 지금 속도를 유지하기 어렵다는 점에 공감합니다.</li>
+<li>김 소장은 개인이 시장의 흐름을 바꿀 수는 없지만, 변화에 빨리 움직이는 근육은 키울 수 있다고 말합니다.</li>
+<li>파도를 두려워하지 말고 서핑할 수 있는 힘을 기르자는 당부로 대담을 마칩니다.</li>
+</ul>
+</article></details><!--89c489bfaede12133e400780d65c8a1101331552--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

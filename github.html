@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="github"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">GitHub</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="gh-hkuds-cli-anything"><summary><span class="title">HKUDS/CLI-Anything</span><span class="core">홍콩대학교 데이터 인텔리전스 연구실(HKUDS)이 공개한 CLI-Anything은 사람용 그래픽 인터페이스(GUI) 중심으로 만들어진 기존 데스크톱 소프트웨어와 도구를 AI 에이전트가 안정적으로 다룰 수 있는 명령줄 인터페이스(CLI)로 전환하는 오픈소스 프레임워크입니다. 화면 캡처나 좌표 클릭에 의존하는 취약한 GUI 자동화 대신 실제 소프트웨어 백엔드와 직접 연동되는 구조화된 CLI를 구축하며, 이미 만들어진 도구를 설치하는 패키지 매니저 CLI-Hub와 소스 코드에서 새 CLI를 자동 생성하는 7단계 파이프라인을 함께 제공합니다. 모든 생성 도구는 --json 구조화 출력, 상태 유지형 REPL, 다층 테스트, 그리고 에이전트용 SKILL.md를 갖추어 에이전트가 GUI 없이도 실제 CAD·3D·문서·영상 산출물을 제작할 수 있도록 돕습니다.</span><span class="meta">2026-11-20 · HKUDS</span><button type="button" class="star" data-star="gh-hkuds-cli-anything" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://github.com/HKUDS/CLI-Anything">GitHub에서 보기</a></p><h2>핵심 메시지</h2>
+<p>홍콩대학교 데이터 인텔리전스 연구실(HKUDS)이 공개한 <code>CLI-Anything</code>은 사람용 그래픽 인터페이스(GUI) 중심으로 만들어진 기존 데스크톱 소프트웨어와 도구를 AI 에이전트가 안정적으로 다룰 수 있는 명령줄 인터페이스(CLI)로 전환하는 오픈소스 프레임워크입니다. 화면 캡처나 좌표 클릭에 의존하는 취약한 GUI 자동화 대신 실제 소프트웨어 백엔드와 직접 연동되는 구조화된 CLI를 구축하며, 이미 만들어진 도구를 설치하는 패키지 매니저 <code>CLI-Hub</code>와 소스 코드에서 새 CLI를 자동 생성하는 7단계 파이프라인을 함께 제공합니다. 모든 생성 도구는 <code>--json</code> 구조화 출력, 상태 유지형 REPL, 다층 테스트, 그리고 에이전트용 <code>SKILL.md</code>를 갖추어 에이전트가 GUI 없이도 실제 CAD·3D·문서·영상 산출물을 제작할 수 있도록 돕습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 프로젝트 개요와 GUI 자동화의 한계 극복</h3>
+<ul>
+<li><code>CLI-Anything</code>은 &quot;오늘의 소프트웨어는 사람을 위해 쓰이지만 내일의 사용자는 에이전트가 될 것&quot;이라는 문제의식 아래, 인간 중심의 소프트웨어를 에이전트 친화적인(agent-native) CLI 도구로 바꾸는 데 초점을 맞춥니다.</li>
+<li>기존 에이전트 환경에서는 화면 좌표 클릭 기반의 GUI 자동화가 쉽게 깨지거나, 제한적인 API와 간소화된 모조 구현이 본래 기능의 상당 부분을 잃는 문제가 있었습니다. <code>CLI-Anything</code>은 GIMP, Blender, LibreOffice, FFmpeg 같은 실제 애플리케이션 엔진을 백엔드로 직접 호출해 원본 소프트웨어의 기능을 타협 없이 제공합니다.</li>
+<li>텍스트 명령의 조합 가능성과 낮은 오버헤드, <code>--help</code> 기반의 자기 서술성, 일관되고 결정적인 실행 결과를 바탕으로 Claude Code, Codex, Cursor, OpenClaw, Pi, Antigravity 등 다양한 에이전트 환경과의 연동을 지원합니다.</li>
+</ul>
+<h3>2. 두 가지 활용 경로: CLI-Hub와 7단계 자동 생성 파이프라인</h3>
+<ul>
+<li>이미 구축된 도구를 바로 활용하려면 <code>pip install cli-anything-hub</code>로 <code>CLI-Hub</code> 패키지 매니저를 설치한 뒤 <code>cli-hub list</code>, <code>cli-hub search</code>, <code>cli-hub install &lt;이름&gt;</code> 명령으로 ready-made CLI를 관리하고 실행할 수 있습니다. 또한 <code>npx skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill -g -y</code>를 통해 에이전트가 작업에 맞는 CLI를 스스로 검색하고 설치하도록 구성할 수 있습니다.</li>
+<li>레지스트리에 없는 소프트웨어는 Claude Code, Cursor, Codex, Pi, OpenCode, Hermes, Reasonix, GitHub Copilot CLI 등에 플러그인이나 스킬을 설치한 뒤 <code>/cli-anything &lt;소프트웨어 경로 또는 저장소&gt;</code>를 실행해 새 하네스를 생성합니다.</li>
+<li>생성 에이전트는 <code>HARNESS.md</code> 표준 절차를 따라 분석(Analyze), 설계(Design), 구현(Implement), 테스트 계획 수립(Plan Tests), 테스트 작성(Write Tests), 문서화 및 <code>SKILL.md</code> 생성(Document), 배포·설치(Publish)의 7단계를 수행하며, 이후 <code>/cli-anything:refine</code> 명령으로 누락된 기능을 반복 보완할 수 있습니다.</li>
+</ul>
+<h3>3. 아키텍처와 생성된 CLI의 핵심 특징</h3>
+<ul>
+<li>생성되는 모든 하네스는 <code>cli_anything.&lt;소프트웨어&gt;</code> 네임스페이스 아래 Python과 Click 기반으로 구조화되며, 스크립팅용 서브커맨드 모드와 <code>repl_skin.py</code>를 공유하는 대화형 REPL 모드를 함께 제공합니다.</li>
+<li>모든 명령은 기계 판독용 <code>--json</code> 출력과 사람용 표 출력을 모두 지원하며, 프로젝트 상태 저장과 실행 취소·다시 실행(Undo/Redo) 기능을 내장해 에이전트가 안전하게 단계별 작업을 이어갈 수 있습니다.</li>
+<li>파이프라인의 <code>skill_generator.py</code>는 Click 데코레이터와 설정 파일을 분석해 저장소 루트의 <code>skills/cli-anything-&lt;소프트웨어&gt;/SKILL.md</code>와 패키지 내부 호환 사본을 자동 생성하므로, 에이전트가 별도 안내 없이도 하위 명령과 JSON 사용법을 파악해 호출할 수 있습니다.</li>
+<li>테스트는 합성 데이터 단위 테스트, 프로젝트 파일 생성 E2E 테스트, 실제 백엔드 실행을 통한 결과물 구조·픽셀·오디오 검증 E2E 테스트, 설치된 CLI 서브프로세스 테스트로 구성되며, 백엔드가 없으면 건너뛰지 않고 실패 처리하여 실제 동작을 엄격히 검증합니다.</li>
+</ul>
+<h3>4. 적용 분야, 실전 데모 및 알려진 제약 사항</h3>
+<ul>
+<li>GIMP, Blender, Inkscape, Audacity, LibreOffice, OBS Studio, FreeCAD, QGIS, Kdenlive, Shotcut, Draw.io, Godot, s&amp;box, LLDB, RenderDoc, ComfyUI, Ollama, n8n, Obsidian, Zotero, Joplin, Calibre 등 창작·오피스·개발·게임·과학·인프라 영역의 수많은 하네스가 구축되어 있으며, 2,461건 이상(요약표 기준 2,464건 통과)의 테스트로 검증되었습니다.</li>
+<li>README에서는 FreeCAD 큐리오시티 로버 조립, Blender 궤도 중계 드론 렌더링(preview·live preview·trajectory 결합), Draw.io HTTPS 핸드셰이크 다이어그램 작성, Slay the Spire II 자동 플레이, VideoCaptioner 자막 생성, ArcGIS Pro 라이브 MCP 브리지 제어 등 GUI 없이 완성 산출물을 만든 데모 사례를 소개합니다.</li>
+<li>반면 문서가 명시하는 제약 사항으로, 7단계 하네스 자동 생성은 고성능 프런티어 모델에 의존하며, 역컴파일이 필요한 바이너리 전용 소프트웨어보다는 소스 코드가 공개된 프로젝트에서 높은 품질을 기대할 수 있고, 첫 실행 이후 <code>/refine</code>을 통한 반복 개선이 필요할 수 있다는 점이 제시되어 있습니다.</li>
+</ul>
+</article></details><!--dbaa52c2032d6f0b16d26cddbf1f89d6774f4d3f--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

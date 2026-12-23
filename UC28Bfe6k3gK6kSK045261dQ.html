@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC28Bfe6k3gK6kSK045261dQ"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">휴플로우스튜디오 Hueflow Studio</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="H9ISpH4wdl8"><summary><span class="title">20년 차 디자이너가 알려주는 건축·인테리어 AI 실무 | GPT·MCP로 CAD 도면부터 렌더까지 (LIVE 강의)</span><span class="core">건축·인테리어 실무자를 위한 라이브 강의로, 진행자는 GPT 앱에 MCP·플러그인·스킬을 연결하면 캐드 도면화, 스케치업 모델링, 렌더링, 리터치, 일정 관리와 마케팅까지 맡길 수 있다고 말한다. 결과물의 품질은 반복해서 학습시키고 스킬로 저장해 두는 데 달려 있으며, 사람은 디렉팅과 꼭 직접 해야 하는 일에 집중해야 한다는 주장이다. 크레딧이 계속 비싸질 것이므로 지금 바로 업무에 써 보라고 권한다. 아래의 제품 비교, 가격, 기능 설명은 모두 진행자의 경험과 의견이며, 영상에는 진행자의 강의와 세미나 홍보도 들어 있다.</span><span class="meta">2026-11-04 · 1시간 19분 5초</span><button type="button" class="star" data-star="H9ISpH4wdl8" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>건축·인테리어 실무자를 위한 라이브 강의로, 진행자는 GPT 앱에 MCP·플러그인·스킬을 연결하면 캐드 도면화, 스케치업 모델링, 렌더링, 리터치, 일정 관리와 마케팅까지 맡길 수 있다고 말한다. 결과물의 품질은 반복해서 학습시키고 스킬로 저장해 두는 데 달려 있으며, 사람은 디렉팅과 꼭 직접 해야 하는 일에 집중해야 한다는 주장이다. 크레딧이 계속 비싸질 것이므로 지금 바로 업무에 써 보라고 권한다. 아래의 제품 비교, 가격, 기능 설명은 모두 진행자의 경험과 의견이며, 영상에는 진행자의 강의와 세미나 홍보도 들어 있다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 도입: GPT 앱을 쓰는 이유와 설치 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=150s">02:30</a>)</h3>
+<ul>
+<li>캐드 도면, 스케치업 모델링, 렌더까지 손대지 않고 처리되는 장면을 먼저 보여 준다.</li>
+<li>이미지 생성과 렌더링이 되고 MCP도 붙기 때문에 수업에는 GPT를 쓴다. 클로드는 이미지 기능이 없어 외부 플러그인을 붙여야 한다고 설명한다.</li>
+<li>웹이 아니라 PC용 앱을 내려받아 설치해야 한다.</li>
+</ul>
+<h3>2. 플러그인, 앱, 컴퓨터 사용 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=150s">02:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=300s">05:00</a>)</h3>
+<ul>
+<li>설정의 플러그인 메뉴(플러그인, 앱, MCP, 스킬)가 가장 중요하다. 연결해 두면 GPT가 대신 일한다.</li>
+<li>예로 줌 회의 열기, 노션, 구독 취소 메일 보내기를 든다.</li>
+<li>해외 서비스 위주라 네이버나 카카오톡처럼 플러그인이 없는 것은 컴퓨터 사용 기능으로 처리할 수 있다.</li>
+<li>진행자는 법규 검색, 브이월드 지도 다운로드 등을 MCP로 연결해 쓴다.</li>
+</ul>
+<h3>3. MCP 설치 방법 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=300s">05:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=590s">09:50</a>)</h3>
+<ul>
+<li>&quot;스케치업 MCP 설치해 줘&quot;처럼 말하면 GPT가 GitHub에서 자료를 받아 스스로 설치한다.</li>
+<li>MCP는 스케치업이나 캐드 회사가 아니라 외부 개발자들이 만들어 GitHub에 올린 연결 도구라고 설명한다.</li>
+<li>설치 오류가 반복되면 GitHub에서 ZIP 파일을 직접 받아 GPT에게 주고 설치를 시킨다.</li>
+<li>작업 화면은 분할 보기로 띄울 수 있고, 실제 작업은 챗이 아닌 워크에서 시켜야 한다.</li>
+</ul>
+<h3>4. 질의응답과 리서치 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=600s">10:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=830s">13:50</a>)</h3>
+<ul>
+<li>진행자는 개발자 출신이 아니며, 기존 MCP가 버전이 맞지 않아 그 버전만 수정해 썼다고 말한다.</li>
+<li>폰트 스킬을 비롯해 많은 스킬과 MCP가 GitHub에 있다.</li>
+<li>GPT는 리서치를 잘하며, MCP를 연결하면 정확도를 높일 수 있다고 말한다.</li>
+<li>실습으로 아파트 평면도를 검색해 캐드 트레이싱과 스케치업 연결을 시킨다. MCP는 Model Context Protocol의 약자다.</li>
+</ul>
+<h3>5. 평면도 캐드화와 스케일 지정 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=836s">13:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=914s">15:14</a>)</h3>
+<ul>
+<li>수동 설치도 가능하다는 점을 덧붙인다.</li>
+<li>검색된 평면도를 놓고 &quot;침실 도어 900에 맞춰&quot; 스케일을 잡아 캐드 도면으로 만들게 한다.</li>
+</ul>
+<h3>6. 모델 선택, 학습과 스킬화 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=914s">15:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1154s">19:14</a>)</h3>
+<ul>
+<li>아스트라는 크레딧 소모가 커서 요즘은 솔을 미디엄 정도로 놓고 쓴다. 하이는 깊은 추론이 필요한 개발에만 쓴다.</li>
+<li>처음에는 도면이 엉성하다. 틀린 부분을 계속 짚어 주고, 만족스러워지면 &quot;스킬로 제작해 줘&quot;라고 한다.</li>
+<li>스킬은 그 PC에 저장되므로 다른 PC로 옮기려면 구글 드라이브 등으로 올리고 내려받아야 한다.</li>
+<li>렌더는 아스트라가 조금 더 선명하게 나오는 것 같다고 답한다.</li>
+</ul>
+<h3>7. 공유 작업과 실습 결과 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1154s">19:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1260s">21:00</a>)</h3>
+<ul>
+<li>실시간 공동 작업은 어렵고 드라이브 링크 공유를 권한다. 비즈니스·프로 이상에는 팀용 스페이스 기능이 생겼다.</li>
+<li>스킬화해 둔 덕분에 도면 폼까지 얹힌 50분의 1 도면이 5분 46초 만에 나온다.</li>
+</ul>
+<h3>8. 국내 프로그램 연결 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1260s">21:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1320s">22:00</a>)</h3>
+<ul>
+<li>빔도 연결할 수 있다. 마이다스 캐드는 MCP가 없다고 들었다고 한다.</li>
+<li>MCP가 없는 프로그램은 컴퓨터 사용 기능으로 다룰 수 있다.</li>
+</ul>
+<h3>9. 도면 스킬 만드는 법 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1320s">22:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1590s">26:30</a>)</h3>
+<ul>
+<li>스킬에는 도면 폼 양식, 하지 말아야 할 것, 도어와 창호 표현 규칙 등이 상세히 담긴다.</li>
+<li>가르치는 사람의 도면 실력에 따라 결과가 크게 달라진다. 회사에서는 잘 그리는 사람이 스킬을 만들어 배포하라고 권한다.</li>
+<li>작업 중 틀린 부분을 고치게 한 뒤 &quot;스킬도 업데이트해 줘&quot;라고 하면 다음부터 반영된다. 자기 도면으로 학습시키는 것이 가장 좋다.</li>
+<li>처음에는 월 2만 9천 원 요금제로 부족해 14만 9천 원 요금제가 필요할 수 있고, 세팅이 끝나면 낮춰도 된다.</li>
+</ul>
+<h3>10. 빠른 발전, 모바일 원격, 실측 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1590s">26:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1792s">29:52</a>)</h3>
+<ul>
+<li>최근 6개월 사이 크게 발전했고 같은 요금의 크레딧은 줄었으므로 지금 스킬과 도구를 만들어 두라고 한다.</li>
+<li>모바일에서 코덱스를 연결하면 PC를 원격 조작하고 파일도 받을 수 있다.</li>
+<li>실측은 당연히 해야 하지만, 미리 도면 틀을 떠서 가면 편하다고 답한다.</li>
+</ul>
+<h3>11. 스케치업 모델링과 에이전트 마우스 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1792s">29:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1920s">32:00</a>)</h3>
+<ul>
+<li>층고 2400, 창대 1200의 양개창 모델링을 시킨다.</li>
+<li>GPT가 별도의 마우스와 미리보기 창으로 작업하는 모습을 보여 준다.</li>
+<li>홈페이지(휴플로우 스튜디오) 자료실에 리습 파일을 무료로 올려 두었다고 안내한다.</li>
+</ul>
+<h3>12. 직접 만든 리습 도구와 작업 시간 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=1920s">32:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=2145s">35:45</a>)</h3>
+<ul>
+<li>면적을 자동으로 따서 표로 만드는 도구(개발 중)와, 천장고를 입력하고 외곽선을 고르면 치수가 있는 입면 전개도를 만드는 도구를 시연한다. 모두 바이브 코딩으로 만들었다.</li>
+<li>스킬 없이도 스케치업 모델링이 2분 51초 만에 끝난다.</li>
+<li>일을 한꺼번에 시키기보다 하나씩 처리하고 확인하는 편이 낫다.</li>
+<li>다음 지시를 회색 글씨로 제안하는 기능은 상위 요금제부터 차례로 풀리고 있다. 인테리어 공정 짜기도 스킬로 만들 수 있다고 답한다.</li>
+</ul>
+<h3>13. 손도면 도면화, 리터치 학습, 상세도 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=2145s">35:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=2515s">41:55</a>)</h3>
+<ul>
+<li>PDF나 손도면 이미지를 인식해 도면으로 만들 수 있으며, 교수가 그린 손도면 사례를 보여 준다.</li>
+<li>신입 사원을 가르치듯 차근차근 설명하고, 프로그램 공식 문서와 유튜브를 읽고 배워 오게 한다.</li>
+<li>계획과 디자인까지 맡기기는 아직 어렵지만, 대화하면 도움이 된다.</li>
+<li>조명 배치는 조건을 말로 지시하면 가능하다. 상세도는 직접 시켜 보지 않았지만 가능할 것으로 본다.</li>
+</ul>
+<h3>14. 렌더링 시연과 클로드 비교 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=2515s">41:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=2628s">43:48</a>)</h3>
+<ul>
+<li>바닥, 천장, 조명, 실링 팬, 모듈 소파, 매립 TV 등을 프롬프트로 지정해 렌더링한다.</li>
+<li>클로드는 렌더링에 외부 플러그인과 추가 크레딧이 들기 때문에 GPT 하나만 써도 충분하다고 말한다.</li>
+<li>이미지 스킬을 쓰라고 지정해야 하며, V-Ray 같은 렌더러도 스킬로 만들 수 있다.</li>
+</ul>
+<h3>15. 에이전트와 그록봇 추천 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=2628s">43:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3032s">50:32</a>)</h3>
+<ul>
+<li>GPT의 에이전트 기능은 여러 지시를 병렬로 처리하지만 프로 요금제부터이고 아직은 다소 부족하다.</li>
+<li>GPT를 실무용으로, 그록봇을 일을 나눠 주는 에이전트로 쓰는 조합을 GPT와 클로드 중복 구독보다 추천한다.</li>
+<li>그록봇은 자체 컴퓨터가 있어 카카오톡을 QR로 로그인해 두면 읽고 정리한다. 모바일·데스크톱 연동도 좋다고 말한다.</li>
+<li>프롬프트보다 충분한 맥락이 중요하므로, 프로젝트 초기부터 한 곳에서 계속 대화하는 편이 좋다.</li>
+<li>어사이드는 똑똑하지만 비싸고, 피클은 개인 비서로는 좋으나 업무에는 아직 별로라고 평한다.</li>
+</ul>
+<h3>16. 일정 관리, 영상, 마케팅, 개발 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3032s">50:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3360s">56:00</a>)</h3>
+<ul>
+<li>개발·설계 실무·마케팅 팀처럼 역할을 나누고, 구글 캘린더와 메일을 연동해 아침마다 알림을 받는다.</li>
+<li>영상 도구는 힉스필드 같은 통합 플랫폼을 언급한다.</li>
+<li>전국의 대학과 업체에 맞춤 콜드 메일을 보내게 해 큰 회사를 포함한 몇 곳에서 연락을 받았다.</li>
+<li>결제와 계정 보호를 갖춘 홈페이지도 바이브 코딩으로 만들었다.</li>
+<li>개발은 코덱스, 그 밖의 업무는 워크를 쓰면 된다.</li>
+</ul>
+<h3>17. 실무 프로젝트 사례와 보안 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3360s">56:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3559s">59:19</a>)</h3>
+<ul>
+<li>프롬프트만으로 모델링, 필름과 조명 설정, 가구, 뷰와 추가 컷까지 만든 프로젝트를 보여 준다.</li>
+<li>당시 아스트라로 300달러 요금제의 주간 한도를 이틀 만에 다 썼으니 나눠서 시키라고 한다.</li>
+<li>군사 관련 지적도 같은 민감한 자료는 데이터가 넘어갈 수 있다. 학습 제외 설정을 해도 중요한 정보는 가리고 쓰라고 권한다.</li>
+</ul>
+<h3>18. 법규 MCP와 리터치 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3559s">59:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3869s">1:04:29</a>)</h3>
+<ul>
+<li>컴퓨터 사용 기능은 느리므로 사람이 빨리 할 수 있는 일은 직접 하는 편이 낫다.</li>
+<li>건축 법규 MCP를 연결하면 간판 크기 규정 같은 것을 찾을 때 유용하다.</li>
+<li>광역 조감도에서 신도시 추가, 밝기 조정, 부분 렌더와 합성, 사업지 강조까지 리터치를 맡긴 사례를 보여 준다.</li>
+<li>여러 이미지를 한꺼번에 처리하면 확대했을 때 깨짐이 심해진다. 렌더에서 끝내지 말고 리터치까지 학습시키라고 한다.</li>
+</ul>
+<h3>19. 마크업 기능, 대체 범위, 노션 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=3869s">1:04:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=4080s">1:08:00</a>)</h3>
+<ul>
+<li>2~3주 전 생긴 마크업 기능으로 고칠 부분을 직접 표시해 지시할 수 있어, 따로 만들었던 인페인트 스킬은 필요 없어졌다.</li>
+<li>아트크래프트와 일러스트레이터 연동도 괜찮았다고 한다.</li>
+<li>단순 업무는 대부분 대체될 수 있다고 보며, 일정 관리도 스페이스가 있으면 노션이 필요 없다고 말한다.</li>
+</ul>
+<h3>20. 영상 제작 도구 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=4080s">1:08:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=4211s">1:10:11</a>)</h3>
+<ul>
+<li>힉스필드는 중개 플랫폼이라 비싸고, 시댄스나 클링은 각 서비스를 직접 쓰는 편이 싸다.</li>
+<li>제미나이 옴니는 문이나 서랍 같은 요소를 임의로 바꿔 건축·인테리어에는 맞지 않는다고 평한다.</li>
+<li>연습은 클링, 제대로 만들 때는 시댄스를 권한다. 대본 작성과 편집도 GPT로 할 수 있다.</li>
+</ul>
+<h3>21. 마무리와 강의·세미나 안내 (<a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=4211s">1:10:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=H9ISpH4wdl8&amp;t=4736s">1:18:56</a>)</h3>
+<ul>
+<li>온라인 VOD(라이브 녹화본)와 오프라인 강의, 수강생 오픈톡을 운영한다. 수강료는 비싸지만 내리지 않겠다고 말한다.</li>
+<li>오토캐드 총판사와 함께하는 무료 세미나를 12월 16일 강남역 포포인츠에서 저녁 7시부터 9시까지 연다. 신청 없이 참석할 수 있다.</li>
+<li>자신의 업무가 어디까지 대체되는지 알기 위해 꼭 직접 써 보라는 당부로 마친다.</li>
+</ul>
+</article></details><!--f7ef6ddcf25c71aa82e00f243561094609336fd5--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

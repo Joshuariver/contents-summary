@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCi1hLu811KJHTiKWZmSQx8g"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">책한민국</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="Kg6LzLBY-PQ"><summary><span class="title">위로하는 심리학 ∎ 장근영 ∎ 빅피시</span><span class="core">장근영의 책 『위로하는 심리학』을 읽어 주는 영상이다. 인간은 노력과 선의만으로는 뜻한 결과를 얻기 어려운 비합리적인 존재이지만, 알면 이해할 수 있고 이해하면 대응할 수 있다는 것이 전체의 관점이다. 후회, 콤플렉스, 페르소나, 타인의 시선, 부정적인 생각, 나쁜 습관, 열등감, 자기 합리화, 혼자 있고 싶은 마음을 심리학 이론으로 하나씩 설명한다.</span><span class="meta">2026-12-21 · 52분 2초</span><button type="button" class="star" data-star="Kg6LzLBY-PQ" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>장근영의 책 『위로하는 심리학』을 읽어 주는 영상이다. 인간은 노력과 선의만으로는 뜻한 결과를 얻기 어려운 비합리적인 존재이지만, 알면 이해할 수 있고 이해하면 대응할 수 있다는 것이 전체의 관점이다. 후회, 콤플렉스, 페르소나, 타인의 시선, 부정적인 생각, 나쁜 습관, 열등감, 자기 합리화, 혼자 있고 싶은 마음을 심리학 이론으로 하나씩 설명한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개와 프롤로그 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=86s">01:26</a>)</h3>
+<ul>
+<li>저자 장근영은 연세대학교에서 심리학 박사 학위를 받았고, 현재 국책 연구 기관인 한국청소년정책연구원의 선임 연구위원이다.</li>
+<li>사람은 합리적이려고 애쓸수록 비합리적이 되기도 하고, 남을 도우려다가 상처를 주기도 한다.</li>
+</ul>
+<h3>2. 할까 말까 고민될 때와 자이가르니크 효과 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=87s">01:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=312s">05:12</a>)</h3>
+<ul>
+<li>성공 가능성은 낮고 실패의 대가는 크면 누구나 갈등한다. 심리학자들은 이때 일단 해 보는 쪽을 권한다. 하지 않은 일에 대한 후회가 더 오래 괴롭히기 때문이다.</li>
+<li>끝마치지 못한 일이 마음에 계속 남는 현상을 자이가르니크 효과라고 한다. 짝사랑이나 꾸다가 깬 꿈이 오래 기억되는 것이 그 예다.</li>
+<li>미결 과제에서 생기는 후회는 지금 여기에 집중하지 못하게 한다.</li>
+<li>어려워 보이는 일은 깊이 고민하기 전에 빨리 포기하되, 계속 머릿속에 떠오르는 일은 시도하는 편이 낫다. 최선을 다했다면 성공하지 못해도 실패가 아니다.</li>
+</ul>
+<h3>3. 융의 집단 무의식과 콤플렉스 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=313s">05:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=539s">08:59</a>)</h3>
+<ul>
+<li>융은 무의식에 개인의 경험을 넘어 선조에게서 물려받은 근원적인 성향이 담겨 있다고 보고, 이를 집단 무의식이라고 불렀다.</li>
+<li>콤플렉스는 존재의 근원에서 오는 메시지다. 남에게서 거슬리는 점은 자기를 이해하는 단서가 된다.</li>
+<li>거슬리는 것과 편안한 것, 자주 꾸는 꿈의 상징, 유난히 좋아하거나 피하고 싶은 영화와 캐릭터를 살피면 숨은 콤플렉스를 찾을 수 있다.</li>
+<li>콤플렉스는 나를 나답게 만드는 특성이므로, 벗어나려 하기보다 직시하는 편이 유용하다.</li>
+</ul>
+<h3>4. 운명을 알려 주는 무의식 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=540s">09:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=686s">11:26</a>)</h3>
+<ul>
+<li>프로이트에게 무의식은 진실을 숨기고 나를 배후에서 조종하는 거짓말쟁이다. 반면 융에게 집단 무의식은 내가 가야 할 길을 낯선 언어로 알려 주는 존재다.</li>
+<li>융은 주어진 운명과 다른 길로 갈수록 삶이 힘들고 공허해진다고 봤다. 이때 생기는 불안감은 신경증의 전형적인 증상이며, 치유되려면 자기 자신이 되어야 한다.</li>
+</ul>
+<h3>5. 페르소나와 자기성 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=687s">11:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1028s">17:08</a>)</h3>
+<ul>
+<li>페르소나는 상황과 역할에 맞춰 자신의 모습을 바꾸는 경향이며, 단순한 위장이 아니다. 성공한 사람 대부분은 자기에게 맞는 페르소나와 무대를 찾아냈다.</li>
+<li>페르소나가 지나치게 커져 자아를 짓누르는 상태를 페르소나 팽창이라고 한다. 착취적인 조직에 길들여진 사람이나 부모에게 정서적 학대를 받은 아이가 그 예다. 겉으로는 멀쩡해 보여도 내면의 균형이 무너지고 막연한 불안감이 나타난다.</li>
+<li>자기성(Self)은 성격의 여러 요소를 통합하고 조화시켜 나다움을 유지하려는 원형이다. 융은 자기성의 성취를 인생의 궁극적 목표로 봤다.</li>
+<li>&quot;두려움을 느끼는 곳에 당신의 할 일이 있다&quot;는 것이 융의 말이다. 이유 없이 불안하다면 지금의 삶이 정말 원하는 삶인지 물어보라고 권한다.</li>
+</ul>
+<h3>6. 상상의 청중과 개인적 우화 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1029s">17:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1337s">22:17</a>)</h3>
+<ul>
+<li>발달 심리학자 데이비드 엘킨드는 모두가 나를 지켜본다고 느끼는 상태를 상상의 청중이라고 불렀다. 가족이나 연인이 아닌 사람은 나를 온종일 주목하지 않는다.</li>
+<li>상상의 청중은 청소년기 자아 중심성의 대표적인 증상이지만, 최근 연구에 따르면 SNS를 하는 성인에게도 나타난다. 주된 원인은 상대의 입장에서 생각하는 능력이 미숙한 것이다.</li>
+<li>개인적 우화는 나는 너무 특별해서 남들이 내 기분과 경험을 이해하지 못한다는 믿음이다. 남들도 나만큼 복잡하다는 사실을 모르는 데서 생기고, 막연한 미래에 대한 두려움을 달래는 역할도 한다.</li>
+<li>어른이 된다는 것은 남들도 나와 같은 주인공임을 깨닫는 과정이다.</li>
+</ul>
+<h3>7. 에런 벡의 자동적 사고 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1338s">22:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1575s">26:15</a>)</h3>
+<ul>
+<li>자동적 사고는 스스로 인식하지도 못한 채 저절로 떠오르는 생각이다. 벡은 우리를 아프게 하는 것이 사실 자체가 아니라 사실에 대한 비틀린 해석이라고 말했다.</li>
+<li>벗어나려면 객관적인 현실과 그에 대한 생각을 구별해야 한다. 지금 기분이 왜 드는지, 다른 생각은 할 수 없었는지를 차근차근 짚어 본다.</li>
+<li>가끔씩, 특히 잠들기 전에 스마트폰을 내려놓고 혼자 있는 시간을 갖는 것이 도움이 된다.</li>
+</ul>
+<h3>8. 스키너의 행동주의와 보상 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1576s">26:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1918s">31:58</a>)</h3>
+<ul>
+<li>어떤 행동이 계속된다면 어떤 형태로든 보상이 따르고 있다는 뜻이다.</li>
+<li>즉시 주어지는 보상은 가장 강력하다. 운동을 미루고 눕거나 담배를 피우는 행동이 그래서 계속된다.</li>
+<li>가끔 주어지는 보상(간헐적 강화)은 매번 주어지는 보상보다 행동을 더 오래 지속시킨다.</li>
+<li>운동 직후의 뿌듯함처럼 바로 얻을 수 있는 내적 보상을 찾아야 한다. 내적 보상은 남이 빼앗을 수 없다.</li>
+<li>실패가 항상 실수는 아니며, 진짜 실수는 시도조차 하지 않는 것이다.</li>
+</ul>
+<h3>9. 아들러의 열등감 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=1919s">31:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=2200s">36:40</a>)</h3>
+<ul>
+<li>아들러는 성욕을 기본 에너지로 본 프로이트와 결별했다. 그는 열등감을 극복하고 우월해지려는 욕구를 인간의 근본 욕구로 봤다.</li>
+<li>아들러는 서커스 단원들을 치료하다가 그들의 장기가 어린 시절의 열등감과 관련되어 있음을 발견했다. 힘이 약해 놀림받던 아이가 천하장사 캐릭터가 된 식이다.</li>
+<li>열등감에는 부족하다는 느낌뿐 아니라 좌절감, 소외감, 괴롭힘을 당할 때의 공포와 분노도 넓게 포함된다. 생존 가능성이 낮아지고 있다는 위험 신호다.</li>
+<li>부족함을 노력으로 채우는 경험에서 자기 효능감이 생긴다. 강한 정신력은 결핍 없는 삶이 아니라 결핍을 스스로 극복한 경험에서 나온다.</li>
+</ul>
+<h3>10. 페스팅거의 인지 부조화 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=2201s">36:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=2726s">45:26</a>)</h3>
+<ul>
+<li>1950년대 미국의 종말론 단체 신도들은 교주 도로시 마틴의 예언이 빗나갔는데도 대부분 믿음을 버리지 않았다. 오히려 자신들의 기도가 종말을 막았다고 믿고 더 적극적으로 전파했다.</li>
+<li>인지 부조화는 알던 것과 겪은 것이 어긋날 때의 불편함이며, 본래는 인식을 바르게 키우는 데 필요하다.</li>
+<li>합리적이라는 자부심에 이미 저지른 행동이 더해지면, 실수를 인정하는 대신 생각을 행동에 끼워 맞춘다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;종말 예언을 믿고 전 재산을 기부&quot;] --&gt; B[&quot;예언이 빗나감&quot;]
+  B --&gt; C[&quot;인지 부조화&quot;]
+  C --&gt; D[&quot;속았다고 인정&quot;]
+  C --&gt; E[&quot;믿음 덕분에 연기됐다고 해석&quot;]
+  D --&gt; F[&quot;자부심이 무너지고 빈털터리가 됨&quot;]
+  E --&gt; G[&quot;종말을 막은 일원이 되어 믿음이 강해짐&quot;]
+</code></pre>
+<ul>
+<li>함정을 피하려면 합리성에 대한 자부심에 집착하지 말고 틀렸으면 빨리 인정해야 한다. 또 말하고 행동하기 전에 정보를 충분히 모아야 한다.</li>
+</ul>
+<h3>11. 매슬로의 욕구 단계와 혼자 있고 싶은 마음 (<a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=2727s">45:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Kg6LzLBY-PQ&amp;t=3118s">51:58</a>)</h3>
+<ul>
+<li>잘 나가던 친구 모임에 이유 없이 가기 싫어지는 것은 반드시 나쁜 일이 아닐 수 있다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;1. 생리적 욕구&quot;] --&gt; B[&quot;2. 안전 욕구&quot;]
+  B --&gt; C[&quot;3. 소속 욕구&quot;]
+  C --&gt; D[&quot;4. 존중 욕구&quot;]
+  D --&gt; E[&quot;5. 자아실현 욕구&quot;]
+</code></pre>
+<ul>
+<li>자아실현은 타고난 잠재력을 실현하려는 욕구이며, 그 모습은 사람마다 다르다. 삶의 의미에 대한 답은 남이 알려 주지 않는다.</li>
+<li>모임에 가지 않는 것은 소속 욕구를 넘어 그다음 단계로 가려는 것일 수 있다.</li>
+<li>성장하려면 친구들의 오해나 미움이 두려워 안전한 곳으로 물러서고 싶은 마음을 이겨야 한다.</li>
+</ul>
+</article></details><!--bde46c1ca0165f93e1f1c17c951da3da17966ba6--><details id="4nNY6gtobAc"><summary><span class="title">속 청소 ∎ 아놀드 에레트 ∎ 사이몬북스</span><span class="core">아놀드 에렛의 책 『속 청소』를 읽어 주는 영상이다. 저자는 모든 질병과 비만이 몸속에 쌓인 점액질과 노폐물에서 생기며, 과일과 채소 위주로 적게 먹고 단식하면 낫는다고 주장한다. 다만 이 주장은 현대 의학에서 인정된 이론이 아니다. 장기 단식이나 과일만 먹는 식단은 위험할 수 있으므로, 병이 있거나 약을 먹고 있다면 반드시 의사와 상의해야 한다.</span><span class="meta">2026-12-15 · 40분 46초</span><button type="button" class="star" data-star="4nNY6gtobAc" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>아놀드 에렛의 책 『속 청소』를 읽어 주는 영상이다. 저자는 모든 질병과 비만이 몸속에 쌓인 점액질과 노폐물에서 생기며, 과일과 채소 위주로 적게 먹고 단식하면 낫는다고 주장한다. 다만 이 주장은 현대 의학에서 인정된 이론이 아니다. 장기 단식이나 과일만 먹는 식단은 위험할 수 있으므로, 병이 있거나 약을 먹고 있다면 반드시 의사와 상의해야 한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=146s">02:26</a>)</h3>
+<ul>
+<li>에렛은 신장 질환으로 불치 판정을 받고 교수직을 그만둔 뒤, 과일식과 단식으로 병이 나았다고 한다. 이후 스위스에 요양원을 세웠고 49일 단식 실험으로 유명해졌다.</li>
+</ul>
+<h3>2. 점액질 이론 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=147s">02:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=619s">10:19</a>)</h3>
+<ul>
+<li>저자는 여러 의사를 만나고도 낫지 않자, 잘못된 식습관이 병의 원인이라고 결론 내렸다. 모든 질병은 &quot;막힘&quot;, 곧 변비의 다른 이름이라고 본다.</li>
+<li>육류, 계란, 유제품, 곡물, 콩, 감자, 기름이 끈적한 점액질을 만들어 장에 쌓이고 혈액을 타고 돈다고 주장한다.</li>
+<li>감기의 콧물과 가래는 몸의 정화 과정이며, 비만은 독소를 가두려고 몸이 부푼 현상이라고 설명한다.</li>
+</ul>
+<h3>3. 단식과 과일식 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=620s">10:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1019s">16:59</a>)</h3>
+<ul>
+<li>단식은 부작용 없는 수술과 같다고 비유한다. 단식 뒤에는 음식량을 줄이고 과일과 전분 없는 채소를 먹으라고 한다.</li>
+<li>몸의 노폐물을 모두 없애려면 단식과 식단을 1~3년 이어 가야 한다고 말한다.</li>
+<li>저자는 요양원에서 환자들의 부종이 몇 주 만에 빠지는 것을 보았다고 한다.</li>
+</ul>
+<h3>4. 권하는 음식과 피할 음식 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1020s">17:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1420s">23:40</a>)</h3>
+<ul>
+<li>생과일과 생채소가 가장 좋고, 익힌 채소나 말린 과일도 괜찮다. 곡물과 감자는 먹는다면 익혀 먹는다.</li>
+<li>저자는 건강 문제의 원인이 99.99% 음식에 있다고 주장한다.</li>
+<li>아픈 동물이 먹이를 거부하는 것을 그 근거로 든다.</li>
+</ul>
+<h3>5. 명현 현상 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1421s">23:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1483s">24:43</a>)</h3>
+<ul>
+<li>식단을 바꾼 뒤 나타나는 설사, 기침, 발열은 노폐물이 빠지는 과정이므로 두려워하지 말라고 한다. 이런 증상은 실제 질병이나 영양 문제의 신호일 수도 있으므로 주의가 필요하다.</li>
+</ul>
+<h3>6. 아침을 거르는 식사법 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1484s">24:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1850s">30:50</a>)</h3>
+<ul>
+<li>저자는 든든한 아침 식사를 가장 해로운 습관으로 꼽고, 낮 12시까지는 물이나 과일즙만 마시라고 한다.</li>
+<li>하루를 세 주기로 나눈다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;섭취 주기: 낮 12시~저녁 8시&quot;] --&gt; B[&quot;동화 주기: 저녁 8시~새벽 4시&quot;]
+  B --&gt; C[&quot;배출 주기: 새벽 4시~낮 12시&quot;]
+  C --&gt; A
+</code></pre>
+<ul>
+<li>하루 두 끼 이하로 먹고, 한 끼에 여러 음식을 섞지 않는다.</li>
+</ul>
+<h3>7. 단식에 대한 주장 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=1851s">30:51</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=2111s">35:11</a>)</h3>
+<ul>
+<li>저자는 감독 아래 21일에서 49일까지 네 번의 공개 단식을 했다고 한다. 식욕이 없는 것은 먹지 말라는 몸의 신호라고 본다.</li>
+</ul>
+<h3>8. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=2112s">35:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4nNY6gtobAc&amp;t=2443s">40:43</a>)</h3>
+<ul>
+<li>운영자는 책의 주제를 무엇을 먹고 무엇을 먹지 않을 것인가로 요약한다. 요즘 젊은 층의 비만과 대사 증후군이 늘었다고 말한다.</li>
+<li>본인은 저녁을 먹지 않은 지 꽤 되었고 공복이 주는 기분을 즐긴다. 다만 육체노동을 하는 사람은 두세 끼가 필요하다고 덧붙인다.</li>
+<li>정리하면 과일과 채소 위주로, 적게 먹고, 때때로 단식하자는 것이다.</li>
+</ul>
+</article></details><!--a36217ef9dfe1be5a5e115676551060003161b8f--><details id="lEti7d49QRM"><summary><span class="title">당신의 성공을 돕는 응원의 문장들 ∎ 박정례 엮고 옮김 ∎ 스마트비즈니스</span><span class="core">박정례가 엮고 옮긴 『당신의 성공을 돕는 응원의 문장들』을 읽어 주는 영상이다. 여러 시대와 분야의 명언을 통해, 남의 지혜를 그대로 따르기보다 그 속에서 자기만의 생각과 원칙을 찾으라고 권한다. 삶을 긍정하고, 자신을 바꾸고, 미루지 말고 행동하며, 계속 배우라는 메시지가 되풀이된다.</span><span class="meta">2026-12-14 · 43분 45초</span><button type="button" class="star" data-star="lEti7d49QRM" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>박정례가 엮고 옮긴 『당신의 성공을 돕는 응원의 문장들』을 읽어 주는 영상이다. 여러 시대와 분야의 명언을 통해, 남의 지혜를 그대로 따르기보다 그 속에서 자기만의 생각과 원칙을 찾으라고 권한다. 삶을 긍정하고, 자신을 바꾸고, 미루지 말고 행동하며, 계속 배우라는 메시지가 되풀이된다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 머리말 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=1s">00:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=87s">01:27</a>)</h3>
+<ul>
+<li>오래전 누군가의 한마디가 지금의 고민에도 힘이 된다. 중요한 것은 그 속에서 자기 원칙을 발견하는 일이다.</li>
+</ul>
+<h3>2. 삶, 사랑, 친절 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=88s">01:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=381s">06:21</a>)</h3>
+<ul>
+<li>필요한 것보다 조금 더 친절하기를 삶의 원칙으로 삼자고 권한다(제임스 매튜 배리).</li>
+<li>니체는 실패하고 상처받는 날까지 포함해 과정을 사랑하는 것이 삶을 사랑하는 일이라고 봤다.</li>
+<li>사랑은 말이 아니라 돌보고 찾아가는 행동으로 드러나며, 지키는 데는 평생이 걸린다.</li>
+<li>에픽테토스는 이유를 모른 채 남의 행동을 좋다 나쁘다 판단하지 말라고 했다.</li>
+</ul>
+<h3>3. 고통, 나이, 행복 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=382s">06:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=559s">09:19</a>)</h3>
+<ul>
+<li>현재의 고통은 너무 가까이 보기 때문에 크게 느껴진다(쇼펜하우어).</li>
+<li>나이가 들어 놀기를 멈추는 것이 아니라 놀기를 멈춰서 늙는다.</li>
+<li>남의 행복이 괴롭다면 행복해지기 어렵다.</li>
+</ul>
+<h3>4. 생각, 욕망, 습관 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=560s">09:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=809s">13:29</a>)</h3>
+<ul>
+<li>악을 보고도 침묵하고 행동하지 않는 것 역시 하나의 선택이다.</li>
+<li>나중에 해도 될 일에 지금 최선을 다하는 것이 시간을 가장 나쁘게 쓰는 방법이다(피터 드러커).</li>
+<li>사람은 자신이 원하는 것을 몰라 남의 욕망을 따라 정하곤 한다(유발 하라리).</li>
+<li>기회는 지나가면 붙잡을 수 없고, 하기로 한 일 앞에서는 기분과 협상하지 말아야 한다.</li>
+</ul>
+<h3>5. 두려움, 겸손, 말과 설득 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=810s">13:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=1350s">22:30</a>)</h3>
+<ul>
+<li>정작 사람을 곤란하게 하는 것은 두려워하던 것보다 달콤하고 편한 것일 수 있다.</li>
+<li>아는 것이 많을수록 말을 아낀다.</li>
+<li>비판할 때는 칭찬을 곁들이고 사람이 아니라 행동을 비판한다. 억지 설득은 마음을 바꾸지 못한다.</li>
+<li>글은 짧고 명료하며 그림처럼 써야 읽히고 기억된다. 책은 내면의 얼어붙은 바다를 깨는 도끼여야 한다.</li>
+<li>모욕과 화는 그것을 받아들이는 내 마음에서 커진다.</li>
+</ul>
+<h3>6. 자신을 바꾸기 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=1351s">22:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=1909s">31:49</a>)</h3>
+<ul>
+<li>사람은 새로운 고통보다 익숙한 불행을 택하곤 한다.</li>
+<li>남을 바꾸기보다 자신을 바꾸는 편이 유익하다(루미, 데일 카네기). 융은 자기 내면의 어둠을 남에게 씌우지 말라고 경고했다.</li>
+<li>빅터 프랭클이 말한 인간의 마지막 자유는 어떤 환경에서든 태도를 선택하는 것이다.</li>
+<li>세네카는 우리가 실제보다 상상 속에서 더 자주 고통받는다고 했다. 도스토옙스키는 근심만큼 기쁨도 세어 보라고 했다.</li>
+<li>비관주의자는 기회에서 역경을 보고, 낙관주의자는 역경에서 기회를 본다(처칠).</li>
+</ul>
+<h3>7. 일, 변화, 배움 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=1910s">31:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=2209s">36:49</a>)</h3>
+<ul>
+<li>살아갈 이유가 없으면 포기할 이유를 쉽게 찾게 된다(카뮈).</li>
+<li>언제나 의견이 같은 두 사람이라면 한 사람은 필요 없다.</li>
+<li>어제 배운 방식으로 오늘의 문제를 풀려 하지 말고, 새로운 생각을 받아들이며 계속 배워야 한다.</li>
+<li>살아남는 것은 변화에 가장 잘 적응하는 종이다.</li>
+<li>같은 일을 되풀이하며 다른 결과를 기대하지 말라.</li>
+<li>사람은 뒤에서 밀기보다 앞에서 이끌어야 움직인다(아이젠하워).</li>
+</ul>
+<h3>8. 친구, 마음가짐, 희망 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=2210s">36:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=2366s">39:26</a>)</h3>
+<ul>
+<li>친구의 잔치에는 천천히 가도 어려울 때는 서둘러 가라.</li>
+<li>윌리엄 제임스는 마음을 고치면 인생도 고칠 수 있다고 봤다.</li>
+<li>기다리고 희망을 가지되, 인생을 지나치게 심각하게 받아들이지 말라.</li>
+</ul>
+<h3>9. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=2367s">39:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=lEti7d49QRM&amp;t=2622s">43:42</a>)</h3>
+<ul>
+<li>운영자는 모든 일에 겉으로 말하는 명분과 감춘 진심이 있다며, 거짓말이 모두 악한 것은 아닐 수 있다고 말한다.</li>
+<li>진실은 특정한 시간과 상황의 관계 속에서 사람을 숨 쉬고 살게 해 주는 공기 같은 것이라고 본다.</li>
+<li>우리가 모두 인간이기에 앞선 사람들의 말이 도움이 되므로, 겸손하게 귀를 기울이라고 권한다.</li>
+</ul>
+</article></details><!--a83ff6d2e86dc3fa957914cfe919e123c151e488--><details id="rwGTkw-1Yhc"><summary><span class="title">전력을 다했을 때 보이는 것 ∎ 오사코 스구루 ∎ 빌리버튼</span><span class="core">일본 마라토너 오사코 스구루의 책 『전력을 다했을 때 보이는 것』을 읽어 주는 영상이다. 남이나 환경을 탓하지 않고 화살표를 자신에게 돌려 지금 할 수 있는 일에 집중해야 한다. 스스로 선택하고 책임지며 오늘의 노력을 꾸준히 쌓는 태도가 결과보다 중요하다는 내용이다.</span><span class="meta">2026-12-11 · 45분 48초</span><button type="button" class="star" data-star="rwGTkw-1Yhc" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>일본 마라토너 오사코 스구루의 책 『전력을 다했을 때 보이는 것』을 읽어 주는 영상이다. 남이나 환경을 탓하지 않고 화살표를 자신에게 돌려 지금 할 수 있는 일에 집중해야 한다. 스스로 선택하고 책임지며 오늘의 노력을 꾸준히 쌓는 태도가 결과보다 중요하다는 내용이다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자와 마음의 화살표 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=211s">03:31</a>)</h3>
+<ul>
+<li>오사코는 1991년 도쿄에서 태어나 여러 차례 일본 마라톤 기록을 경신했다. 도쿄 올림픽에서 6위에 올랐고, 2025년 발렌시아 마라톤에서 2시간 4분 55초의 일본 신기록을 세웠다.</li>
+<li>잡초가 무성한 흙 트랙에서도 훈련의 본질인 심폐와 다리 자극에 집중했다. 통제할 수 있는 것과 없는 것, 진정 바라는 본질을 구분해야 한다.</li>
+</ul>
+<h3>2. 스스로 정하고 몸을 다스리기 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=212s">03:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=477s">07:57</a>)</h3>
+<ul>
+<li>남의 의견은 참고하되 마지막 결정은 스스로 내리며, 기준은 &quot;어떻게 하면 더 강해질까&quot;다.</li>
+<li>저자는 마라톤이 체력 60%, 정신력 40%의 세계라고 본다. 힘들 때는 표정부터 편안하게 하고, 어느 부위가 힘든지 쪼개어 살핀다.</li>
+</ul>
+<h3>3. 준비 과정과 레이스 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=478s">07:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=813s">13:33</a>)</h3>
+<ul>
+<li>결과보다 준비 과정에서 얻는 것이 크다. 준비를 마치면 출발선에 서는 것만으로도 승리다.</li>
+<li>남의 페이스에 반응하지 않고 자기 리듬에 집중한다. 지나간 일은 잊고 다음 순간만 생각한다.</li>
+<li>어떤 일이든 일어날 수 있다고 받아들이면 돌발 상황이 덜 두렵다. 결과는 좋으면 감사하고 나쁘면 받아들인다.</li>
+</ul>
+<h3>4. 기권과 비난에서 배운 것 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=814s">13:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=1000s">16:40</a>)</h3>
+<ul>
+<li>기준 기록에만 사로잡혀 레이스를 망친 적이 있다. 기권 뒤 비난이 쏟아지자 자신감이 흔들렸다.</li>
+<li>코치와 동료는 준비를 다 쏟았다면 이미 최선을 다한 것이며, 몸이 망가지기 전에 멈춘 것은 현명하다고 말해 주었다.</li>
+<li>중요한 것은 남의 평가가 아니라 자신이 자신을 어떻게 평가하느냐다.</li>
+</ul>
+<h3>5. 버티는 힘과 지금에 집중하기 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=1001s">16:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=1678s">27:58</a>)</h3>
+<ul>
+<li>재능보다 힘든 시기를 견디는 힘이 중요하다. 실력 차이는 부상이나 최악의 컨디션일 때 벌어진다.</li>
+<li>200m를 20번 뛸 때도 지금 뛰는 한 번에만 집중한다. 안개 속에서는 결승선보다 발밑을 본다.</li>
+<li>편한 쪽을 택하는 작은 타협이 쌓여 큰 차이가 된다. 조언도 직접 부딪쳐 체득해야 한다.</li>
+<li>100%를 쏟고도 졌다면 상대의 기량을 인정하면 된다.</li>
+</ul>
+<h3>6. 불안과 책임 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=1679s">27:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=2176s">36:16</a>)</h3>
+<ul>
+<li>불안은 자연스러운 감정이므로 억지로 밀어내지 말고 인정한다. 남과 비교할 때 커지고 지금 할 일에 집중하면 가라앉는다.</li>
+<li>남이 권한 메뉴가 맛없으면 탓하게 되지만, 직접 고른 것은 받아들이게 된다. 후회는 대개 남의 의견에 휩쓸렸을 때 남는다.</li>
+<li>고민이 있으면 외면하지 말고 치열하게 방황해 자기만의 답을 찾는다.</li>
+</ul>
+<h3>7. 두려움, 루틴, 동기 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=2177s">36:17</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=2603s">43:23</a>)</h3>
+<ul>
+<li>마지막 5km는 언제나 한계 상태다. 스태프는 거리를 경외해서 생기는 두려움은 괜찮고, 두려움조차 없는 자만이 위험하다고 말했다.</li>
+<li>트레드밀 앞의 거울을 보며 &quot;나는 강하다&quot;고 소리 내어 말한다.</li>
+<li>동기는 영원하지 않으므로 맛있는 식사 같은 작은 바람까지 여러 곳에 심어 두고 매일 새로 찾는다.</li>
+<li>못 뛰겠다는 생각 대신 남은 거리를 넘길 방법에 집중하고, 핑계보다 해야 할 이유를 찾는다.</li>
+</ul>
+<h3>8. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=2604s">43:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rwGTkw-1Yhc&amp;t=2748s">45:48</a>)</h3>
+<ul>
+<li>운영자는 이 책의 핵심 단어를 &quot;태도&quot;로 꼽는다. 복잡한 문제도 지금 할 수 있는 일을 충실히 하면 조금씩 풀린다.</li>
+<li>마라톤처럼 인생도 누가 대신 뛰어 주지 않는다며, 힘든 시기를 겪는 사람에게 책을 추천한다.</li>
+</ul>
+</article></details><!--2d591368b4cd704a19b2e9a7ba2a54a1b3d1df08--><details id="N8NPBbI2VjU"><summary><span class="title">백 년 쓰는 뇌 ∎ 마지드 포투히 ∎ 더퀘스트</span><span class="core">마지드 포투히의 책 『백 년 쓰는 뇌』를 읽어 주는 영상이다. 저자는 뇌가 나이와 상관없이 쓰고 돌보는 방식에 따라 성장할 수 있으며, 유전은 운명이 아니라고 말한다. 목적의식과 성장 마인드셋을 바탕으로 운동, 수면, 영양, 스트레스 관리, 뇌 훈련을 꾸준히 반복하면 인지 저하를 늦추거나 되돌릴 수 있다고 주장한다.</span><span class="meta">2026-12-10 · 48분 40초</span><button type="button" class="star" data-star="N8NPBbI2VjU" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>마지드 포투히의 책 『백 년 쓰는 뇌』를 읽어 주는 영상이다. 저자는 뇌가 나이와 상관없이 쓰고 돌보는 방식에 따라 성장할 수 있으며, 유전은 운명이 아니라고 말한다. 목적의식과 성장 마인드셋을 바탕으로 운동, 수면, 영양, 스트레스 관리, 뇌 훈련을 꾸준히 반복하면 인지 저하를 늦추거나 되돌릴 수 있다고 주장한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자와 뇌의 가능성 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=220s">03:40</a>)</h3>
+<ul>
+<li>포투히는 존스홉킨스 의과대학 겸임 교수이자 신경과 전문의다. 30여 년간 뇌 노화와 알츠하이머병을 연구했고 12주 브레인 피트니스 프로그램을 만들었다.</li>
+<li>뇌 기능은 유전뿐 아니라 환경, 교육, 일, 교류, 배우려는 노력에 크게 좌우된다.</li>
+</ul>
+<h3>2. 신경 가소성 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=221s">03:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=373s">06:13</a>)</h3>
+<ul>
+<li>신경 가소성은 뇌가 성장하고 회로를 다시 잇는 능력이다. 쓰면 자라고 안 쓰면 줄어든다.</li>
+<li>저자는 지능의 약 30%가 유전, 70%가 환경으로 결정된다고 본다.</li>
+</ul>
+<h3>3. 마인드셋과 목적의식 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=374s">06:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=681s">11:21</a>)</h3>
+<ul>
+<li>왜 해야 하는지 알고, 할 수 있다고 믿고, 반복할 동기를 찾아야 한다.</li>
+<li>13만여 명을 분석한 연구에서 목적의식이 있는 사람은 심장 마비가 19% 적고 사망 위험이 23% 낮았다.</li>
+<li>즐거웠던 활동, 존경하는 사람, 소중한 것, 남에게 어떻게 기억되고 싶은지 등을 적고 &quot;왜&quot;를 물으면 목적의식을 찾을 수 있다.</li>
+</ul>
+<h3>4. 반복과 습관 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=682s">11:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=984s">16:24</a>)</h3>
+<ul>
+<li>새 언어나 저글링처럼 도전적인 것을 배우면 시냅스가 늘고 뇌 영역이 커진다.</li>
+<li>잔디밭을 자주 걸으면 길이 나듯 반복하는 행동은 신경 경로가 된다. 걷지 않으면 길은 사라지므로, 나쁜 습관도 시간을 들이면 끊을 수 있다.</li>
+</ul>
+<h3>5. 유전과 생활 습관 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=985s">16:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=1452s">24:12</a>)</h3>
+<ul>
+<li>생활 습관이 유전자의 발현을 바꾸며(후성 유전), 식사, 스트레스, 수면 부족, 비만, 고립처럼 염증을 일으키는 것은 뇌에 해롭다.</li>
+<li>수녀 연구에서는 뇌에 알츠하이머병의 병변이 있어도 인지 기능이 멀쩡한 수녀가 많았다. 평생의 학습, 운동, 건강한 식사, 공동체가 뒷받침한 것으로 설명한다.</li>
+<li>2024년 랜싯 논문은 낮은 교육 수준, 청력과 시력 손실, 뇌 손상, 고혈압, 음주, 비만, 흡연, 우울, 운동 부족, 당뇨, 고립, 대기 오염, 높은 LDL 콜레스테롤의 14가지 요인을 관리하면 치매의 45%를 예방할 수 있다고 봤다.</li>
+<li>해로운 것을 피해 저항력을, 좋은 일을 해서 회복력을 키운다. 언제 시작해도 늦지 않다.</li>
+</ul>
+<h3>6. 가장 효과적인 습관은 운동 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=1453s">24:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=1947s">32:27</a>)</h3>
+<ul>
+<li>술, 담배, 정크푸드, 오래 앉기를 피하고, 지중해식 식단, 근력 운동, 7~8시간 수면, 깊은 호흡을 권한다.</li>
+<li>하나만 바꾼다면 거의 매일 몸을 움직이는 것이다. 운동은 기분을 좋게 하고 뼈, 대사, 관절에도 도움이 된다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;꾸준한 운동&quot;] --&gt; B[&quot;미토콘드리아 증가&quot;]
+  A --&gt; C[&quot;BDNF 분비 증가&quot;]
+  B --&gt; D[&quot;뇌에 에너지 공급 증가&quot;]
+  C --&gt; E[&quot;뉴런과 시냅스 성장&quot;]
+  D --&gt; F[&quot;인지 기능과 회복력 향상&quot;]
+  E --&gt; F
+</code></pre>
+<h3>7. 영양 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=1948s">32:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2117s">35:17</a>)</h3>
+<ul>
+<li>설탕, 정제 곡물, 초가공 식품을 피하고 지중해식 식단을 먹는다. 영상에서 설명하는 지중해식에는 소량의 술이 포함된다.</li>
+<li>종합 비타민은 권하지 않는다. 비타민 B12, D, 철분은 검사해서 부족할 때만 보충하고 6개월마다 다시 검사한다.</li>
+</ul>
+<h3>8. 생각 바꾸기와 스트레스 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2118s">35:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2436s">40:36</a>)</h3>
+<ul>
+<li>부정적인 생각에 이름을 붙이고 사실인지 따진다. 상대의 말과 내 감정을 분리하면 반응이 달라진다.</li>
+<li>즐거운 일, 몰입, 사람들과의 교류, 명상이나 기도, 봉사, 강도 높은 운동, 요가를 권한다.</li>
+</ul>
+<h3>9. 뇌 건강 의학의 현재 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2437s">40:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2661s">44:21</a>)</h3>
+<ul>
+<li>한때는 심장병 환자에게 안정만 권했지만 지금은 운동이 상식이 되었다. 저자는 뇌 건강 분야가 그 초기 단계와 같다고 본다.</li>
+<li>약 없이도 아밀로이드를 줄이고 인지 저하를 되돌릴 수 있다는 것은 주류 의학과 다른 저자 쪽의 견해다.</li>
+</ul>
+<h3>10. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2662s">44:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=N8NPBbI2VjU&amp;t=2917s">48:37</a>)</h3>
+<ul>
+<li>운영자는 저자의 다섯 기둥을 운동, 수면, 영양, 마인드셋, 뇌 훈련으로 정리한다.</li>
+<li>분야에 따라 타고난 재능이 크게 작용하지만, 평균 이상의 재능에 압도적인 노력을 더하면 최고 수준에 이를 수 있다고 본다.</li>
+<li>할 수 있다고 믿어야 끈기 있게 지속할 수 있으며, 몸과 뇌를 함께 건강하게 돌보라고 권한다.</li>
+</ul>
+</article></details><!--259ea40a74058d612349b47cfbfffacc897087d6--><details id="1utKJadpESs"><summary><span class="title">오직 행동만이 삶을 바꾼다 ∎ 개리 비숍 ∎ (주)알에이치코리아</span><span class="core">게리 비숍의 책 『오직 행동만이 삶을 바꾼다』를 읽어 주는 영상이다. 우리를 가두는 것은 과거에 일어난 사건이 아니라 그 사건에 스스로 부여한 의미와 지어낸 이야기다. 지금 이 순간 어떤 존재가 될지 선택하고, 하겠다고 말한 것을 행동으로 옮겨야 삶이 바뀐다.</span><span class="meta">2026-11-11 · 44분 48초</span><button type="button" class="star" data-star="1utKJadpESs" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>게리 비숍의 책 『오직 행동만이 삶을 바꾼다』를 읽어 주는 영상이다. 우리를 가두는 것은 과거에 일어난 사건이 아니라 그 사건에 스스로 부여한 의미와 지어낸 이야기다. 지금 이 순간 어떤 존재가 될지 선택하고, 하겠다고 말한 것을 행동으로 옮겨야 삶이 바뀐다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=48s">00:48</a>)</h3>
+<ul>
+<li>게리 비숍은 스코틀랜드 글래스고 출신으로, 1997년 미국으로 건너가 자기 계발 분야에 들어섰다. 존재론과 현상학에 매료되었으며, 자기 계발 기업의 수석 프로그램 디렉터를 지냈다.</li>
+</ul>
+<h3>2. 문제는 내가 지어낸 이야기 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=49s">00:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=407s">06:47</a>)</h3>
+<ul>
+<li>삶이 어긋난 듯한 기분은 살아 있다면 누구나 겪는 정상적인 일이다.</li>
+<li>사람은 삶의 굴곡을 겪으며 끼워 맞춘 논리를 의심 없이 따른다. 과거를 증거처럼 들이밀며 인생을 합리화한다.</li>
+<li>늘 제자리인 이유는 인생을 창조하고 탐험하기보다 문제를 고치는 데만 매달리기 때문이다.</li>
+<li>놓지 못하는 것에서는 정체성, 자기 합리화, 통제감, 익숙함, 핑곗거리 같은 이득을 얻고 있다. 죄책감이나 상처도 예외가 아니다.</li>
+</ul>
+<h3>3. 존재할 자유와 의미 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=408s">06:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=828s">13:48</a>)</h3>
+<ul>
+<li>진정한 자유는 어떤 존재가 될지 고를 자유다. 자아는 고정되어 있지 않다.</li>
+<li>사람을 좌우하는 것은 과거의 사건이 아니라 거기에 부여한 의미이며, 의미는 다시 빚을 수 있다.</li>
+<li>확실히 바꿀 수 있는 대상은 자기 자신뿐이므로, 자신과 타인에게 꼬리표를 붙이려는 충동에 저항해야 한다.</li>
+<li>결정을 내릴 때 과거를 잣대로 삼고, 일이 틀어지면 내 탓이 아니라고 미리 합의해 두는 것은 피해자로 사는 방식이다.</li>
+<li>저자가 권하는 다짐은 이렇다. 누구도 내게 행동이나 감정을 강요하지 않으며, 모두 내 선택이고 내가 책임진다.</li>
+</ul>
+<h3>4. 언어가 감정과 과거를 만든다 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=829s">13:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=1187s">19:47</a>)</h3>
+<ul>
+<li>&quot;아버지는 떠났다&quot;는 일어난 사건이고, &quot;아버지는 나를 버렸다&quot;는 덧붙인 이야기다. 같은 사연을 반복하면 둘을 구분하지 못하게 된다.</li>
+<li>저자는 감정에 이름을 붙이는 순간 그 감정이 빚어진다고 설명하며, 신경과학이 이를 증명했다고 주장한다.</li>
+<li>자신을 이해하려면 어린 시절의 상처나 애착 유형을 뒤지기보다 평소에 입에 달고 사는 말에 귀를 기울여야 한다.</li>
+</ul>
+<h3>5. 자신과의 약속 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=1188s">19:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=1578s">26:18</a>)</h3>
+<ul>
+<li>알람을 다시 누르거나 할 일을 못 본 척하는 작은 자기 방치가 자신과의 관계를 갉아먹는다.</li>
+<li>남과의 약속은 지키면서 자신과의 약속은 쉽게 어긴다. 그래서 스스로에게 최악의 친구가 된다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;하겠다고 다짐&quot;] --&gt; B[&quot;1단계: 아무것도 하지 않음&quot;]
+  B --&gt; C[&quot;2단계: 핑계로 합리화&quot;]
+  C --&gt; D[&quot;자신의 말을 가볍게 여김&quot;]
+  D --&gt; A
+</code></pre>
+<ul>
+<li>일주일 동안 첫 알람에 일어나 보거나, 미뤄 둔 일 3~5가지를 골라 끝내 본다. 크기와 상관없이 주도권을 되찾는 발판이 된다.</li>
+<li>자신을 존중하는 가장 확실한 방법은 뱉은 말을 끝까지 책임지는 것이다.</li>
+<li>언어는 수레를 끄는 말, 행동은 고삐를 쥔 마부, 감정은 뒤따르는 수레에 비유된다.</li>
+</ul>
+<h3>6. 미루기와 '지금' (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=1579s">26:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=2028s">33:48</a>)</h3>
+<ul>
+<li>&quot;나중에 할 거야&quot;는 결국 &quot;지금은 안 해&quot;라는 결론을 합리화하는 말이다. 미루기는 단순한 습관이 아니라 삶의 방식이다.</li>
+<li>우리는 늘 지금에 있지만 과거와 미래에 정신이 팔려 눈앞의 현실을 보지 못한다. 어린 시절에는 시간을 쪼개지 않고 살았지만, 어른이 되면서 그 감각을 잃었다.</li>
+</ul>
+<h3>7. 시간이 아니라 지금만 있다 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=2029s">33:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=2314s">38:34</a>)</h3>
+<ul>
+<li>저자는 지금이 스쳐 가는 순간이 아니라 삶의 모든 일이 펼쳐지는 단 하나의 공간이며, 시간은 세상을 이해하려고 만든 도구라고 주장한다.</li>
+<li>&quot;거기&quot;에 도착하면 모든 것이 해결된다는 생각은 신기루다.</li>
+<li>삶은 해결해야 할 문제가 아니라 겪어야 할 경험이다.</li>
+</ul>
+<h3>8. 의미와 선택, 그리고 행동 (<a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=2315s">38:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=1utKJadpESs&amp;t=2687s">44:47</a>)</h3>
+<ul>
+<li>하겠다고 말한 것을 약속한 시간에 최선의 방식으로 실천하는 것이 삶의 토대다.</li>
+<li>사르트르의 『존재와 무』를 들어, 우주는 인간에게 무관심하며 인간을 정의하는 것은 스스로 부여한 의미와 선택이라고 말한다.</li>
+<li>힘든 상황에서는 &quot;나는 지금 이 상황에 어떤 의미를 부여하고 있는가?&quot;라고 물어본다.</li>
+<li>낡은 정체성과 꼬리표를 버리고, 내가 누구인지 스스로 창조해 지금 행동해야 한다.</li>
+</ul>
+</article></details><!--bfbe47e6ea90db40e25e9a69a2a8919f351eed24--><details id="gAbe5940NBU"><summary><span class="title">방을 치웠을 뿐인데 운이 트이기 시작했다 ∎ 마스다 미츠히로 ∎ 서스테인</span><span class="core">마스다 미츠히로의 책 『방을 치웠을 뿐인데 운이 트이기 시작했다』를 읽어 주는 영상이다. 저자는 방이 곧 그 사람의 마음과 현재의 삶을 보여 주므로, 환기, 버리기, 더러움 없애기, 정리 정돈의 순서로 공간을 바꾸면 마음과 행동, 나아가 인생까지 바뀐다고 주장하며 이를 &quot;청소력&quot;이라고 부른다.</span><span class="meta">2026-10-28 · 37분 24초</span><button type="button" class="star" data-star="gAbe5940NBU" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>마스다 미츠히로의 책 『방을 치웠을 뿐인데 운이 트이기 시작했다』를 읽어 주는 영상이다. 저자는 방이 곧 그 사람의 마음과 현재의 삶을 보여 주므로, 환기, 버리기, 더러움 없애기, 정리 정돈의 순서로 공간을 바꾸면 마음과 행동, 나아가 인생까지 바뀐다고 주장하며 이를 &quot;청소력&quot;이라고 부른다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자와 청소력 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=234s">03:54</a>)</h3>
+<ul>
+<li>저자는 청소력 연구회 대표이며, 청소업을 하면서 공간과 인생의 관계를 깨달았다. 청소력 시리즈는 누적 400만 부가 판매되었다.</li>
+<li>현관에 물건이 쌓인 집의 사람은 여유가 없고, 화장실이 지저분한 기업은 인간관계와 제품에서도 문제가 드러났다고 한다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;환기&quot;] --&gt; B[&quot;버리기&quot;]
+  B --&gt; C[&quot;더러움 없애기&quot;]
+  C --&gt; D[&quot;정리 정돈&quot;]
+  D --&gt; E[&quot;인생이 순조로워진다고 주장&quot;]
+</code></pre>
+<h3>2. 방 칭찬과 성공한 경영자들 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=235s">03:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=398s">06:38</a>)</h3>
+<ul>
+<li>청소하기 전에 &quot;이렇게 되도록 열심히 살아온 나, 참 잘했어&quot;라고 자신을 칭찬한다. 저자는 이를 &quot;방 칭찬&quot;이라고 부른다.</li>
+<li>하워드 슐츠, 혼다 소이치로, 마쓰시타 고노스케는 청결을 중요하게 여겼다.</li>
+</ul>
+<h3>3. 환경이 사람을 만든다 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=399s">06:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=695s">11:35</a>)</h3>
+<ul>
+<li>깨진 유리창 이론은 작은 무질서를 방치하면 더 큰 범죄로 번진다는 것이다. 영상은 짐바르도의 방치 차량 실험과 뉴욕 지하철 정화 정책(중범죄 75% 감소)을 예로 든다.</li>
+<li>방의 모든 물건은 내가 그곳에 있어도 된다고 허락한 것이다.</li>
+<li>불교의 정보(正報, 자신의 내면)와 의보(依報, 환경)처럼 마음과 공간은 함께 정돈된다.</li>
+</ul>
+<h3>4. 세 가지 실천법 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=696s">11:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=901s">15:01</a>)</h3>
+<ul>
+<li>수도꼭지처럼 작은 곳 하나를 날마다 닦는다. 점차 청소 범위가 넓어진다.</li>
+<li>물건을 그냥 두지 않는다. 특히 탁자 위부터 치운다. 어수선한 시각 정보는 주의력을 빼앗는다.</li>
+<li>바닥에 물건을 두지 않는다. 저자는 소득이 높을수록 물건이 적고 바닥이 넓어 금전 운과 이어진다고 말한다.</li>
+</ul>
+<h3>5. 현관과 화장실 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=902s">15:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1253s">20:53</a>)</h3>
+<ul>
+<li>현관은 본래 깨달음의 세계로 들어가는 입구를 뜻하며, 현관이 깨끗한 집은 방도 깨끗했다고 한다.</li>
+<li>화장실 청소는 겸손과 감사를 기르는 일이다. 일본전산 창업자 나가모리 시게노부와 옐로햇 창업자 가기야마 히데사부로가 그 예다.</li>
+<li>화장실은 마음을 초기화하고 아이디어가 떠오르는 공간이기도 하다.</li>
+</ul>
+<h3>6. 부엌과 거실 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1254s">20:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1450s">24:10</a>)</h3>
+<ul>
+<li>부엌은 생명과 사랑이 순환하는 곳이며, 지저분하면 건강과 관계에도 영향을 준다.</li>
+<li>거실은 가정의 화목을 위한 공간이다. 저자가 상담한 문제 가정들은 거실이 어수선하다는 공통점이 있었다.</li>
+</ul>
+<h3>7. 버리기, 닦기, 정리의 의미 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1451s">24:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1748s">29:08</a>)</h3>
+<ul>
+<li>버리기는 과거의 굴레와 집착을 끊는 일이고, 더러움 없애기는 몸에 밴 마음의 습관을 씻는 일이다. 정리 정돈까지 마치면 해야 할 일이 분명해진다.</li>
+<li>대출 문제로 고민하던 30대 남성은 화장실을 닦은 지 5일 만에 어머니에게 품었던 외로움을 마주했고, 이후 반복해서 대출하는 습관이 사라졌다고 한다.</li>
+<li>석가의 제자 주리반특은 &quot;먼지를 털고 때를 없애라&quot;는 말을 되뇌며 청소해 깨달음에 이르렀다.</li>
+</ul>
+<h3>8. 습관 만들기 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1749s">29:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1949s">32:29</a>)</h3>
+<ul>
+<li>사람은 변화를 본능적으로 거부하며, 저자는 공간에도 기존 상태로 되돌리려는 관성이 있다는 가설을 말한다.</li>
+<li>영국 유니버시티 칼리지 런던의 연구에 따르면 즐거움과 연결한 행동일수록 습관이 되기 쉽다.</li>
+<li>작심삼일이라도 좋으며, 10초의 행동으로도 변화가 시작된다.</li>
+</ul>
+<h3>9. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=1950s">32:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=gAbe5940NBU&amp;t=2244s">37:24</a>)</h3>
+<ul>
+<li>운영자는 매일 10분씩 타이머를 맞추고 쓰지 않는 물건을 버리거나 나눈다. 휴대폰의 오래된 대화방과 연락처도 정리한다.</li>
+<li>물건이 너무 많으면 자기도 모르게 물건에 지배된다. 11년 전 세상을 떠난 어머니의 유품도 몇 점만 남기고 정리했다.</li>
+<li>마음이 어지러워 방이 어지러워지는 것일 수 있으며, 청소는 스트레스를 푸는 데 도움이 된다고 말한다.</li>
+</ul>
+</article></details><!--f7321d9ccd12ebc2d31023822e8da90974e6d191--><details id="KKCncbDN9_o"><summary><span class="title">사이토 다카시의 니체는 이렇게 말했다 ∎ 사이토 다카시 ∎ 부키</span><span class="core">사이토 다카시의 책 『니체는 이렇게 말했다』를 읽어 주는 영상이다. 질투와 타인의 시선에 휘둘리지 않고 홀로 설 수 있어야 한다. 사후의 구원이나 먼 미래에 기대지 말고 지금의 삶과 몸에 충실하면서, 자신을 끊임없이 넘어서는 초인을 향해 나아가라는 것이 이 책이 전하는 니체의 메시지다.</span><span class="meta">2026-10-22 · 44분 50초</span><button type="button" class="star" data-star="KKCncbDN9_o" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>사이토 다카시의 책 『니체는 이렇게 말했다』를 읽어 주는 영상이다. 질투와 타인의 시선에 휘둘리지 않고 홀로 설 수 있어야 한다. 사후의 구원이나 먼 미래에 기대지 말고 지금의 삶과 몸에 충실하면서, 자신을 끊임없이 넘어서는 초인을 향해 나아가라는 것이 이 책이 전하는 니체의 메시지다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개와 초인 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=172s">02:52</a>)</h3>
+<ul>
+<li>사이토 다카시는 일본 메이지대학교 문학부 교수이며, 어려운 지식을 쉽게 설명하는 베스트셀러 작가다.</li>
+<li>니체의 초인은 지금의 자신을 넘어서려고 미래를 향해 끊임없이 나아가는 사람이다. 저자는 &quot;초인을 향해 날아가는 화살&quot;이라는 표현을 삶의 근간으로 삼는다.</li>
+</ul>
+<h3>2. 니체의 삶과 질투 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=173s">02:53</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=419s">06:59</a>)</h3>
+<ul>
+<li>니체는 24세에 대학교수가 되었지만, 첫 저서 『비극의 탄생』이 학계에서 외면받았다. 바그너와의 결별, 루 살로메를 향한 사랑의 좌절, 건강 악화가 이어졌다.</li>
+<li>니체가 가장 경계한 마음의 병은 질투다. 마음속 질투를 도려내는 것이 자기 극복의 첫 과제다.</li>
+<li>누군가가 몹시 싫은 것은 그 사람에게서 자신의 부끄러운 면을 보기 때문이기도 하다. 중년이 되어서도 남을 시기한다면 자기 확신이 부족하다는 뜻이다.</li>
+</ul>
+<h3>3. 진정한 친구와 홀로서기 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=420s">07:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=543s">09:03</a>)</h3>
+<ul>
+<li>노예 같은 사람도, 남을 휘두르려는 사람도 진정한 친구를 가질 수 없다.</li>
+<li>니체에게 친구는 함께 더 높은 곳을 오르려는 사람이다. 저자는 『수타니파타』의 &quot;무소의 뿔처럼 혼자서 가라&quot;와 견주며, 스스로 판단하고 책임지는 단독자가 되라는 뜻으로 읽는다.</li>
+</ul>
+<h3>4. 삶을 즐기지 못하는 원죄 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=544s">09:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=745s">12:25</a>)</h3>
+<ul>
+<li>니체는 태어난 것 자체가 아니라 삶을 온전히 즐기지 못하는 것이 인간의 진짜 원죄라고 봤다.</li>
+<li>남을 따돌리고 괴롭히는 사람은 스스로 즐거움을 만들지 못해 타인의 고통을 쾌감으로 착각한다.</li>
+</ul>
+<h3>5. 현재의 긍정과 영원 회귀 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=746s">12:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=1003s">16:43</a>)</h3>
+<ul>
+<li>현재는 과거와 미래가 만나는 문이다. 우연히 겪은 모든 일을 지금의 나를 만든 필연으로 받아들일 때 삶을 긍정할 수 있다.</li>
+<li>사후의 낙원에 행복을 미루지 말고, 지금 잘 웃고 잘 먹고 잘 살아야 한다.</li>
+<li>영원 회귀는 같은 삶이 끝없이 반복된다 해도 후회 없이 견딜 만큼 살라는 사상이며, 실패해도 운명에 맞서라는 응원이다.</li>
+</ul>
+<h3>6. 대지에 충실하기 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=1004s">16:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=1503s">25:03</a>)</h3>
+<ul>
+<li>하늘을 날려면 먼저 서고, 걷고, 춤추는 법을 배워야 한다. 니체는 &quot;대지에 충실하라&quot;고 말한다.</li>
+<li>그는 인간 정신의 발전을 낙타, 사자, 어린아이의 세 단계로 나눴다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;낙타: 주어진 의무에 복종&quot;] --&gt; B[&quot;사자: 낡은 규율을 거부하고 자유를 얻음&quot;]
+  B --&gt; C[&quot;어린아이: 새로운 가치를 창조&quot;]
+</code></pre>
+<ul>
+<li>저자는 『죄와 벌』의 소냐가 대지에 입 맞추라고 한 장면과 불교의 오체투지를 예로 든다.</li>
+<li>솔로 등반가 야마노이 야스시는 마나슬루 북서벽 등반에 실패하고 내려오는 길에서도 살아 있다는 기쁨을 느꼈다.</li>
+<li>니체는 뇌만으로는 세상을 이해할 수 없다고 봤다. 몸의 긴장을 풀어야 대지의 힘을 느낄 수 있다.</li>
+</ul>
+<h3>7. 힘에의 의지와 아름다움 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=1504s">25:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=1759s">29:19</a>)</h3>
+<ul>
+<li>힘에의 의지는 남을 지배하려는 욕심이 아니라 생명이 지닌 삶의 의욕이다.</li>
+<li>아름다움을 접하면 삶의 활력이 커진다. 저자는 나이가 들수록 잃기 쉬운 웃음과 미적 감각을 지켜야 하며, 예술 교육이 중요하다고 말한다.</li>
+<li>『플랜더스의 개』의 네로처럼 예술을 동경하는 데 머물지 말고, 예술가처럼 더 높은 곳을 향해야 한다.</li>
+</ul>
+<h3>8. 가축의 삶을 거부하기 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=1760s">29:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=2147s">35:47</a>)</h3>
+<ul>
+<li>편안함과 시스템이 주는 쾌락에 길들면 주체성을 잃는다. 평판과 대중의 의견에 휩쓸리지 말아야 한다.</li>
+<li>니체는 교회에는 맞섰지만, 낡은 율법에 맞서 새로운 덕을 만든 인간 예수에게는 공감했다.</li>
+<li>시베리아 수용소의 수감자 간노는 사살 위험이 가장 큰 바깥 줄에 자처해 섰고, 끝까지 동료를 고발하지 않았다. 저자는 이를 니체의 초인다운 모습으로 본다.</li>
+</ul>
+<h3>9. 창조하는 삶 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=2148s">35:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=2344s">39:04</a>)</h3>
+<ul>
+<li>니체가 기독교를 비판한 큰 이유는 가치가 이미 정해져 있으면 인간의 창조가 필요 없어지기 때문이다.</li>
+<li>사람은 창조를 끝낸 때보다 한창 분투할 때 가장 뜨겁게 살아 있다. 뻔한 공감 뒤에 숨기보다 위험을 감수해야 발전한다.</li>
+</ul>
+<h3>10. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=2345s">39:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=KKCncbDN9_o&amp;t=2683s">44:43</a>)</h3>
+<ul>
+<li>운영자는 독서의 기능으로 배움, 즐거움, 정신의 성장을 꼽는다.</li>
+<li>젊을 때 지루했던 이광수의 『무정』과 난해했던 니체의 『차라투스트라는 이렇게 말했다』가 나이가 들어 다시 읽으니 깊이 다가왔다고 말한다.</li>
+<li>카프카의 말처럼 책은 얼어붙은 내면을 깨는 도끼가 되어야 하며, 니체는 인간답게 사는 길을 치열하게 탐구한 사람이라고 평한다.</li>
+</ul>
+</article></details><!--6530497e626980bcbd1f830ca7305bc7a7fde513--><details id="3v7WJQtqO0g"><summary><span class="title">이미 가진 사람으로 살아라 ∎ 주느비에브 베런드 ∎ 노들</span><span class="core">주느비에브 베런드의 책 『이미 가진 사람으로 살아라』를 읽어 주는 영상이다. 저자는 생각이 원인이고 현실은 결과이므로, 원하는 삶이 이미 이루어진 것처럼 마음에 그리고 믿되 그에 걸맞게 행동하고 남에게도 유익을 나눠야 한다고 말한다.</span><span class="meta">2026-10-21 · 40분 44초</span><button type="button" class="star" data-star="3v7WJQtqO0g" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>주느비에브 베런드의 책 『이미 가진 사람으로 살아라』를 읽어 주는 영상이다. 저자는 생각이 원인이고 현실은 결과이므로, 원하는 삶이 이미 이루어진 것처럼 마음에 그리고 믿되 그에 걸맞게 행동하고 남에게도 유익을 나눠야 한다고 말한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자와 편집자의 말 (<a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=218s">03:38</a>)</h3>
+<ul>
+<li>베런드는 프랑스 파리에서 태어난 뉴 사상 운동의 강연가이며, 현대 끌어당김의 법칙에 영향을 준 저술가로 소개된다. 이 책은 그의 개인 지도 강의를 문답 형식으로 엮은 것이다.</li>
+<li>편집자는 원하거나 상상한다고 모두 이루어지는 것은 아니며, 믿음이 행동으로 이어질 때 힘을 얻는다고 설명한다.</li>
+</ul>
+<h3>2. 내 안의 창조적인 힘 (<a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=219s">03:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=593s">09:53</a>)</h3>
+<ul>
+<li>사람들은 무언가를 원하면서도 자신에게는 불가능하다고 믿는다. 먼저 원하는 삶과 모습을 분명히 품어야 한다.</li>
+<li>전기의 원리를 몰라도 청소기를 쓰듯, 생명의 원리를 다 몰라도 그에 따라 살 수 있다.</li>
+<li>저자는 스승 토머스 트로워드의 가르침을 따라, 생각과 믿음에 응답하는 창조의 힘이 모든 생명 안에 있다고 말한다.</li>
+</ul>
+<h3>3. 생각이 원인, 현실은 결과 (<a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=594s">09:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=1146s">19:06</a>)</h3>
+<ul>
+<li>결과를 바꾸려면 마음속의 원인부터 바뀌어야 한다.</li>
+<li>사람은 온전한 존재이며 스스로 선택할 자유가 있다. 고통은 아는 것을 쓰지 않는 데서 온다.</li>
+<li>모든 사람은 하나의 생명으로 연결되어 있어, 남을 해치면 자신을 해치는 것이다.</li>
+<li>겨울나무가 봄에 싹을 틔우듯, 사람 안의 생명도 깨어나기를 선택하면 된다.</li>
+</ul>
+<h3>4. 베풂, 욕망, 상상력 (<a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=1147s">19:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=1497s">24:57</a>)</h3>
+<ul>
+<li>원하는 것은 무엇이든 될 수 있지만, 실제로 움직이고 실천해야 한다. 먼저 베풀어야 얻는다.</li>
+<li>저자는 모든 사람을 가난하거나 병든 존재가 아닌 완전한 존재로 본다.</li>
+<li>욕망은 성장으로 이끄는 충동이다. 불평하던 사람의 신발 속 모래알 이야기처럼 문제는 길이 아니라 자기 안에 있을 수 있다.</li>
+<li>상상력은 기를 수 있으며, 지식과 목적이 있어야 힘을 낸다.</li>
+</ul>
+<h3>5. 성공의 여덟 단계 (<a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=1498s">24:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=1918s">31:58</a>)</h3>
+<ul>
+<li>성공은 원하는 형태를 분명히 정하는 데서 시작한다. &quot;얼마나 얻을까&quot;보다 &quot;얼마나 많은 사람을 도울까&quot;를 물어야 한다. 헨리 포드의 값싼 자동차가 예다.</li>
+<li>은행이 빈둥거리며 쓰겠다는 사람에게 돈을 빌려주지 않듯, 자신만을 위한 바람은 이루어지기 어렵다.</li>
+<li>여덟 단계는 다음과 같다.
+<ul>
+<li>가장 원하는 것을 정한다.</li>
+<li>그 바람이 많은 사람에게 유익한지 살핀다.</li>
+<li>이미 이루어진 모습을 생생하게 그린다.</li>
+<li>두려움의 습관을 몰아낸다.</li>
+<li>바람을 준 힘이 방법도 준다고 믿는다.</li>
+<li>바람의 참된 목적을 자주 묵상한다.</li>
+<li>아침저녁으로 선하고 건설적인 생각만 품겠다고 다짐한다.</li>
+<li>소망을 누리는 모습을 자주 떠올린다.</li>
+</ul>
+</li>
+</ul>
+<h3>6. 확언과 호흡 (<a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=1919s">31:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=3v7WJQtqO0g&amp;t=2442s">40:42</a>)</h3>
+<ul>
+<li>부정적인 생각에서 벗어나려면 매 순간의 복을 찾아보도록 의도적으로 훈련한다. 구구단을 익히듯 끈기가 필요하다.</li>
+<li>&quot;삶이 줄 수 있는 가장 좋은 것은 지금 이미 내 것이다&quot; 같은 확언을 되뇐다. 영상은 다섯 가지 확언을 소개한다.</li>
+<li>아침에 따뜻한 물을 마신 뒤 배와 횡격막을 쓰는 호흡 연습 두 가지를 10일 동안 하면 활력에 도움이 된다고 말한다.</li>
+</ul>
+</article></details><!--1a573d622a0d7b7e68f0de8148dde0e0b914bb8f--><details id="XEzrf8bmqcQ"><summary><span class="title">이토록 타인이 홀가분해지는 순간 ∎ 네드라 글로버 타와브 ∎ 메이븐</span><span class="core">네드라 글로버 타와브의 책 『이토록 타인이 홀가분해지는 순간』을 읽어 주는 영상이다. 상대는 내가 바꿀 수 없지만 내가 무엇을 할지는 선택할 수 있다. 건강한 관계는 희생이 아니라 주고받음의 균형으로 유지되며, 그러려면 자신의 바운더리(심리적 경계선)를 분명히 알리고, 여러 사람에게 역할을 나누고, 상대가 자기 몫을 감당하도록 맡겨야 한다.</span><span class="meta">2026-10-13 · 46분 55초</span><button type="button" class="star" data-star="XEzrf8bmqcQ" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>네드라 글로버 타와브의 책 『이토록 타인이 홀가분해지는 순간』을 읽어 주는 영상이다. 상대는 내가 바꿀 수 없지만 내가 무엇을 할지는 선택할 수 있다. 건강한 관계는 희생이 아니라 주고받음의 균형으로 유지되며, 그러려면 자신의 바운더리(심리적 경계선)를 분명히 알리고, 여러 사람에게 역할을 나누고, 상대가 자기 몫을 감당하도록 맡겨야 한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개와 프롤로그 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=211s">03:31</a>)</h3>
+<ul>
+<li>타와브는 250만 팔로워를 보유한 미국의 공인 심리 치료사이며, 대표작 『나는 내가 먼저입니다』는 35개 언어로 번역되었다.</li>
+<li>타인의 변화를 내 과제로 삼으면 감정의 주도권이 그 사람에게 넘어간다. 상대가 달라지지 않는 것은 내 책임이 아니며, 남을지, 거리를 둘지, 떠날지는 내가 고를 수 있다.</li>
+<li>남의 문제를 대신 짊어지면 그 사람은 스스로 해결할 힘을 기를 기회를 잃는다.</li>
+</ul>
+<h3>2. 주고받음의 균형과 도움의 원칙 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=212s">03:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=476s">07:56</a>)</h3>
+<ul>
+<li>끊임없이 내주어야만 사랑받는다고 믿는 사람은 균형이 깨진 관계에서도 거리를 두지 못한다.</li>
+<li>요청받지 않은 도움은 주지 않는다. 돕고 싶다면 넘겨짚지 말고 직접 묻는다.</li>
+<li>여력이 있고, 보답이 없어도 크게 억울하지 않을 때 돕는다.</li>
+<li>&quot;예&quot;라는 대답을 5초만 미룬다. 거절할 때는 이유를 길게 붙이지 않고 &quot;그건 어렵겠어요&quot;라고 답한다.</li>
+<li>부탁을 들어줄 때도 할 수 있다고 생각되는 일의 60% 정도에만 &quot;예&quot;라고 한다.</li>
+</ul>
+<h3>3. 타인은 행복의 원천이자 거울 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=477s">07:57</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=638s">10:38</a>)</h3>
+<ul>
+<li>정신분석가 로널드 페어베언은 사람의 가장 기본적인 본능이 대상 추구라고 봤다. 사회학자 찰스 호튼 쿨리는 타인에게 비친 모습으로 자아가 형성된다고 보고 이를 거울 자아라고 불렀다.</li>
+<li>스스로를 지킬 수 있다고 믿는 사람은 타인의 반응에 덜 연연하고, 연결도 유지한다.</li>
+</ul>
+<h3>4. 관계의 다양성과 변화 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=639s">10:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=925s">15:25</a>)</h3>
+<ul>
+<li>사회심리학자 엘리 핀켈에 따르면 현대의 결혼에는 사랑뿐 아니라 자아실현까지 기대된다. 사회적 관계가 줄면서 소수의 사람이 예전에 공동체가 나눠 맡던 역할을 떠안는다.</li>
+<li>가족은 안정감, 친구는 즐거움, 동료는 성취감, 이웃은 연결감을 준다. 자주 만나지 않더라도 다양한 사람을 만나는 편이 더 행복하다는 연구가 있다.</li>
+<li>&quot;떠날 인연은 떠나고 남을 사람은 남는다&quot;는 저자 할머니의 말처럼, 관계가 멀어졌다 가까워지는 것은 자연스럽다.</li>
+</ul>
+<h3>5. 자기 결정성 이론과 돕는 방법 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=926s">15:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1131s">18:51</a>)</h3>
+<ul>
+<li>에드워드 데시와 리처드 라이언은 자율성, 유능성, 관계성이 채워질 때 사람이 스스로 움직인다고 봤다.</li>
+<li>변화를 도우려면 먼저 공감하고, 열린 질문을 던진 뒤, 선택지를 함께 고민한다. 그 뒤에는 한 발 물러나 안전기지가 되어 준다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;정서적 공감&quot;] --&gt; B[&quot;방어를 내려놓음&quot;]
+  B --&gt; C[&quot;열린 질문으로 스스로 생각하게 함&quot;]
+  C --&gt; D[&quot;선택지를 함께 고민&quot;]
+  D --&gt; E[&quot;물러나서 믿고 지켜봄&quot;]
+</code></pre>
+<h3>6. 갈등과 기대를 다루는 법 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1132s">18:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1400s">23:20</a>)</h3>
+<ul>
+<li>가까운 사이일수록 기대가 커서 갈등이 생긴다. 전혀 싸우지 않는다면 한 사람이 참고 있거나 서로 피하는 것일 수 있다.</li>
+<li>막연한 기대는 구체적인 요청으로 바꾼다. &quot;이해해 줘&quot;보다 &quot;해결책부터 말하지 말고 10분만 들어 줘&quot;가 낫다.</li>
+<li>요구가 아니라 요청을 하고, 거절도 받아들일 준비를 한다.</li>
+<li>배우자 한 사람에게 모든 역할을 맡기지 않는다.</li>
+<li>모욕, 위협, 반복되는 거짓말처럼 받아들이지 않을 최저선은 서로 합의해 둔다.</li>
+</ul>
+<h3>7. 더 많은 사람이 필요하다는 신호 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1401s">23:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1605s">26:45</a>)</h3>
+<ul>
+<li>한두 사람과 모든 것을 함께하거나, 늘 같은 대화만 하거나, 인생의 새 국면에 맞는 사람이 곁에 없다면 관계를 넓혀야 할 신호일 수 있다. 다양한 관계를 찾는 것은 배신이 아니다.</li>
+<li>로라 카스텐슨의 사회 정서적 선택 이론에 따르면, 남은 시간이 한정되었다고 느낄수록 사람은 새로운 정보보다 정서적으로 의미 있는 관계를 우선한다.</li>
+</ul>
+<h3>8. 통제를 내려놓고 책임 나누기 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1606s">26:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1960s">32:40</a>)</h3>
+<ul>
+<li>모든 것을 따지지 말고 정말 중요한 것을 골라야 마음이 편해진다. 통제 욕구의 뿌리가 해결되지 않은 트라우마라면 치료가 필요하다.</li>
+<li>임파워먼트는 권한만 넘기는 것이 아니라, 일에 의미와 선택권과 영향력이 있다고 느끼게 하는 것이다.</li>
+<li>서툴다고 일을 빼앗으면 상대는 배울 기회를 잃고 지시를 기다리게 된다. 기준을 알려 주고 피드백한 뒤 다시 맡겨야 한다.</li>
+</ul>
+<h3>9. 바운더리를 알리는 법 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=1961s">32:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=2258s">37:38</a>)</h3>
+<ul>
+<li>바운더리는 시간, 감정, 공간, 돈 같은 영역에 타인이 어디까지 들어올 수 있는지 정하는 기준선이다. 작은 불편함을 계속 넘기면 큰 침범으로 이어진다.</li>
+<li>분노나 은근한 조종으로는 해결되지 않으며, 원하는 것을 분명히 말해야 한다.</li>
+<li>섣불리 사과하지 않고, 너무 많이 설명하지 않는다.</li>
+<li>짧고 분명하게, 침해당한 즉시 말하고, 필요하면 침착하게 반복한다.</li>
+</ul>
+<h3>10. 다름과 평정심 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=2259s">37:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=2563s">42:43</a>)</h3>
+<ul>
+<li>베른대학교의 클라우스 베데킨트가 한 티셔츠 실험에서 여성들은 면역 관련 유전자가 자신과 크게 다른 남성의 냄새를 더 좋아했다. 다르기 때문에 끌리고 다르기 때문에 싸우므로, 갈등 없는 커플은 불가능하다.</li>
+<li>평정심은 감정이 없는 상태가 아니라, 감정을 알아차리고 그 감정이 행동 전부를 결정하지 않게 하는 것이다.</li>
+<li>자신에게 가장 친절한 사람이 될 때 타인과의 관계에서도 더 자유롭고 단단하게 선택할 수 있다.</li>
+</ul>
+<h3>11. 채널 운영자의 생각 (<a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=2564s">42:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=XEzrf8bmqcQ&amp;t=2815s">46:55</a>)</h3>
+<ul>
+<li>운영자는 관계에 필요한 존중, 즐거움, 성장에 이익을 더한다. 셋이 없어도 이익이 있으면 관계가 유지되고, 손해만 계속되면 유지되기 어렵다는 것이다.</li>
+<li>좋은 관계는 모닥불을 쬘 때처럼 너무 가깝지도 멀지도 않은 적절한 거리에 달려 있다고 말한다.</li>
+</ul>
+</article></details><!--d590d327cecba2a6616453b6ef9a5b37f3e49c4b--><details id="W3aB4AukoaA"><summary><span class="title">은둔 (1·2부 통합) ∎ 조현 ∎ 불광출판사</span><span class="core">조현의 책 『은둔』을 1부와 2부로 나누어 읽어 주는 두 영상을 하나로 묶은 요약이다. 이 책은 고통을 자유로 바꾼 숨은 수행자들의 이야기다. 가족의 죽음, 가난, 죽음의 공포를 겪은 이들이 그 힘을 수행으로 돌렸고, 깨달음은 말이 아니라 삶과 행동, 솔직한 마음에서 드러난다는 점을 보여 준다.</span><span class="meta">2026-09-22 · 1시간 50분 54초</span><button type="button" class="star" data-star="W3aB4AukoaA" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=W3aB4AukoaA">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>조현의 책 『은둔』을 1부와 2부로 나누어 읽어 주는 두 영상을 하나로 묶은 요약이다. 이 책은 고통을 자유로 바꾼 숨은 수행자들의 이야기다. 가족의 죽음, 가난, 죽음의 공포를 겪은 이들이 그 힘을 수행으로 돌렸고, 깨달음은 말이 아니라 삶과 행동, 솔직한 마음에서 드러난다는 점을 보여 준다.</p>
+<h2>주요 내용 요약</h2>
+<p>이 글은 <a href="https://www.youtube.com/watch?v=W3aB4AukoaA">1부 영상</a>과 <a href="https://www.youtube.com/watch?v=eSPkVVx3LVo">2부 영상</a>의 내용을 주제별로 다시 배열했다. 각 구간의 &quot;1부&quot;와 &quot;2부&quot;는 해당 영상을 가리킨다.</p>
+<h3>1. 책과 지은이 (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=1s">1부 00:01 ~ 04:18</a>)</h3>
+<ul>
+<li>조현은 신문사에서 34년 일했고 그중 24년을 종교 전문 기자로 지냈다. 깊은 산의 수행자를 직접 찾아다니며 썼다.</li>
+<li>망국과 전쟁, 굶주림의 시대를 산 수행자들이 운명에 짓눌리지 않고 자유로워진 과정을 다룬다.</li>
+</ul>
+<h3>2. 목숨을 건 정진: 현기, 제선, 해수, 효봉</h3>
+<ul>
+<li><strong>현기</strong> (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=262s">1부 04:22 ~ 11:03</a>): 1981년부터 지리산 상무주암에서 30년 넘게 은둔했다. 지금 여기에 살고 화두를 놓치지 말라고 가르쳤다.</li>
+<li><strong>제선</strong> (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=667s">1부 11:07 ~ 21:44</a>): 아들을 갑자기 잃고 떠돌다 출가했다. 기도 중에 자신이 버린 개의 기억을 떠올리며 인과를 깨달았다고 전한다. 6년 동안 문을 봉한 무문관에서 수행한 뒤 자취를 감추었다.</li>
+<li><strong>해수</strong> (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=1310s">1부 21:50 ~ 28:31</a>): 남의 눈치를 보지 않는 괴각승이었다. 눕지 않고 정진했고, 차를 나누던 자리에서 앉은 채 입적했다.</li>
+<li><strong>효봉</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=2137s">2부 35:37 ~ 42:15</a>): 일제의 판사였으나 독립투사에게 사형을 선고한 뒤 모든 것을 버리고 37세 무렵 출가했다. 자리에서 일어날 줄 몰라 &quot;절구통 수좌&quot;라 불렸다. 아들이 보고 싶지 않느냐는 물음에는 보고 싶다고 숨김없이 답했다.</li>
+</ul>
+<h3>3. 경허에서 이어지는 법맥: 경허, 만공, 한암, 탄허</h3>
+<ul>
+<li><strong>경허</strong> (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=1718s">1부 28:38 ~ 41:38</a>): 강사로 이름났지만 콜레라가 도는 마을에서 죽음의 공포를 느끼고 강원을 닫았다. &quot;소가 되어도 코뚜레 뚫을 콧구멍이 없다&quot;는 말에 깨쳤다. 여인에게 허락 없이 입을 맞추는 등 파격이 심했고, 버림받은 나병 환자를 돌보기도 했다. 말년에는 이름을 숨기고 훈장으로 살았다.</li>
+<li><strong>만공</strong> (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=2837s">1부 47:17 ~ 55:53</a>): 경허의 제자다. 신통에 집착하지 말라는 꾸중을 듣고, 여러 해의 정진 끝에 31세에 크게 깨쳤다. 비구니에게 참선의 길을 열고 비구와 경쟁하며 정진하게 했다.</li>
+<li><strong>한암</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=1821s">2부 30:21 ~ 35:26</a>): 보조국사의 『수심결』을 읽고 구도에 나서 경허를 만났다. 29세에 통도사 조실이 되었지만 부족함을 느끼고 홀로 우두암에서 목숨을 건 정진을 했다.</li>
+<li><strong>탄허</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=2679s">2부 44:39 ~ 52:43</a>): 유학과 도교에 밝은 천재로 한암에 이어 오대산을 이끌며 불교의 선과 교를 아울렀다. 새벽 3시에 일어나 하루 일을 마치는 생활을 지켰다. 월남전의 결과와 지구의 미래에 관한 예언도 남겼다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+  A[&quot;경허&quot;] --&gt; B[&quot;만공&quot;]
+  A --&gt; C[&quot;한암&quot;]
+  C --&gt; D[&quot;탄허&quot;]
+</code></pre>
+<h3>4. 파격과 양심: 춘성, 삼성</h3>
+<ul>
+<li><strong>춘성</strong> (<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=2504s">1부 41:44 ~ 47:12</a>): 만해 한용운의 유일한 상좌다. 격식과 체면에 얽매이지 않는 언행으로 유명했지만, 이불을 태워 버리고 거의 눕지 않을 만큼 수행에는 철저했다.</li>
+<li><strong>삼성</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=7s">2부 00:07 ~ 17:52</a>): 계를 받는 자리에서 살생과 음행을 한 적이 있다고 사실대로 답해 수계식이 중단되었다. 병뚜껑을 동전으로 착각한 자신을 부끄러워하며 53일간 단식하다 평생의 장애를 얻었다. 불교계의 위선과 권력에 대한 침묵을 거세게 비판했다. 양심이 곧 불성이며, 행동하지 않는 깨달음은 휴지 조각과 같다고 보았다.</li>
+</ul>
+<h3>5. 삶과 죽음으로 보인 수행: 석봉, 취봉, 정영</h3>
+<ul>
+<li><strong>석봉</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=1078s">2부 17:58 ~ 26:16</a>): 화를 잘 내던 사람이 화를 놓겠다고 다짐한 뒤 40여 년을 거의 말없이 살았다. 참는 것이 가장 강하고 만족을 아는 이가 가장 부자라고 했다.</li>
+<li><strong>취봉</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=1579s">2부 26:19 ~ 30:15</a>): 전 재산을 나누어 주고 부처님께 작별을 고한 뒤 담담히 죽음을 맞았다. 좌선보다 삶으로 행하는 선을 중시했다.</li>
+<li><strong>정영</strong> (<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=2542s">2부 42:22 ~ 44:31</a>): 20여 년을 홀로 정진했다. 남에게 박수받으려는 계행은 해가 되며, 수행의 정신을 잃지 않는 것이 핵심이라고 했다.</li>
+</ul>
+<h3>6. 채널 운영자의 생각</h3>
+<ul>
+<li>(<a href="https://www.youtube.com/watch?v=W3aB4AukoaA&amp;t=3358s">1부 55:58 ~ 57:06</a>) 눈물도 흘리고 정신이 번쩍 나기도 해 일주일에 걸쳐 읽었다며, 마음공부와 참선에 관심 있는 사람에게 권한다.</li>
+<li>(<a href="https://www.youtube.com/watch?v=eSPkVVx3LVo&amp;t=3169s">2부 52:49 ~ 53:42</a>) 수행자들의 지독한 정신을 보며 자신은 무엇이라도 그렇게 살아 본 적이 있는지 돌아보게 되었다고 말한다.</li>
+</ul>
+</article></details><!--7dd053801594b90d7bb3da61d458f17e135f836b--><details id="ROd-eiaNp1Y"><summary><span class="title">책한민국의 첫 책 “나로 살아가는 연습”(국일미디어)이 출간되었습니다~ 마음에 새기며 내 손으로 적어 보는 필사 책입니다.^^</span><span class="core">채널 운영자인 책한민국이 자신의 첫 책 『나로 살아가는 연습: 하루 한 장 나를 만나는 인생 필사』를 읽어 주는 영상이다. 남의 욕망과 생각, 자신의 감정에 끌려다니지 말고 삶의 주인이 되어야 한다고 말한다. 인용문과 짧은 글을 천천히 읽고 손으로 써 보면서 자신의 답을 만들어 가도록 권한다.</span><span class="meta">2026-09-20 · 55분 1초</span><button type="button" class="star" data-star="ROd-eiaNp1Y" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>채널 운영자인 책한민국이 자신의 첫 책 『나로 살아가는 연습: 하루 한 장 나를 만나는 인생 필사』를 읽어 주는 영상이다. 남의 욕망과 생각, 자신의 감정에 끌려다니지 말고 삶의 주인이 되어야 한다고 말한다. 인용문과 짧은 글을 천천히 읽고 손으로 써 보면서 자신의 답을 만들어 가도록 권한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개와 프롤로그 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=262s">04:22</a>)</h3>
+<ul>
+<li>저자는 중증 아토피로 고생하다가 명상을 만난 뒤 공무원을 그만두고, 명상과 마음 경영을 공부하며 책을 소개하는 유튜버로 살고 있다.</li>
+<li>정말 원하는 삶을 살고 있는지, 누구의 삶을 살고 있는지 가끔 멈춰서 물어야 한다.</li>
+<li>필사는 문장을 손으로 쓰며 자신과 대화하는 시간이다. 글씨를 예쁘게 쓰는 것보다 마음과 만나는 것이 중요하다.</li>
+</ul>
+<h3>2. 인생의 주인공과 세 가지 삶 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=263s">04:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=528s">08:48</a>)</h3>
+<ul>
+<li>인생은 각본 없는 권투 시합이며 상대는 나 자신이다. 타인은 링 밖의 관객이다.</li>
+<li>살아지는 삶은 떠밀려 시간을 때우는 삶이다. 살아내는 삶은 욕망과 두려움에 휘둘리며 견디는 삶이다. 살아가는 삶은 주인공으로서 꿈을 향해 나아가는 삶이다.</li>
+</ul>
+<h3>3. 고통과 실패 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=529s">08:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=917s">15:17</a>)</h3>
+<ul>
+<li>인생은 짧고 뜻밖의 시련도 찾아오지만, 산다는 것은 날마다 다시 일어서는 일이다.</li>
+<li>만물에 상반된 면이 함께 있듯, 길 하나가 막히면 다른 길이 열린다.</li>
+<li>근육이 실패 지점 너머에서 자라듯, 성장은 실패를 거쳐야 온다.</li>
+</ul>
+<h3>4. 남의 욕망과 생각에서 벗어나기 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=918s">15:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=1178s">19:38</a>)</h3>
+<ul>
+<li>자크 라캉의 말처럼 우리는 타인의 욕망을 자기 욕망으로 착각하곤 한다.</li>
+<li>자기 생각이라고 믿는 것도 환경과 교육에서 온 것일 수 있다. 저자는 남의 생각을 품고 사는 모습을 뻐꾸기의 탁란에 빗댄다.</li>
+</ul>
+<h3>5. 자기 사랑과 겸손 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=1179s">19:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=1409s">23:29</a>)</h3>
+<ul>
+<li>자신을 사랑하지 않는 사람은 타인도 사랑하지 못한다. 자기 사랑은 정신을 건강하게 세우는 일이다.</li>
+<li>능력이 부족할수록 자신이 모른다는 사실을 모르기 쉽다(더닝 크루거 효과). &quot;모른다&quot;고 인정해야 배울 수 있다.</li>
+</ul>
+<h3>6. 책임과 홀로서기 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=1410s">23:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=1570s">26:10</a>)</h3>
+<ul>
+<li>행동에는 결과가 따르고, 책임질 사람은 자신뿐이다.</li>
+<li>감정과 욕망이 주인 행세를 하게 두지 말고, 누구에게도 기대지 않고 홀로 서야 한다.</li>
+</ul>
+<h3>7. 꿈과 운명 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=1571s">26:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2148s">35:48</a>)</h3>
+<ul>
+<li>희망과 꿈은 품는 사람이 있어야 존재한다. 꿈은 종착지가 아니라 북극성 같은 방향이다.</li>
+<li>사람은 우주가 피워 낸 꽃이므로 자신을 가볍게 여기지 말아야 한다.</li>
+<li>운명이 카드를 나눠 주지만 플레이는 내가 한다.</li>
+<li>목적지가 있으면 항해이고, 없으면 조난이다.</li>
+<li>미운 오리 새끼가 백조임을 깨달은 것처럼, 먹고사는 일에만 매몰되지 말고 잠재력을 펼쳐야 한다.</li>
+</ul>
+<h3>8. 마음의 크기와 변화 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2149s">35:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2363s">39:23</a>)</h3>
+<ul>
+<li>마음은 바다처럼 넓어지기도 하고 바늘 하나 꽂을 곳 없이 좁아지기도 한다. 삶의 수준은 마음의 수준이다.</li>
+<li>모든 것은 변하고 사람의 마음은 특히 빠르게 변하므로, 내 마음을 곧 나나 진실이라고 믿지 말아야 한다.</li>
+</ul>
+<h3>9. 성찰과 자기 구박 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2364s">39:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2551s">42:31</a>)</h3>
+<ul>
+<li>사람에게는 실수할 권리가 있다. 성찰은 잘못을 인정하고 수습해 다시 반복하지 않는 것이다.</li>
+<li>자기 구박은 과거를 되씹으며 자신을 짓밟는 일이다. 성찰은 하되 자신을 격려해야 한다.</li>
+</ul>
+<h3>10. 평정과 욕망, 사유 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2552s">42:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2939s">48:59</a>)</h3>
+<ul>
+<li>『장자』의 목계(나무 닭)처럼 도발에 흔들리지 않는 평정이 가장 강한 무기다.</li>
+<li>성적을 강요하며 폭력을 쓴 어머니를 아들이 살해한 사건을 들어, 욕망이 가장 가까운 관계마저 파괴한다고 경고한다.</li>
+<li>땔감을 계속 넣으면 불이 꺼지지 않듯, 욕망을 키우면서 괴롭지 않기를 바랄 수는 없다.</li>
+<li>사유는 인간을 인간답게 하는 속성이며, 날마다 사유하며 더 지혜로워져야 한다.</li>
+</ul>
+<h3>11. 한 번뿐인 삶과 사람 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=2940s">49:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=3195s">53:15</a>)</h3>
+<ul>
+<li>니체의 영원 회귀는 무한히 반복되어도 좋을 만큼 후회 없이 살라는 뜻으로 읽는다.</li>
+<li>사람은 이익이나 기분이 상하면 돌변할 수 있다. 누군가를 다 안다고 속단하지 말아야 한다.</li>
+</ul>
+<h3>12. 에필로그 (<a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=3196s">53:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=ROd-eiaNp1Y&amp;t=3300s">55:00</a>)</h3>
+<ul>
+<li>인생에서 가장 먼 길은 나에게 돌아오는 길일지도 모른다.</li>
+<li>인생은 정답을 찾는 일이 아니라 자기만의 답을 만드는 과정이며, 이제 자신의 문장을 써 내려가기를 바란다.</li>
+</ul>
+</article></details><!--a490321acc3c5f0fa4af2449407b3ac462bbea7c--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

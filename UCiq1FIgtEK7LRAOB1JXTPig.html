@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCiq1FIgtEK7LRAOB1JXTPig"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Silicon Valley Girl</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="sHHYVvG_C4Q"><summary><span class="title">Wharton’s Top AI Professor: Stop Starting Software Companies — The Real AI Money Is Here</span><span class="core">와튼의 이선 몰릭(Ethan Mollick)은 AI로 무엇이든 만들기 쉬워진 만큼 더 큰 목표를 잡되, 자신의 차별점이 걸린 영역에서는 선택권과 사고 과정을 AI에 넘기지 말라고 말한다. 아이디어는 먼저 스스로 내고, 에이전트에게는 팀을 관리하듯 중간 보고와 선택 지점을 정해 두어야 한다. 기술을 AI에 내주면 되찾지 못할 수 있으므로 중요한 영역에는 일부러 마찰을 남기고, 조직은 신입을 키우는 훈련을 다시 설계해야 한다.</span><span class="meta">2026-11-03 · 53분 41초</span><button type="button" class="star" data-star="sHHYVvG_C4Q" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>와튼의 이선 몰릭(Ethan Mollick)은 AI로 무엇이든 만들기 쉬워진 만큼 더 큰 목표를 잡되, 자신의 차별점이 걸린 영역에서는 선택권과 사고 과정을 AI에 넘기지 말라고 말한다. 아이디어는 먼저 스스로 내고, 에이전트에게는 팀을 관리하듯 중간 보고와 선택 지점을 정해 두어야 한다. 기술을 AI에 내주면 되찾지 못할 수 있으므로 중요한 영역에는 일부러 마찰을 남기고, 조직은 신입을 키우는 훈련을 다시 설계해야 한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 야심을 가르치는 법 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=204s">03:24</a>)</h3>
+<ul>
+<li>게스트는 와튼에서 창업과 혁신을 가르치고 생성형 AI 랩을 이끄는 교수이며, 저서 Co-Intelligence를 냈다.</li>
+<li>학생에게 &quot;그것보다 더 할 수 있는 게 뭔가&quot;를 묻고, 야심 있는 동료들 속에 두면 장벽이 낮아진다.</li>
+<li>ChatGPT 출시 직후의 수업에서 한 학생이 수업 시간 안에 학기 프로젝트를 코딩해 냈다.</li>
+<li>외과의사, 금융인, NGO 종사자, 군인 등 분야 전문가들이 공급망 추적이나 환자 안내처럼 자신이 잘 아는 문제를 실제 제품으로 만들고 있다.</li>
+</ul>
+<h3>2. 반복해서 실패하는 아이디어와 큰 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=204s">03:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=399s">06:39</a>)</h3>
+<ul>
+<li>부동산 중개인을 없애겠다는 아이디어는 사회·정치·법적으로 얽힌 구조 때문에 계속 실패해 왔다.</li>
+<li>학생들은 자기 학생 시절의 문제(집밥 배달, 학기 사이 짐 보관)에 좁게 갇히기도 한다.</li>
+<li>진행자는 DoorDash와 Airbnb를 비슷한 아이디어가 성공한 예로 든다. 몰릭은 처음부터 걸러낼 수는 없다고 답한다.</li>
+<li>처음부터 시작한다면 크게 겨냥하라. 야심은 좋은 인재를 모으고 자기실현적 효과를 낸다. 다만 창업 초기와 확장 단계는 다른 기술이 필요하다.</li>
+</ul>
+<h3>3. 소프트웨어 창업과 SaaS의 미래 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=399s">06:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=645s">10:45</a>)</h3>
+<ul>
+<li>산업혁명 때 큰돈을 번 사람은 증기기관을 판 사람이 아니었다. 곡괭이를 팔기보다 새 기술로 금광을 직접 캐라고 말한다.</li>
+<li>SaaS 모델은 위협받고 있으며, 소프트웨어는 팔 상품보다 다른 일을 하기 위한 기본 도구가 되고 있다.</li>
+<li>기업들은 스타트업이 파는 LLM 기능을 직접 만들 수 있음을 깨닫고 있다. 그래도 Slack 같은 업체를 당장 버리지는 않는다.</li>
+<li>기술을 모르는 사람도 필요한 도구를 직접 만들 수 있게 된 것은 큰 해방이다.</li>
+<li>(10:46부터 MongoDB 광고)</li>
+</ul>
+<h3>4. AI 조언은 잘하는 사람을 더 돕는다 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=727s">12:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=963s">16:03</a>)</h3>
+<ul>
+<li>GPT-4로 조언받은 케냐 창업자 연구에서, 이미 잘하던 사람은 이익이 18% 늘었지만 고전하던 사람은 조언을 실행하지 못했다.</li>
+<li>AI를 잘 쓰려면 깊은 지식, 넓은 지식, 주도성, 좋은 것을 고르는 안목(taste)이 필요하다.</li>
+<li>모두가 같은 AI에게 전략을 물으면 결과가 비슷해진다. AI의 아이디어는 인간 집단의 아이디어가 가진 다양성 전체를 덮지 못한다.</li>
+<li>승부를 보는 영역에서는 사람의 변주가 차별점이 되어야 한다.</li>
+</ul>
+<h3>5. 안목과 판단 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=963s">16:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1127s">18:47</a>)</h3>
+<ul>
+<li>안목은 좋은 예와 나쁜 예를 많이 보고, 왜 그런지 말할 언어를 배우면서 길러진다.</li>
+<li>AI도 긴 작업에서 판단과 창의적 결정을 한다. 문제는 그것이 내가 내릴 결정과 맞느냐다.</li>
+<li>수학에서는 AI가 증명을 쏟아내면서, 아름답거나 배울 것이 있는 증명이어야 가치가 있다는 점이 드러나고 있다.</li>
+</ul>
+<h3>6. 무너진 도제식 훈련 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1127s">18:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1335s">22:15</a>)</h3>
+<ul>
+<li>AI는 튜터로 쓰면 훌륭하지만 답을 베끼면 배운 것 같아도 배우지 못한다.</li>
+<li>신입이 허드렛일을 하며 일을 배우던 구조가 깨졌다. 신입은 AI의 답을 그대로 내고, 중간 관리자는 직접 AI를 쓴다.</li>
+<li>개인은 무엇을 AI에 내줄지 의식적으로 정하고, 중요한 영역에는 일부러 마찰을 남겨야 한다.</li>
+<li>기업은 시니어만 뽑는 쉬운 길 대신, 비효율을 감수하는 훈련을 업무의 일부로 만들어야 한다.</li>
+</ul>
+<h3>7. 들쭉날쭉한 경계와 가치 있는 기술 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1335s">22:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1546s">25:46</a>)</h3>
+<ul>
+<li>AI는 뜻밖의 일을 잘하고 뜻밖의 일을 못한다. 이 경계가 들쭉날쭉한 한 사람이 메워야 할 병목이 남는다.</li>
+<li>코딩을 평범하게 하던 사람이 비전이나 소통 능력으로 더 나아질 수 있고, 가치 있는 기술은 빠르게 바뀔 것이다.</li>
+<li>에이전트 시대에는 전문성이 높은 사람이 AI에서 가장 큰 이득을 보는 경향이 나타나고 있다. AI의 사고방식을 이해하는 감각도 도움이 된다.</li>
+<li>협상 에이전트 연구에서, 협상 에이전트를 잘 만드는 사람은 실제 협상을 잘하는 사람과 꼭 같지 않았고 여성이 남성보다 훨씬 잘 만들었다.</li>
+</ul>
+<h3>8. 위임과 아이디어 내기 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1546s">25:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1740s">29:00</a>)</h3>
+<ul>
+<li>자기 작업 과정을 AI에 복제하기보다, 팀에 일을 맡기듯 위임하고 어디서 틀리는지 파악하라.</li>
+<li>몰릭은 모든 글의 초고를 직접 쓴다. 그러지 않으면 AI가 생각을 지배한다.</li>
+<li>브레인스토밍처럼, 아이디어는 먼저 혼자 적고 그다음에 AI를 써야 다양성이 유지된다.</li>
+</ul>
+<h3>9. 땀 흘리는 사고와 실행 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1743s">29:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1996s">33:16</a>)</h3>
+<ul>
+<li>불편하지 않으면 배우거나 생각하고 있지 않을 가능성이 높다. 이를 바람직한 어려움이라고 부른다.</li>
+<li>아이디어를 많이 내는 사람이 좋은 아이디어도 많이 낸다(equal odds rule). 창의성이 약한 사람은 AI의 도움을 더 받으면 된다.</li>
+<li>아이디어 검증 비용이 바닥까지 내려갔으므로 시험해 보지 않을 핑계가 없다. AI 가상 고객은 첫 점검에 쓸 만하다.</li>
+<li>좋은 아이디어는 실행과 결합할 때 가치가 있다.</li>
+</ul>
+<h3>10. 에이전트 관리법 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=1996s">33:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=2276s">37:56</a>)</h3>
+<ul>
+<li>사람에게 통하는 관리 기법은 AI에도 통한다.</li>
+<li>중간 확인 지점, 골라 볼 여러 예시, 좋고 나쁨의 기준을 명확히 지정하고, 초반에 방향을 자주 바로잡는다.</li>
+<li>가장 큰 실수는 에이전트를 너무 믿는 것이다. 지금의 화면들은 과정을 감추고 있어 보고하게 만들어야 한다.</li>
+<li>이야기의 형태를 연구할 때, 접근법 여러 개를 받고 몇 개를 시범 실행한 뒤 고르고 결합하는 식으로 이끌었다. 지루한 작업은 AI에, 흥미로운 결정은 자신에게 남긴다.</li>
+<li>자동화만 하는 세상이 아니라 사람을 증강하는 방향이 되어야 한다.</li>
+</ul>
+<h3>11. 고정 절차가 아닌 대화, 무엇을 맡길까 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=2310s">38:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=2580s">43:00</a>)</h3>
+<ul>
+<li>모델이 빨리 바뀌므로 고정 절차보다, 연구팀을 관리하듯 상호작용하며 배운다. 선택은 사람이 해야 누구나 뽑을 수 있는 결과를 넘는다.</li>
+<li>사실 확인은 매우 잘해서, 책의 오류뿐 아니라 인용한 논문과 AP 기사의 오류까지 찾았다.</li>
+<li>서류 작성 같은 잡무 능력은 기꺼이 잃겠다고 말한다.</li>
+<li>진행자는 비서 에이전트가 메일을 보내 버린 경험을 말한다. 신뢰는 낮은 위험의 일부터 쌓아야 하고, 지침을 볼 수 없는 도구는 더 불안하다.</li>
+</ul>
+<h3>12. 잦은 변화에 적응하기 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=2581s">43:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=2987s">49:47</a>)</h3>
+<ul>
+<li>모델과 화면이 예고 없이 바뀌어 신뢰를 다시 쌓아야 하며, 기업은 더 심하게 겪는다.</li>
+<li>코로나 때처럼 사람과 조직은 생각보다 잘 버티고 적응한다.</li>
+<li>진행자는 AI가 잊고 있던 과거 대화까지 찾아 쓰는 경험을 말하고, 몰릭은 AI가 책의 깊은 모순을 짚어 준다고 말한다.</li>
+<li>긴장과 반감은 당연하다고 인정하고, 더 할 수 있게 된 것에 집중하며 놀이하듯 실험하라.</li>
+</ul>
+<h3>13. 로컬 모델과 앞으로 (<a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=2987s">49:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=sHHYVvG_C4Q&amp;t=3232s">53:52</a>)</h3>
+<ul>
+<li>2030년까지 기업 업무의 50%가 로컬에서 돌아간다는 전망은 근거 없는 숫자라고 일축한다. 많은 기업은 로컬 실행을 원하지 않는다.</li>
+<li>오늘의 한계가 영원할 것처럼 여기지 말고, 아직 안 되는 개인 벤치마크를 몇 개 갖고 계속 시도하라.</li>
+<li>흥미로운 학술 논문, 처음부터 끝까지 만드는 스타트업, 읽고 싶은 이야기는 아직 안 된다.</li>
+<li>안목은 결국 각자의 것이고 AI끼리의 비슷함은 사람을 질리게 하므로, 당분간 사람의 안목이 더해질 자리가 남는다고 본다.</li>
+</ul>
+</article></details><!--6f43389d0ae2ffda40959b1946307daa806c3ae9--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

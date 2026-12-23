@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCA_hgsFzmynpv1zkvA5A7jA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">지식인사이드</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="cGT1YhZLzyw"><summary><span class="title">&quot;수천만 원 아낀다&quot; 최신 뇌과학이 밝힌, 치매를 예방하는 최고의 습관 ㅣ 글로벌초대석 EP.16 『뉴욕 촬영 』</span><span class="core">30년 넘게 뇌를 연구해 온 신경과학자이자 NYU 문리과대학 학장인 웬디 스즈키 박사는, 뇌는 고정되어 있지 않으며 생활 방식과 습관에 따라 나이에 상관없이 달라질 수 있다고 말한다. 모든 치매는 아직 완치할 수 없지만, 걷기 같은 유산소 운동, 사람들과의 교류, 충분한 수면, 머리를 쓰는 도전적인 활동은 뇌를 튼튼하게 만들고 치매 증상이 나타나는 시기를 늦추는 데 도움이 될 수 있다.</span><span class="meta">2026-12-10 · 28분 51초</span><button type="button" class="star" data-star="cGT1YhZLzyw" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>30년 넘게 뇌를 연구해 온 신경과학자이자 NYU 문리과대학 학장인 웬디 스즈키 박사는, 뇌는 고정되어 있지 않으며 생활 방식과 습관에 따라 나이에 상관없이 달라질 수 있다고 말한다. 모든 치매는 아직 완치할 수 없지만, 걷기 같은 유산소 운동, 사람들과의 교류, 충분한 수면, 머리를 쓰는 도전적인 활동은 뇌를 튼튼하게 만들고 치매 증상이 나타나는 시기를 늦추는 데 도움이 될 수 있다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 실제 뇌와 해마 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=222s">03:42</a>)</h3>
+<ul>
+<li>박사는 '베티'라는 이름을 붙인 실제 보존 뇌를 가져와 보여 준다.</li>
+<li>뇌 바깥을 덮은 피질은 뇌의 연산 능력을 담당한다. 깊은 주름 덕분에 둥근 머리 안에 최대한 넓은 면적이 들어간다.</li>
+<li>박사가 오래 연구한 해마는 측두엽 아래 깊숙한 곳에 있으며, 기억 기능에 결정적인 역할을 한다. 해마는 평생 개인의 역사를 기록해 '나는 누구인가'를 이루는 바탕이 된다.</li>
+</ul>
+<h3>2. 뇌 가소성: 뇌는 바꿀 수 있다 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=223s">03:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=297s">04:57</a>)</h3>
+<ul>
+<li>스트레스와 만성 불안은 뇌를 쪼그라들게 하는 요인이다.</li>
+<li>걷기를 포함한 신체 활동은 긍정적인 뇌 가소성을 높여 크고 튼튼한 뇌를 만드는 데 기여한다.</li>
+<li>박사는 &quot;뇌는 고정되어 있지 않다&quot;는 사실을 신경과학에서 가장 희망적인 발견이라고 부른다.</li>
+<li>몸을 움직이는지, 사람들과 교류하는지, 밤에 8시간을 자는지를 스스로 점검해 볼 것을 권한다.</li>
+</ul>
+<h3>3. 단순 건망증과 치매의 구분 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=298s">04:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=369s">06:09</a>)</h3>
+<ul>
+<li>누구나 깜빡할 수 있으며, 50~60대나 어린 자녀를 돌보는 부모처럼 신경 쓸 일이 많으면 더 잘 잊는다. 이것이 곧 치매를 뜻하지는 않는다.</li>
+<li>치매는 평범한 건망증보다 한 단계 심한 상태이지만 경계를 정확히 말하기는 어렵다.</li>
+<li>일상적인 일까지 기억하기 어려워졌다면 신경과 전문의를 찾아 인지 검사를 받는 것이 가장 좋다.</li>
+</ul>
+<h3>4. 아버지의 치매와 감정의 힘 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=370s">06:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=654s">10:54</a>)</h3>
+<ul>
+<li>박사는 뇌 기능 전문가로서 아는 것과 치매에 걸린 부모를 대하는 자녀가 되는 것은 전혀 다른 일이라고 말한다. 시험 문제로 내던 &quot;치매는 치료법이 없다&quot;는 사실이 자기 부모의 일이 되자 매우 감정적인 의미로 다가왔다.</li>
+<li>아버지가 치매 진단을 받은 뒤, 박사는 부모님께 앞으로 &quot;사랑해요&quot;라고 말해도 되는지 여쭈었다. 일본계 미국인 가정에서는 흔하지 않은 표현이었다.</li>
+<li>일주일 뒤 통화에서 최근 대화를 기억하지 못하던 아버지가 먼저 &quot;사랑한다&quot;고 말했고, 이후에도 통화할 때마다 그렇게 했다.</li>
+<li>박사는 감정적 울림이 편도체에서 처리되면서 해마가 중요한 일을 기억하도록 강하게 도왔기 때문이라고 설명한다.</li>
+</ul>
+<h3>5. 걷기와 치매 위험 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=655s">10:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=785s">13:05</a>)</h3>
+<ul>
+<li>진행자는 한국에서 치매 환자 한 명에게 드는 치료·돌봄·관리 비용이 약 2만 달러로 추산되며, 미국은 더 높다고 소개한다.</li>
+<li>평범한 사람이 가장 쉽게 시작할 수 있는 운동은 걷기다. 개선을 조금씩 쌓아 가는 '카이젠'처럼 자기 한계 안에서 조금씩, 꾸준히 하는 것이 중요하다.</li>
+<li>특히 나이가 들수록, 많이 걷는 것은 치매 발병을 늦추는 것과 강한 상관관계를 보인다.</li>
+<li>운동을 하지 않던 사람은 의학 단체들이 권하는 주 3회 유산소 걷기로 시작해 점차 늘려 가면 좋다.</li>
+<li>박사의 연구를 비롯한 여러 연구에서, 운동을 많이 할수록 운동하려는 동기도 커지는 것으로 나타났다.</li>
+</ul>
+<h3>6. 운동이 해마에 주는 효과 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=786s">13:06</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=945s">15:45</a>)</h3>
+<ul>
+<li>해마는 알츠하이머병에서 가장 큰 영향을 받는 부위이며, 해마 세포의 손상과 사멸이 기억 장애를 일으킨다.</li>
+<li>유산소 운동은 성장 인자를 자극해 해마에 새로운 세포가 자라게 한다. 빠르게 걷기로도 충분히 심박수를 높일 수 있다.</li>
+<li>운동이 알츠하이머 유전자를 가진 사람의 발병 자체를 막지는 못한다. 다만 해마가 튼튼하면 기억에 증상이 나타날 만큼 세포가 파괴되기까지 시간이 더 걸린다.</li>
+<li>50세를 비롯해 어느 나이에 시작해도 도움이 된다.</li>
+<li>박사는 평생 운동해 온 올림픽 선수와 그렇지 않은 사람의 뇌를 비교하는 연구를 해 보고 싶었지만, 아직 그런 연구를 한 사람은 없다고 말한다.</li>
+</ul>
+<h3>7. 카드 게임, 악기, 그리고 &quot;내 뇌는 원래 그래&quot; (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=946s">15:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1162s">19:22</a>)</h3>
+<ul>
+<li>연구 근거가 가장 많은 것은 신체 활동과 인지 활동이다.</li>
+<li>틱택토 같은 단순한 게임이 아니라, 체스나 외국어 학습처럼 뇌에 부담을 주는 활동이 좋다. 어렵게 공부할 때 느끼는 '인지적 마찰'은 뇌에 이롭다.</li>
+<li>악기 연주가 치매 위험을 낮춘다는 연구는 박사가 아는 한 없다. 다만 연주가 뇌를 바꾼다는 연구는 많으며, 바이올린 연주자는 손가락을 움직이는 손에 해당하는 운동 피질이 훨씬 크다.</li>
+<li>어느 나이의 뇌든 배울 능력이 있다. 너무 큰 단계를 시도하지 말고 작게 시작하면 나아진다. 박사도 5년간 노래 수업을 받으며 실력이 크게 늘었다.</li>
+</ul>
+<h3>8. 기억을 오래 남기는 방법 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1163s">19:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1289s">21:29</a>)</h3>
+<ul>
+<li>반복: 가장 기본이 되는 방법이다.</li>
+<li>연상: 새로운 정보를 이미 익숙한 것과 연결한다.</li>
+<li>새로움: 처음 겪는 일이나 한 번뿐인 경험은 잘 기억된다.</li>
+<li>감정적 울림: 재미있거나 진지하거나 감동적인 일은 오래 남는다.</li>
+<li>책 『Make It Stick』을 추천한다. 같은 내용을 다시 읽기만 하기보다 다른 사람에게 가르치듯 설명하면, 반복과 함께 내용을 직접 떠올리는 연습이 되어 더 깊이 학습할 수 있다.</li>
+</ul>
+<h3>9. AI 시대의 뇌 사용법 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1290s">21:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1437s">23:57</a>)</h3>
+<ul>
+<li>뇌는 &quot;쓰지 않으면 잃는다&quot;. AI에 생각을 맡기고 가만히 있으면 신경 연결이 약해진다.</li>
+<li>AI를 아예 쓰지 말라는 것이 아니라 전략적으로 쓰라는 것이다. AI에게 글을 대신 쓰게 하지 말고, 먼저 직접 쓴 뒤 AI에게 자신의 논리를 철저히 검증하게 하고 반박해 본다.</li>
+<li>대학 교육의 목적은 여러 낯선 분야에서 좋은 마찰을 겪게 하는 데 있다. 머리가 조금 아픈 것이 정상이다.</li>
+</ul>
+<h3>10. 소셜 미디어와 주의력 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1438s">23:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1529s">25:29</a>)</h3>
+<ul>
+<li>10~15년 전보다 긴 글을 파고들려는 의지는 줄고 짧은 형식에 더 의존하게 되었다.</li>
+<li>반대로 단순한 기능의 휴대전화를 사는 것처럼 스마트폰을 멀리하려는 움직임도 있다.</li>
+<li>NYU에서는 학생들의 큰 지지를 받는 'In Real Life' 운동을 통해, 기기 없이 종이책으로 공부하는 공간이 늘고 있다.</li>
+</ul>
+<h3>11. 스승에게 배운 것 (<a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1530s">25:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cGT1YhZLzyw&amp;t=1730s">28:50</a>)</h3>
+<ul>
+<li>박사를 신경과학자의 길로 이끈 학부 시절 스승은 매리언 다이아몬드다. 지식이 깊었고, 호기심을 자극하며 학문을 생생하고 흥미롭게 전달했다.</li>
+<li>박사는 스승이 테니스를 함께 치자고 초대했을 때 수줍어서 가지 못한 것을 학부 시절의 가장 큰 후회로 꼽는다.</li>
+<li>그래서 학생들이 편하게 다가올 수 있도록 '학장과 차 마시기', '학장과 걷기' 같은 자리를 마련한다.</li>
+<li>진행자는 잠깐의 산책처럼 뇌를 위한 작은 습관을 시작해 보자는 말로 대담을 마친다.</li>
+</ul>
+</article></details><!--0c5ec43994afbde0c0fc133d59638863e420c7eb--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCHS8lbtdABec2KxMYlx9a8A"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">디렉터스AI</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="rXTGjsi2nko"><summary><span class="title">챗GPT 스카이다이브를 클로드가 자유롭게 쓰는 법 공개 — 설치 방법까지 한번에</span><span class="core">클로드를 두뇌로, 챗GPT의 스카이다이브를 팔로 연결하면 사용자는 클로드에게 한 번만 부탁하고 맥 앱 조작까지 맡길 수 있습니다. 영상은 개러지밴드로 로우파이 비트를 만드는 시연을 통해 이 방식의 작동 원리, 설치 방법, 주의할 점을 설명합니다.</span><span class="meta">2026-12-21 · 8분 43초</span><button type="button" class="star" data-star="rXTGjsi2nko" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>클로드를 두뇌로, 챗GPT의 스카이다이브를 팔로 연결하면 사용자는 클로드에게 한 번만 부탁하고 맥 앱 조작까지 맡길 수 있습니다. 영상은 개러지밴드로 로우파이 비트를 만드는 시연을 통해 이 방식의 작동 원리, 설치 방법, 주의할 점을 설명합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 한마디로 만든 로우파이 비트 (<a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=110s">01:50</a>)</h3>
+<ul>
+<li>사용자가 &quot;스카이다이브를 이용해 개러지밴드에서 로우파이 음악을 만들자&quot;고 말하면, 무엇을 할지는 클로드가 정하고 화면 조작은 스카이다이브가 합니다.</li>
+<li>일반적인 스카이다이브 시연처럼 사람이 지시를 하나씩 주고받지 않고, 클로드가 화면을 보며 다음 지시를 내립니다.</li>
+<li>클로드가 코드와 베이스 음을 담은 MIDI 파일을 만들고, 스카이다이브가 이를 개러지밴드에 넣었습니다.</li>
+<li>결과물은 75 BPM, C장조에 일렉트릭 피아노 코드, 붐뱁 드럼, 베이스를 넣은 비트이며, 클로드는 화면 캡처로 저장을 확인했다고 보고했습니다.</li>
+</ul>
+<h3>2. 직접 조작과 스카이다이브의 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=110s">01:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=246s">04:06</a>)</h3>
+<ul>
+<li>클로드의 설명에 따르면, 명령어 실행이나 파일 읽기·수정은 클로드가 직접 처리하는 편이 더 빠르고 정확합니다. 눈에 보이는 시연 효과는 스카이다이브가 더 큽니다.</li>
+<li>화면으로 보여 줄 작업은 스카이다이브에, 파일 정리와 반복 작업은 클로드에 맡기면 효율적입니다. 다만 둘이 같은 화면을 동시에 건드리면 꼬일 수 있으므로 순서를 나눠야 합니다.</li>
+<li>클로드는 소리를 들을 수 없다고 밝혔으므로, 음악은 사람이 듣고 판단해야 합니다.</li>
+</ul>
+<h3>3. 둘을 잇는 연결 프로그램 (<a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=246s">04:06</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=323s">05:23</a>)</h3>
+<ul>
+<li>연결 프로그램은 개인 개발자가 GitHub에 공개한 MIT 라이선스 오픈 소스이며, 수정과 재배포가 가능합니다.</li>
+<li>맥 조작 권한을 주는 프로그램이므로, 영상 제작자는 클로드에게 소스 전체를 읽혀 인터넷으로 무언가를 보내는 코드가 없는지 확인했습니다.</li>
+<li>오류를 고치고, 한글 지시가 그대로 입력되며 안내 문구가 한국어로 나오는 한국판으로 수정했습니다.</li>
+<li>큰 일을 한 번에 맡기기는 어려운데, 클로드가 일을 짧게 나눠 시키고 매번 확인해 줍니다. 시연에서 스카이다이브에는 지시가 5번 들어갔지만 사용자의 부탁은 1번이었습니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    U[&quot;사용자 (한 번 부탁)&quot;] --&gt; C[&quot;클로드 (계획·확인)&quot;]
+    C --&gt; B[&quot;연결 프로그램&quot;]
+    B --&gt; S[&quot;스카이다이브 (화면 조작)&quot;]
+    S --&gt; A[&quot;맥 앱&quot;]
+    A -. &quot;화면 확인&quot; .-&gt; C
+    C -. &quot;코드·MIDI 파일&quot; .-&gt; S
+</code></pre>
+<h3>4. 코덱스와의 연동 (<a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=323s">05:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=366s">06:06</a>)</h3>
+<ul>
+<li>반대 방향으로, 코덱스에는 클로드의 작업을 통째로 가져오는 기능이 있습니다. 제작자는 이를 검수나 추가 작업에 자주 씁니다.</li>
+<li>같은 연결 방식으로 코덱스 대화창에서도 스카이다이브를 말로 시킬 수 있었습니다.</li>
+</ul>
+<h3>5. 설치 조건과 권한 설정 (<a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=366s">06:06</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=471s">07:51</a>)</h3>
+<ul>
+<li>챗GPT는 프로 이상 요금제, 맥은 macOS 26 이상, 클로드는 유료 요금제가 필요합니다.</li>
+<li>제작자가 홈페이지에 올릴 파일을 내려받아 <code>make install</code>을 실행하고, 함께 제공되는 스킬을 클로드 스킬 폴더에 복사하거나 클로드에게 설치를 맡깁니다.</li>
+<li>시스템 설정의 '개인정보 보호 및 보안'에서 손쉬운 사용과 시스템 오디오 녹음 권한을 허용합니다. 터미널에서 쓰면 터미널을, 데스크톱 앱에서 쓰면 목록에 숨어 있는 소문자 <code>claude</code> 앱을 켜야 합니다.</li>
+<li>대화창 입력, 받아쓰기, 라이브 대화 가운데 어느 방식으로도 작업을 시킬 수 있습니다.</li>
+</ul>
+<h3>6. 주의할 점과 다음 편 (<a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=471s">07:51</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rXTGjsi2nko&amp;t=523s">08:43</a>)</h3>
+<ul>
+<li>개인이 만든 연결 도구라서 챗GPT 앱이 바뀌면 작동하지 않을 수 있고, 클로드 앱이 업데이트되면 권한을 다시 켜야 할 수 있습니다.</li>
+<li>권한 허용과 다운로드는 여전히 사람이 해야 합니다.</li>
+<li>다음 편에서는 클로드에게 다빈치 리졸브를 열어 방금 만든 비트에 맞춘 영상 편집을 시켜 볼 예정입니다.</li>
+</ul>
+</article></details><!--ac39ed636d456a390d8b9a3536ea3e48f417bf56--><details id="49EEzGYmMXI"><summary><span class="title">클로드 듀엣·닷·뮤즈 AI 비서 출근, 실제 사용기와 장단점 비교</span><span class="core">이번 달 한꺼번에 공개된 AI 비서 클로드 듀엣, 뮤즈, 닷을 직접 써 본 사용기입니다. 셋 다 시키기 전에 먼저 말을 걸고, 결제나 권한이 필요한 순간에는 멈춰서 사용자를 불렀습니다. 진행자는 대화가 매끄럽고 뒤에서 작업을 돌리며 여러 창을 한 번에 지휘할 수 있는 듀엣에 가장 높은 점수를 주지만, 오래 쓰지 않은 작업 창을 찾아 일을 시키는 것은 닷이 더 나았다고 평가합니다. 일하는 AI가 늘수록 사람의 결정이 병목이 된다는 고민도 함께 던집니다.</span><span class="meta">2026-12-14 · 13분 9초</span><button type="button" class="star" data-star="49EEzGYmMXI" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이번 달 한꺼번에 공개된 AI 비서 클로드 듀엣, 뮤즈, 닷을 직접 써 본 사용기입니다. 셋 다 시키기 전에 먼저 말을 걸고, 결제나 권한이 필요한 순간에는 멈춰서 사용자를 불렀습니다. 진행자는 대화가 매끄럽고 뒤에서 작업을 돌리며 여러 창을 한 번에 지휘할 수 있는 듀엣에 가장 높은 점수를 주지만, 오래 쓰지 않은 작업 창을 찾아 일을 시키는 것은 닷이 더 나았다고 평가합니다. 일하는 AI가 늘수록 사람의 결정이 병목이 된다는 고민도 함께 던집니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. AI 비서 셋 소개 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=32s">00:32</a>)</h3>
+<ul>
+<li>흐름이 채팅에서 에이전트로, 이제는 비서로 이어지고 있다며 요즘 주목받는 비서 셋과 하루를 보내며 시험합니다.</li>
+</ul>
+<h3>2. 클로드 듀엣의 자기소개 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=34s">00:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=146s">02:26</a>)</h3>
+<ul>
+<li>음성으로 대화하며 일정과 할 일 관리, 알람, 웹 검색을 하고, 문서와 메일 초안 같은 큰 작업은 뒤에서 처리해 앱에 결과를 올려 준다고 소개합니다.</li>
+<li>말로 대화하는 동안에도 문서 작성과 코드 작업을 동시에 하고, 일정, 메일, 드라이브와 연결된 점을 장점으로 꼽습니다.</li>
+<li>듀엣은 지휘실, 코드 세션은 작업실, 프로젝트는 한 주제의 자료와 규칙을 오래 모아 두는 자료실이라고 구분합니다.</li>
+<li>걷거나 이동하면서 말로 여러 코드 창의 진행 상황을 묻고 다음 지시를 내릴 수 있다고 설명합니다.</li>
+<li>500달러 크레딧은 조건에 맞는 계정에 매주 자동으로 들어오는 듀엣 전용 무료 크레딧이라고 듀엣이 답합니다.</li>
+</ul>
+<h3>3. 비서와 챗봇의 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=147s">02:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=160s">02:40</a>)</h3>
+<ul>
+<li>시키기 전에 먼저 말을 거는 점이 가장 큰 차이라고 봅니다. 듀엣은 아침에 일정을 물었고 닷과 뮤즈도 먼저 말을 걸었습니다.</li>
+</ul>
+<h3>4. 뮤즈: 인스타그램 게시와 쿠팡 장보기 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=162s">02:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=242s">04:02</a>)</h3>
+<ul>
+<li>말 대신 채팅으로 움직이는 비서이며, 아침 브리핑을 부탁하자 오늘 할 일을 정리해 줍니다.</li>
+<li>사진을 보내면 캡션을 써 주고, 허락을 받은 뒤 인스타그램 피드에 게시합니다.</li>
+<li>쿠팡 장보기에서는 브라우저로 직접 접속해 삼겹살 500g(12,500원)을 골랐습니다. 로그인이 안 되어 있어 여기서 멈췄고, 결제 전에는 사용자에게 확인을 받습니다.</li>
+</ul>
+<h3>5. 듀엣과 리모트 컨트롤 비교 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=244s">04:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=359s">05:59</a>)</h3>
+<ul>
+<li>리모트 컨트롤은 휴대전화로 코드 세션을 직접 붙잡고 움직이는 방식이고, 듀엣은 말을 듣고 일을 대신 맡아 결과를 알려 주는 방식입니다. 세밀하게 손볼 때는 리모트 컨트롤, 맡겨 두고 다른 일을 할 때는 듀엣이 편합니다.</li>
+<li>듀엣은 오랫동안 쓰지 않아 오프라인이 된 '퓨어' 작업 창의 기록은 읽었지만, 창을 열거나 메시지를 보내지는 못했습니다. PC에서 그 창을 한 번 열어 주어야 했습니다.</li>
+</ul>
+<h3>6. 듀엣으로 여러 세션 지휘하기 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=360s">06:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=444s">07:24</a>)</h3>
+<ul>
+<li>작가실 세션에 녹음 파일 받아쓰기 편의 대본을 더 자세히 써 달라고 말로 전달하자 곧바로 작업이 시작됩니다. 확인이 필요한 항목은 앱 화면에서 직접 눌러야 했습니다.</li>
+<li>한 세션이 일하는 동안 다른 세션에 일을 맡기거나 다른 대화를 할 수 있습니다.</li>
+<li>대본 두 판이 나왔지만, 제미나이로 직접 돌려 보지는 않아 결과 화면은 촬영 후 확정해야 한다고 듀엣이 알립니다.</li>
+<li>진행자는 리모트 컨트롤은 밖에서 코드에 직접 일을 시킬 때, 듀엣은 여러 일을 한데 모아 관리할 때 유용하다고 정리합니다.</li>
+</ul>
+<h3>7. 닷: 코덱스 세션 제어 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=444s">07:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=652s">10:52</a>)</h3>
+<ul>
+<li>닷은 일정 정리, 자료 검색과 요약, 프로젝트별 결정 사항 기억, 화면을 보며 설명하기를 할 수 있다고 소개합니다.</li>
+<li>통화에서 나온 이야기를 연결된 윈도우 PC의 실제 프로젝트 작업으로 이어가는 것을 장점으로 꼽습니다. GPT 라이브는 빠른 질의응답과 아이디어 교환, 뮤즈는 인스타그램과 국내 생활 서비스 연동, 듀엣은 지메일, 캘린더, 문서 작업이 강점이라고 비교합니다.</li>
+<li>'태그 바이블' 코덱스 창에 지시를 넣어 커밋되지 않은 파일과 이전 테스트 통과 기록을 확인해 옵니다. 코드 수정이나 테스트 재실행은 하지 않았습니다.</li>
+<li>몇 달 전의 '15초 세로형 모션 그래픽 제작' 세션도 찾아 마지막 작업(미리보기 화면이 아래로 밀리는 문제 수정)과 남아 있는 결과물 파일을 확인합니다.</li>
+<li>통화를 마치면 내용을 요약한 메시지를 남기고, 누르면 통화 기록 전체를 다시 볼 수 있습니다.</li>
+</ul>
+<h3>8. 총평 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=665s">11:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=707s">11:47</a>)</h3>
+<ul>
+<li>진행자는 듀엣에 가장 높은 점수를 줍니다. 대화가 매끄럽고, 말하는 사이에 뒤에서 작업이 진행되며, 여러 창을 한 번에 지휘할 수 있기 때문입니다.</li>
+<li>오래된 창을 찾아 일을 시키는 것은 닷이 더 잘했습니다.</li>
+<li>닷은 GPT 라이브 챗에 비해 답이 늦고 중간에 목소리가 바뀌어 아쉬웠으며, 동작 방식이 다른지는 더 써 봐야 알 수 있다고 말합니다.</li>
+</ul>
+<h3>9. 기획 팁과 고민 (<a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=707s">11:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=49EEzGYmMXI&amp;t=788s">13:08</a>)</h3>
+<ul>
+<li>산책하며 GPT 라이브 챗으로 아이디어를 다듬고, 리포트로 정리해 구글 드라이브에 올리게 한 뒤, 집에서 코덱스나 클로드 코드에 넘기는 방식을 써 왔습니다. 앞으로는 듀엣에서 한 번에 할 수 있을 것으로 기대합니다.</li>
+<li>AI들이 일을 끝내고 자신의 결정을 기다려 사람이 병목이 된다고 느낍니다. 결정하려면 정리된 내용을 파악하는 데 시간이 많이 듭니다.</li>
+<li>언젠가 사람의 결정이 무의미해지는 것은 아닌지, 지금 무엇을 배우고 준비해야 하는지 시청자에게 묻습니다.</li>
+</ul>
+</article></details><!--d816712d9dbeac751f4388d4ba668e07ae588f63--><details id="r6orGD-ptOA"><summary><span class="title">옵시디언 세컨브레인 세팅, AI에게 기억 주는 법 (클로드·코덱스·안티그래비티)</span><span class="core">코덱스(Codex), 안티그래비티(Antigravity), 클로드(Claude)처럼 서로 다른 AI 도구는 작업 창을 닫으면 대화 기억이 사라지지만, 모든 AI가 내 컴퓨터의 동일한 옵시디언(Obsidian) 폴더를 함께 읽고 쓰도록 구성하면 회사 전체가 공유하는 장기 기억인 '세컨드 브레인'을 구축할 수 있습니다. 발표자는 약 42,000개의 노트가 담긴 옵시디언 볼트(Vault)를 중심으로 로컬 임베딩 검색, 로컬 모델의 야간 정리, 매일 밤의 자동 작업 기록 및 아침 피드백 루프를 자동화했습니다. 궁극적으로는 '솔로몬'이라 부르는 에이전트가 이 세컨드 브레인을 매일 읽어 경영 철학을 이어받고, 사람이 없어도 회사가 운영되도록 기억을 끊김 없이 연결하는 체계를 지향하고 있습니다.</span><span class="meta">2026-12-04 · 10분 49초</span><button type="button" class="star" data-star="r6orGD-ptOA" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>코덱스(Codex), 안티그래비티(Antigravity), 클로드(Claude)처럼 서로 다른 AI 도구는 작업 창을 닫으면 대화 기억이 사라지지만, 모든 AI가 내 컴퓨터의 동일한 옵시디언(Obsidian) 폴더를 함께 읽고 쓰도록 구성하면 회사 전체가 공유하는 장기 기억인 '세컨드 브레인'을 구축할 수 있습니다. 발표자는 약 42,000개의 노트가 담긴 옵시디언 볼트(Vault)를 중심으로 로컬 임베딩 검색, 로컬 모델의 야간 정리, 매일 밤의 자동 작업 기록 및 아침 피드백 루프를 자동화했습니다. 궁극적으로는 '솔로몬'이라 부르는 에이전트가 이 세컨드 브레인을 매일 읽어 경영 철학을 이어받고, 사람이 없어도 회사가 운영되도록 기억을 끊김 없이 연결하는 체계를 지향하고 있습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 세컨드 브레인의 개념과 옵시디언 기본 설정 (<a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=130s">02:10</a>)</h3>
+<ul>
+<li>오픈AI의 코덱스, 구글의 안티그래비티, 앤트로픽의 클로드 등 세 가지 AI를 함께 사용할 때 각 창을 닫으면 기억이 초기화되어 매일 새 직원이 출근하는 것과 같은 문제가 발생하며, 한 AI가 어제 한 일을 오늘 다른 AI가 알지 못합니다.</li>
+<li>이를 해결하기 위해 모든 AI가 같은 노트에 쓰고 같은 노트를 읽도록 옵시디언 폴더 하나에 약 42,000개의 노트가 쌓이는 세컨드 브레인을 만들었습니다. 외부 자료를 넣어 만드는 일반 LLM 위키와 달리, AI들이 실제로 일한 기록이 누적된다는 점이 핵심입니다.</li>
+<li>기본 설정은 옵시디언을 설치하고 폴더 하나를 볼트로 지정하면 마크다운 파일이 곧바로 노트가 되는 구조로 매우 단순합니다. 여기에 크롬 확장 프로그램인 '옵시디언 웹 클리퍼'를 추가하면 웹에서 찾은 기사나 유용한 정보를 클릭 한 번으로 지정한 폴더에 자동 저장하여 개인 데이터를 쉽게 모을 수 있습니다.</li>
+</ul>
+<h3>2. 폴더 구조 설계와 로컬 AI를 활용한 과거 자료·사진 정리 (<a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=130s">02:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=324s">05:24</a>)</h3>
+<ul>
+<li>세컨드 브레인은 AI와 나눈 대화 원문을 그대로 담는 <code>휴먼 스토리</code>, AI가 이해하기 쉽게 요약·정리한 <code>시스템 브레인</code>, 다른 AI 창에 맡긴 작업을 넣는 <code>인박스</code>, AI가 끝낸 보고서를 모아 두는 <code>아웃박스</code>, 사용자의 확인을 기다리는 <code>아웃풋</code>, 아침 인사이트와 팀 오답 노트를 기록하는 <code>위키</code>, 그리고 <code>스킬 딕셔너리</code> 등으로 폴더를 나누어 각 폴더마다 쓰기·읽기 주체를 정해 두었습니다. 이러한 초기 폴더 설계도 클로드·코덱스·안티그래비티 같은 에이전트에게 맡기면 쉽게 구성할 수 있습니다.</li>
+<li>과거 기록을 넣기 위해 구글 테이크아웃으로 내려받은 캘린더와 위치 기록을 1,700개의 날짜별 노트로 나누었습니다. 노트가 많아져 AI가 전체를 읽지 못하는 문제를 해결하기 위해, 한국어 문장 모델인 <code>KR 스퍼트</code>가 로컬 PC에서 노트를 29,700개의 조각으로 쪼개 두고 질문과 뜻이 비슷한 노트를 찾아 주는 의미 기반 검색을 붙였습니다.</li>
+<li>밤마다 로컬에서 LM 스튜디오(LM Studio)로 구동되는 <code>Qwen 3.5</code> 모델이 9,000여 개의 흩어진 지침서와 문서를 정리·구조화하고 한국어 이름과 태그를 붙여 스킬 사전에 추가했습니다.</li>
+<li>시각 이해가 가능한 로컬 모델 <code>Qwen 2.5 VL</code>에는 사진 34,800장을 보여 주어 언제, 어디서, 누가, 무엇을 했는지 설명하는 동명의 노트를 생성하게 하고 가족과 반려견 사진도 분류했습니다. 다만 노트가 3만 개를 넘기면서 옵시디언 동작이 무거워졌기 때문에, 현재는 사진 폴더를 분리해 두고 필요할 때만 연결해 검색하도록 조정했습니다.</li>
+</ul>
+<h3>3. 매일 밤 자동 일지 작성과 아침 피드백 루프 (<a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=324s">05:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=456s">07:36</a>)</h3>
+<ul>
+<li>세 AI는 매일 밤 11시 55분에서 12시 사이에 그날의 작업을 두 곳에 나누어 기록합니다. <code>시스템 브레인</code>에는 오늘의 목표, 결정 사항과 이유, 결과, 남은 일을 한 장만 보고 파악할 수 있게 적고, <code>휴먼 스토리</code>에는 비밀번호와 키만 가린 채 사용자와 AI가 나눈 대화를 수정 없이 그대로 남깁니다.</li>
+<li>8월부터 누적된 기록이 1,000개를 넘었으며, 8월 중순에 3일 연속 로그가 쌓이지 않은 일이 발생한 뒤에는 기록이 비어 있으면 어제분부터 다시 채우고 누락 시 텔레그램으로 알림을 보내도록 개선했습니다.</li>
+<li>아침 8시경에는 AI가 어제 기록을 읽고 위키에 그날의 인사이트를 정리하며, 클로드가 쓴 글을 코덱스가 검사해 지적받은 내용을 '꼭 지킬 것 10가지' 형태로 오답 노트에 반영합니다. 인박스와 아웃박스로 티켓을 주고받으며 쌓인 보고서는 800건 이상입니다.</li>
+<li>구글 스케줄러와 연동해 장소 이동 기록까지 연결해 두면, 클로드와 안티그래비티 중 어디에서 어떤 작업을 했는지 헷갈릴 때 쉽게 찾아낼 수 있고, 축적된 글과 대화를 AI에 학습시켜 자신의 문체를 재현하거나 새로운 통찰을 이끌어 낼 수도 있습니다.</li>
+</ul>
+<h3>4. AI 자기 분석 주의점, 도구 비교 및 '솔로몬' 비전 (<a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=456s">07:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=r6orGD-ptOA&amp;t=643s">10:43</a>)</h3>
+<ul>
+<li>축적된 노트를 바탕으로 AI에게 자신의 강점과 약점을 물어본 결과, 안티그래비티는 칭찬 위주로 답한 반면 클로드는 16년 치 기록을 나누어 읽은 뒤 &quot;밤 12시가 넘어서 가장 빠르고 증거가 나오면 바로 잡지만, 일을 너무 많이 벌리고 만드는 것은 잘하나 파는 길이 없다&quot;처럼 날짜와 근거를 붙여 냉철하게 짚어 주었습니다. 다만 노트를 AI에 읽히는 행위는 해당 AI 회사에 데이터를 전송하는 것과 같으므로 민감한 개인 정보는 절대 넣지 말아야 합니다.</li>
+<li>여러 도구를 비교하면 노션과 구글 문서는 사람 간 공유에 좋으나 AI가 읽으려면 별도 연결 단계가 필요하고, 깃허브는 수정 이력 관리가 편리한 장점이 있습니다. 반면 옵시디언은 내 컴퓨터에 일반 마크다운 파일로 저장되므로 클로드 코드와 안티그래비티 등 서로 다른 회사의 AI가 각 사의 개별 메모리 한계를 넘어 포괄적으로 함께 참조할 수 있는 공용 정보 공간으로 적합합니다.</li>
+<li>발표자가 처음 언급한 '솔로몬'은 매일 아침 8시 30분에 이 세컨드 브레인을 읽습니다. 발표자의 목표는 사람이 없어도 솔로몬이 이 기억을 물려받아 경영 철학대로 회사를 운영하는 것이며, 현재는 사업별 기업 카드를 개별 수정하는 단계이지만 옵시디언에 추가 기억 장치를 결합해 기억을 연속적으로 이어갈 수 있도록 시스템을 발전시키고 있습니다.</li>
+</ul>
+</article></details><!--09147c7fd7f87c36754882c7630d5487fa55bcbc--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

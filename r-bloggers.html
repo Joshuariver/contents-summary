@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src 'self' data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="r-bloggers"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">R-bloggers</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="web-fe2d7fe84d7"><summary><span class="title">The Plain Person’s Guide to Plain Text Social Science | R-bloggers</span><span class="core">사회학자 Kieran Healy가 플레인 텍스트 도구로 정량적 사회과학을 수행하는 방법을 다룬 실용서 「The Plain Person's Guide to Plain Text Social Science」의 초고를 공개했다. 대학원 교육에서는 파일과 데이터를 기록하고 관리하는 일상적인 작업 방식을 거의 가르치지 않는다는 문제의식에서 출발한 책이다. 저자는 AI 도구도 텍스트와 파일을 통해 작동하므로 이 기초가 여전히 중요하다고 본다.</span><span class="meta">2026-12-22 · r-bloggers.com</span><button type="button" class="star" data-star="web-fe2d7fe84d7" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.r-bloggers.com/2026/12/the-plain-persons-guide-to-plain-text-social-science">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>사회학자 Kieran Healy가 플레인 텍스트 도구로 정량적 사회과학을 수행하는 방법을 다룬 실용서 「The Plain Person's Guide to Plain Text Social Science」의 초고를 공개했다. 대학원 교육에서는 파일과 데이터를 기록하고 관리하는 일상적인 작업 방식을 거의 가르치지 않는다는 문제의식에서 출발한 책이다. 저자는 AI 도구도 텍스트와 파일을 통해 작동하므로 이 기초가 여전히 중요하다고 본다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 집필 배경</h3>
+<ul>
+<li>저자는 최근 몇 학기 동안 대학원생에게 'Modern Plain Text Computing(MPTC)' 세미나를 가르쳤고, 그 전에는 여러 해 동안 R을 활용한 데이터 정리와 시각화를 강의했다.</li>
+<li>세미나는 운영체제, 파일 시스템, 텍스트 편집, 버전 관리, 빌드 도구, 백업 같은 컴퓨터 사용의 기본과 R 입문을 다룬다.</li>
+<li>대학원 과정은 이론, 연구 설계, 통계 모델링, 현장 연구 등은 가르치지만 연구 결과물을 다루는 실무는 학생이 스스로 익히게 둔다. 그 결과 다른 과목의 교수가 파일의 위치나 실행 오류를 설명하느라 수업을 멈추게 된다.</li>
+<li>학생이 시스템 관리자나 프로그래머가 될 필요는 없다. 다만 앱 하나를 터치해 쓰는 방식이 감추는 부분을 어느 정도 알면, 파일이 많은 연구 프로젝트를 관리하는 데 큰 도움이 된다.</li>
+<li>AI 확산에 맞춰 저자는 작년부터, 특히 지난 가을 학기에는 더 비중 있게 AI도 수업에서 다루었고, 이 내용을 담은 책의 초고를 쓰기 시작했다.</li>
+</ul>
+<h3>2. 책이 다루는 범위</h3>
+<ul>
+<li>통계 방법을 가르치는 책이 아니다. '정량적'이라는 말은 숫자가 든 표를 다루거나, 표를 가공해 숫자가 든 다른 표를 만드는 작업을 뜻한다.</li>
+<li>사회과학 이론 검증, 연구 설계, 인과 추정 방법도 다루지 않는다.</li>
+<li>파일과 파일 시스템, 터미널 명령, 텍스트 편집기로 코드 작성하기, 표·그림·논문·단행본 만들기, 프로젝트 생성과 관리를 다룬다.</li>
+<li>연구 도구가 지금과 같은 모습인 이유, 빠르게 바뀌는 이유, 그 영향을 이해하기 위해 기술·조직·제도 사회학의 이론을 일부 활용한다.</li>
+</ul>
+<h3>3. 조직 관리의 역사와 도구</h3>
+<ul>
+<li>책 전체에 걸쳐 19~20세기 근대 관료 조직의 성장과 오늘날의 데이터 분석 도구를 연결한다.</li>
+<li>복잡하게 분화한 조직을 관리하고 통제하려는 노력이 도구와 기법에 대한 수요를 낳았고, 그 설계는 지금도 쓰인다.</li>
+<li>'관리'라는 개념을 비판적으로 살펴보면 프로젝트 구성에 관한 실무적 문제를 푸는 데 도움이 된다.</li>
+<li>이 개념은 소프트웨어 에이전트가 프로젝트를 관리하는 방식과, 사람이 에이전트를 관리하는 방식에도 그대로 적용된다.</li>
+<li>저자는 가까운 시일 안에 본문을 계속 수정하고 갱신할 예정이다.</li>
+</ul>
+</article></details><!--2ce8bd7cbecb915a8becd2325e4faf7f13488929--><details id="web-5d028bcb65a"><summary><span class="title">Statistical tools for detecting AI by @ellis2013nz | R-bloggers</span><span class="core">이 글은 AI가 쓴 글을 가려내는 통계적 분류기, 특히 Pangram이 케냐식 영어 같은 특정 문체를 AI로 오판한다는 주장을 저자가 직접 점검한 기록이다. 케냐 작가 Marcus Olang'의 Substack 글 29편을 판정해 본 결과, 2024년까지의 글은 모두 사람이 쓴 것으로, 2025년 이후의 글은 대부분 AI가 관여한 것으로 나왔다. 저자는 케냐식 글쓰기가 본래 AI처럼 보인다는 설명은 이 결과와 잘 맞지 않는다고 결론짓는다. 다만 소수의 표본을 임의로 시험한 것이므로 도구를 제대로 검증한 것은 아니라고 밝힌다.</span><span class="meta">2026-12-21 · r-bloggers.com</span><button type="button" class="star" data-star="web-5d028bcb65a" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.r-bloggers.com/2026/12/statistical-tools-for-detecting-ai-by-ellis2013nz">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이 글은 AI가 쓴 글을 가려내는 통계적 분류기, 특히 Pangram이 케냐식 영어 같은 특정 문체를 AI로 오판한다는 주장을 저자가 직접 점검한 기록이다. 케냐 작가 Marcus Olang'의 Substack 글 29편을 판정해 본 결과, 2024년까지의 글은 모두 사람이 쓴 것으로, 2025년 이후의 글은 대부분 AI가 관여한 것으로 나왔다. 저자는 케냐식 글쓰기가 본래 AI처럼 보인다는 설명은 이 결과와 잘 맞지 않는다고 결론짓는다. 다만 소수의 표본을 임의로 시험한 것이므로 도구를 제대로 검증한 것은 아니라고 밝힌다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 논쟁의 배경</h3>
+<ul>
+<li>Olang'은 2025년 7월에 &quot;나는 ChatGPT처럼 쓰지 않는다. ChatGPT가 나처럼 쓴다&quot;는 취지의 글을 써서 화제가 되었고, New York Times가 이를 2026년 11월 오피니언 영상으로 만들었다.</li>
+<li>Pangram 옹호자들은 오탐률(사람의 글을 AI로 판정)이 약 0.004%, 미탐률(AI의 글을 놓침)이 약 0.34%라고 주장한다. 낮은 오탐률은 2022년 이전 글을 대상으로 한 독립 평가에서 대체로 확인된 것으로 보인다고 저자는 말한다.</li>
+<li>더 정교한 프롬프트로 만든 글에서는 미탐률이 훨씬 나빠질 수 있다는 연구도 있다.</li>
+<li>Olang'의 글을 먼저 분석한 평론가 Cremieux는 인종과 IQ에 관한 글로 논란이 큰 인물이다. 저자는 titotal과 자신의 점검이 관찰 결과는 대체로 뒷받침하지만, 그 해석까지 뒷받침하지는 않는다고 선을 긋는다.</li>
+</ul>
+<h3>2. 검토한 설명</h3>
+<ul>
+<li><strong>학습 데이터 암기:</strong> 초기 글이 Pangram의 학습 데이터에 들어가 '사람의 글'로 암기되었다는 설명이다. titotal은 초기 글에서 뽑은 88단어가 AI로 높게 판정된 사례를 근거로 든다. 저자는 불가능하지는 않지만 가능성이 낮다고 본다.</li>
+<li><strong>언어 변화:</strong> 2023~2025년에 문체가 전반적으로 바뀌어 모두가 AI로 오판된다는 설명이다. 저자는 2016년 이후 자기 블로그 글 약 20편이 하나도 AI로 판정되지 않아 이 기간에는 가능성이 낮다고 보지만, 완전히 배제하지는 않는다.</li>
+<li><strong>AI 사용:</strong> Olang'이 2025년부터 글 작성이나 편집에 AI를 쓰기 시작해 문체가 바뀌었다는 설명이다.</li>
+</ul>
+<h3>3. Pangram 판정 결과</h3>
+<ul>
+<li>2019~2024년에 쓴 처음 11편은 모두 100% 사람의 글로 판정되었다.</li>
+<li>1년 넘게 쉰 뒤 발행 빈도가 연 2~3편에서 9편으로 늘었고, 다시 쓰기 시작한 첫 글 &quot;My brain is broken&quot;부터는 한 편을 제외한 모든 글이 '혼합' 또는 AI로 판정되었다. 차트에 붙인 저자의 부제는 2025년 3월 이후 모든 글이 적어도 일부 AI라고 적어, 본문의 &quot;한 편 제외&quot;와 어긋난다.</li>
+<li>&quot;ChatGPT가 나처럼 쓴다&quot;는 글은 AI 판정이 가장 강하게 나온 글 가운데 하나였다.</li>
+<li>같은 글을 여러 번 넣어도 결과가 같아서, Pangram이 난수처럼 다른 값을 낸다는 주장은 사실이 아닌 것으로 보인다.</li>
+<li>저자는 변화의 원인이 Olang'의 문체 변화인지, 탐지 도구가 암기에 의존하다가 새로운 글을 예측하게 된 것인지는 단정하지 않는다. 다른 케냐 작가의 글까지 폭넓게 조사해야 케냐식 영어 전반에 관해 판단할 수 있다고 말한다.</li>
+</ul>
+<h3>4. 오픈소스 분류기 Wizard Boxer와의 비교</h3>
+<ul>
+<li>Ben Recht가 만든 Wizard Boxer는 사람의 글과 오픈 웨이트 모델이 생성한 글 약 7만 쌍으로 학습했으며, 코드와 데이터가 공개되어 있다.</li>
+<li>글을 여러 구간으로 나눠 평가하고, 두 번째로 높은 구간의 확률을 문서 전체의 확률로 삼는다. AI가 쓴 비율을 추정하는 Pangram과는 지표의 의미가 다르다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>시험한 글</th>
+<th>실제 작성자</th>
+<th>Pangram</th>
+<th>Wizard Boxer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P. G. Wodehouse풍 소설 (Claude 생성)</td>
+<td>AI</td>
+<td>81% AI</td>
+<td>AI (99.5%)</td>
+</tr>
+<tr>
+<td>케냐 대학생풍 식민주의 에세이 (Claude 생성)</td>
+<td>AI</td>
+<td>100% AI</td>
+<td>사람 (0.04%)</td>
+</tr>
+<tr>
+<td>아체베의 「Things Fall Apart」 발췌</td>
+<td>사람</td>
+<td>100% 사람</td>
+<td>사람</td>
+</tr>
+<tr>
+<td>저자의 유가 탄력성 블로그 글</td>
+<td>사람</td>
+<td>100% 사람</td>
+<td>사람</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Olang'의 글에서는 Wizard Boxer가 더 보수적이었다. 2025년 이후 글 18편 가운데 5편은 두 도구 모두 AI로 강하게 판정했고, 2024년까지의 글은 두 도구 모두 AI가 아니라고 판정했다.</li>
+<li>Wizard Boxer는 학습 데이터가 작고 미탐이 많으므로, 저자는 두 도구의 판정이 일치할 때는 보강 증거로 보고, 엇갈릴 때는 조심스럽게 Pangram 쪽에 무게를 둔다.</li>
+</ul>
+<h3>5. 저자의 입장</h3>
+<ul>
+<li>업무에서는 사람이 책임을 진다면 AI로 문서를 쓰는 것이 적절한 경우가 많으며, AI 사용자를 색출하려는 목적은 아니라고 말한다.</li>
+<li>교육이나 문학상처럼 AI 사용 여부를 식별하는 일이 중요한 영역은 있다고 본다.</li>
+</ul>
+</article></details><!--f706a32f78fe5e265fabc6fbbbaeeaa56c65aa02--><details id="web-7a54ac40b70"><summary><span class="title">Football Player Similarity in R: PCA and Clustering | R-bloggers</span><span class="core">이 글은 R에서 주성분 분석(PCA), K-평균 군집화, 유클리드 거리를 조합해 플레이 스타일이 비슷한 축구 선수를 찾는 방법을 설명하는 튜토리얼이다. 실습에는 StatsBomb Open Data가 공개한 2022 FIFA 월드컵 이벤트 데이터를 사용한다. 저자는 통계적으로 비슷하다고 해서 실력이 같다는 뜻은 아니므로, 이 모델은 영상 분석과 전문 스카우팅을 대체하지 않고 후보를 추리는 데 써야 한다고 강조한다. 글은 코드와 절차를 제시하지만, 실행 결과로 나온 유사 선수 명단이나 군집 수는 본문에 싣지 않았다.</span><span class="meta">2026-12-17 · r-bloggers.com</span><button type="button" class="star" data-star="web-7a54ac40b70" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.r-bloggers.com/2026/12/football-player-similarity-in-r-pca-and-clustering">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이 글은 R에서 주성분 분석(PCA), K-평균 군집화, 유클리드 거리를 조합해 플레이 스타일이 비슷한 축구 선수를 찾는 방법을 설명하는 튜토리얼이다. 실습에는 StatsBomb Open Data가 공개한 2022 FIFA 월드컵 이벤트 데이터를 사용한다. 저자는 통계적으로 비슷하다고 해서 실력이 같다는 뜻은 아니므로, 이 모델은 영상 분석과 전문 스카우팅을 대체하지 않고 후보를 추리는 데 써야 한다고 강조한다. 글은 코드와 절차를 제시하지만, 실행 결과로 나온 유사 선수 명단이나 군집 수는 본문에 싣지 않았다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 선수 유사도의 개념과 거리 계산</h3>
+<ul>
+<li>선수 한 명을 패스, 전진 패스, 드리블, 기대 득점(xG), 수비 개입, 평균 위치 같은 여러 지표로 이루어진 벡터로 나타내고, 벡터 사이의 거리가 가까울수록 프로필이 비슷하다고 본다.</li>
+<li>활용처로는 영입 대상 탐색, 선수단 구성, 유망주 발굴, 전술 분석을 든다.</li>
+<li>지표마다 단위와 변동 폭이 다르므로, 값이 크게 변하는 지표가 거리를 좌우하지 않도록 z-점수로 표준화한다. 다만 표준화가 축구 관점에서의 중요도까지 같게 만들어 주지는 않는다.</li>
+<li>PCA는 상관된 지표들을 설명 분산이 큰 순서의 직교 성분으로 바꾼다. 설명 분산이 작은 성분에도 전술 정보가 남아 있을 수 있으므로 차원 축소의 효과는 따로 평가해야 한다.</li>
+</ul>
+<h3>2. 데이터 수집과 지표 구성</h3>
+<ul>
+<li>대회 ID 43, 시즌 ID 106의 경기 목록과 이벤트 JSON을 내려받고, 다시 분석할 때 내려받지 않도록 RDS 파일로 저장한다.</li>
+<li>일반 플레이와 역습 상황의 패스, 볼 운반, 슛, 드리블, 인터셉트, 볼 회수, 태클만 남긴다.</li>
+<li>상대 골문 중앙까지의 거리를 StatsBomb 좌표로 10단위 이상 줄인 행동을 전진 행동으로 정의한다. 상용 데이터 업체의 표준 정의와는 다르다.</li>
+<li>출전 시간을 복원하지 않으므로 90분당 수치가 아니라 선택한 이벤트 100건당 수치를 계산한다.</li>
+<li>행동 150건, 2경기, 패스 시도 20회 이상인 선수 중에서 수비수, 미드필더, 공격수만 분석한다.</li>
+<li>최종 지표는 100건당 지표 10개에 패스 성공률과 평균 x좌표를 더한 12개다. 값이 일정한 지표는 제외한다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;StatsBomb 2022 월드컵 이벤트 데이터&quot;] --&gt; B[&quot;선수별 지표 구성&quot;]
+    B --&gt; C[&quot;z-점수 표준화&quot;]
+    C --&gt; D[&quot;PCA: 누적 설명 분산 85% 이상&quot;]
+    D --&gt; E[&quot;K-평균 군집화&quot;]
+    D --&gt; F[&quot;유클리드 거리로 유사 선수 순위&quot;]
+    F --&gt; G[&quot;레이더 차트 비교와 검증&quot;]
+</code></pre>
+<h3>3. PCA와 K-평균 군집화</h3>
+<ul>
+<li><code>prcomp()</code>로 PCA를 수행하고, 누적 설명 분산이 85% 이상이 되는 성분까지(최소 2개) 남긴다. 85%는 예시로 정한 기준이다.</li>
+<li>성분의 의미(플레이메이킹, 수비 활동 등)는 실제 적재량을 확인한 뒤에 해석해야 한다.</li>
+<li>군집 수는 2개부터 최대 10개까지 비교해 평균 실루엣 너비가 가장 큰 값을 고른다.</li>
+<li>군집별 지표 평균을 살펴본 다음에 전술적인 이름을 붙인다.</li>
+<li>처음 두 주성분으로 선수 지도를 그리지만, 유사도 계산에는 남긴 성분을 모두 사용한다.</li>
+</ul>
+<h3>4. 유사 선수 검색과 시각화</h3>
+<ul>
+<li><code>find_similar_players()</code> 함수는 기준 선수와 다른 선수의 PCA 공간 거리를 계산해 가까운 순서로 보여 주며, 기본값으로 같은 포지션군만 비교한다.</li>
+<li>예시에서는 루카 모드리치를 기준으로 미드필더 10명을 추린다. 모드리치가 데이터에 없으면 행동 수가 가장 많은 미드필더를 기준으로 삼는다.</li>
+<li>거리는 확률이나 능력의 일치율(%)이 아니다.</li>
+<li>레이더 차트는 같은 포지션군 안에서의 백분위로 기준 선수와 가장 가까운 2명을 비교한다. 백분위가 높다고 해서 반드시 더 뛰어나다는 뜻은 아니다.</li>
+</ul>
+<h3>5. 검증과 확장</h3>
+<ul>
+<li>실루엣 값으로 군집의 품질을 확인하며, 음수 값은 소속이 모호하다는 신호일 수 있다.</li>
+<li>PCA로 뽑은 상위 10명과 전체 지표로 뽑은 상위 10명의 겹침을 자카드 계수로 잰다. 겹침이 적으면 차원 축소가 추천 결과에 큰 영향을 준 것이다.</li>
+<li>구단의 전술에 맞춰 지표에 가중치를 줄 수 있으며, 예시는 전진 패스와 패스 성공률의 가중치를 2배로 둔다. 가중치는 민감도를 점검해야 한다.</li>
+<li>외부 검증으로는 다른 시즌과 대회에서의 안정성 확인, 전문 스카우트의 평가를 제안한다.</li>
+<li>확장 방법으로 마할라노비스 거리, 계층적 군집화, 베이지안 모델, 기대 위협(xT) 지표 추가를 소개한다.</li>
+</ul>
+<h3>6. 한계</h3>
+<ul>
+<li>팀 전술, 상대 전력, 대회 수준에 따라 같은 실력의 선수도 지표가 달라진다.</li>
+<li>단기 토너먼트는 표본이 작고, 일찍 탈락한 선수는 관측치가 훨씬 적다.</li>
+<li>100건당 지표는 행동의 구성 비율을 나타낼 뿐, 관여 빈도와 팀 점유율의 차이를 가릴 수 있다.</li>
+<li>어떤 지표를 고르느냐에 따라 유사도의 정의가 달라진다.</li>
+<li>영입 판단에는 기술 수준, 신체 능력, 나이, 부상 이력, 전술 적응력, 비용, 전문가 보고서를 함께 고려해야 한다.</li>
+</ul>
+</article></details><!--0454dbe05604e0b810453379b9b962b6ed4cf672--><details id="web-cdea9089358"><summary><span class="title">Advent of 2026, Day 15 – T-SQL Math – Numerical Integration | R-bloggers</span><span class="core">Microsoft SQL Server의 T-SQL로 수학을 구현하는 연재의 15일차 글로, 곡선 아래 넓이를 근사하는 수치 적분을 다룬다. 0부터 3까지 f(x)=x²의 적분(정확한 값 9)을 직사각형법, 사다리꼴 공식, 심프슨 공식으로 계산해 비교한다. 100개 구간에서 심프슨 공식은 정확한 값 9를 냈고, 나머지 두 방법도 9에 매우 가까웠다. T-SQL에는 수치 적분 함수가 없지만 기존 수학 함수를 조합해 구현할 수 있다는 것이 저자의 요지다.</span><span class="meta">2026-12-15 · r-bloggers.com</span><button type="button" class="star" data-star="web-cdea9089358" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.r-bloggers.com/2026/12/advent-of-2026-day-15-t-sql-math-numerical-integration">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>Microsoft SQL Server의 T-SQL로 수학을 구현하는 연재의 15일차 글로, 곡선 아래 넓이를 근사하는 수치 적분을 다룬다. 0부터 3까지 f(x)=x²의 적분(정확한 값 9)을 직사각형법, 사다리꼴 공식, 심프슨 공식으로 계산해 비교한다. 100개 구간에서 심프슨 공식은 정확한 값 9를 냈고, 나머지 두 방법도 9에 매우 가까웠다. T-SQL에는 수치 적분 함수가 없지만 기존 수학 함수를 조합해 구현할 수 있다는 것이 저자의 요지다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 수치 적분이 필요한 상황</h3>
+<ul>
+<li>부정적분을 해석적으로 알면 정확한 값을 계산할 수 있다.</li>
+<li>부정적분을 모르거나 데이터가 수식이 아닌 측정값일 때는 수치적으로 근사한다.</li>
+</ul>
+<h3>2. 세 가지 방법</h3>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>원리</th>
+<th>본문의 손계산 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>직사각형법</td>
+<td>구간을 좁은 직사각형으로 나눠 넓이를 더한다</td>
+<td>3구간, 왼쪽 끝점: 5</td>
+</tr>
+<tr>
+<td>사다리꼴 공식</td>
+<td>구간 양 끝의 함숫값으로 사다리꼴 넓이를 구해 더한다</td>
+<td>3구간: 9.5</td>
+</tr>
+<tr>
+<td>심프슨 공식</td>
+<td>직선 대신 포물선으로 근사하며, 표본점에 번갈아 4와 2의 가중치를 준다</td>
+<td>2구간: 9 (정확)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>심프슨 공식은 산술이 정확하다면 3차 이하 다항식을 오차 없이 적분한다.</li>
+</ul>
+<h3>3. T-SQL 구현</h3>
+<ul>
+<li>세 쿼리 모두 <code>GENERATE_SERIES</code>로 표본점을 만들고 <code>POWER(x, 2)</code>로 함숫값을 계산한다.</li>
+<li>직사각형법 쿼리는 손계산 예와 달리 각 구간의 중점(<code>value + 0.5</code>)에서 높이를 잰다.</li>
+<li>사다리꼴 쿼리는 윈도 함수 <code>LEAD()</code>로 다음 함숫값을 가져와 사다리꼴 넓이를 더한다.</li>
+<li>심프슨 쿼리는 <code>CASE</code>로 가중치 1, 4, 2를 적용하며, 구간 수가 양의 짝수가 아니면 <code>THROW</code>로 오류를 낸다.</li>
+</ul>
+<h3>4. 결과 비교</h3>
+<p>저자가 SQL Server 2025에서 100개 구간으로 실행한 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>근사값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>직사각형법</td>
+<td>8.999775</td>
+</tr>
+<tr>
+<td>사다리꼴 공식</td>
+<td>9.000450</td>
+</tr>
+<tr>
+<td>심프슨 공식</td>
+<td>9.000000</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>매끄러운 함수에서 구간 수를 n이라 하면, 오차는 대체로 직사각형법과 사다리꼴 공식이 1/n², 심프슨 공식이 1/n⁴에 비례한다.</li>
+<li>직사각형법의 1/n²은 중점을 사용할 때의 성질이다. 손계산 예처럼 왼쪽 끝점을 사용하면 일반적으로 1/n이다(원문은 이를 구분하지 않는다).</li>
+<li>실제 정확도는 함수와 적분 구간에 따라 달라진다.</li>
+</ul>
+<h3>5. 활용처</h3>
+<ul>
+<li>속도 측정값에서 거리를, 전력 측정값에서 에너지를 구한다.</li>
+<li>일부 가격 결정 모델 같은 금융 모델링에 사용한다.</li>
+<li>시계열 곡선 아래 넓이로 누적 소비량이나 총생산량을 계산한다.</li>
+<li>전체 코드는 GitHub에 공개되어 있으며, 다음 편은 뉴턴-랩슨법을 다룬다.</li>
+</ul>
+</article></details><!--7c29cbf9df40f4b7474b3f82224a46d76f3fdb5d--><details id="translation-web-2026-12-09-classification-in-rplatypus-and-pyplatyp"><summary><span class="title">rplatypus와 pyplatypus의 분류: 상자 안에 무엇이 들어 있는가</span><span class="core">rplatypus·pyplatypus 분류 실험에서는 ImageNet 가중치를 쓰는 efficientnet_b0 백본이 가장 좋았고, 이득은 구조보다 가중치에서 나왔다. 손실 함수는 점수의 용도에 맞춰 골라야 하며(focal loss 점수는 재보정 전에는 확률이 아니다), 결론은 시드를 바꿔 세 번 학습해 확인해야 한다.</span><span class="meta">2026-12-09 · r-bloggers.com</span><button type="button" class="star" data-star="translation-web-2026-12-09-classification-in-rplatypus-and-pyplatyp" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.r-bloggers.com/2026/12/classification-in-rplatypus-and-pyplatypus-what-is-in-the-box/">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>rplatypus·pyplatypus 분류 실험에서는 ImageNet 가중치를 쓰는 efficientnet_b0 백본이 가장 좋았고, 이득은 구조보다 가중치에서 나왔다. 손실 함수는 점수의 용도에 맞춰 골라야 하며(focal loss 점수는 재보정 전에는 확률이 아니다), 결론은 시드를 바꿔 세 번 학습해 확인해야 한다.</p>
+<h2>본문</h2>
+<p><a href="https://www.r-bloggers.com/2026/12/classification-in-rplatypus-and-pyplatypus-what-is-in-the-box/">원문 기사</a></p>
+<p><strong>게시일</strong>: 2026-12-09</p>
+<p><a href="https://datascienceguts.com/posts/2026-12-07-pneumonia-shortcut/">지난 글</a>에서는 RSNA Pneumonia Detection Challenge의 흉부 X선 영상 26,684장으로 분류기 하나를 학습시켰습니다. 이 분류기는 파라미터가 470만 개인 단순한 합성곱 신경망으로, 폐 음영을 AUC 0.863의 성능으로 찾아냅니다. 또한 학습 과정에서 병상에서 촬영한 필름(AP)이 선 자세에서 촬영한 필름(PA)보다 질환이 있는 경우가 더 많다는 사실도 익혔습니다. 그 신경망은 rplatypus와 pyplatypus로 만들 수 있는 가장 단순한 모델이었습니다. 이번 글에서는 <a href="https://datascienceguts.com/posts/2026-11-12-segmentation-tour/">분할 둘러보기</a>에서 마스크를 대상으로 했던 것처럼 상자의 나머지 부분을 열어 봅니다. 먼저 어떤 구성 요소가 있는지 살펴본 다음, 각 구성 요소가 모델에 어떤 영향을 주는지를 같은 필름, 같은 데이터 분할, 같은 테스트 세트에서 확인합니다.</p>
+<ol>
+<li><strong>사전 학습 백본</strong>: ImageNet 가중치를 사용하는 resnet18과 efficientnet_b0를, 가중치를 한동안 동결한 경우와 동결하지 않은 경우로 나누어, 무작위 가중치에서 시작한 같은 아키텍처와 비교합니다.</li>
+<li><strong>손실 함수</strong>: 일반 교차 엔트로피 대신 focal loss와 label smoothing을 사용하고, 이들이 순위와 점수의 의미에 각각 어떤 영향을 주는지 살펴봅니다.</li>
+<li><strong>신경망의 나머지 부분</strong>: 최대 풀링, 더 깊은 블록, 마지막 층 앞의 드롭아웃, 학습률 스케줄을 다룹니다.</li>
+<li><strong>두 개가 아닌 세 개의 클래스</strong>: RSNA는 모든 필름에 정상, 정상 아님, 음영 중 하나의 레이블을 붙입니다. 이 구분을 모델에 알려 주면 음영을 찾는 데 도움이 될까요?</li>
+</ol>
+<p>모든 변경 사항은 지난 글의 모델을 기준으로 한 번에 하나씩 적용합니다. 결론의 근거가 되는 변경 사항은 <code>seed</code>를 1, 2, 3으로 설정하여 세 번 학습시켰으며, 이 반복 학습이 가장 많은 것을 알려 준 부분으로 드러났습니다.</p>
+<h2>파일 하나에 실험이 담깁니다</h2>
+<p>분할에서와 마찬가지로, 분류기가 무엇으로 구성되는지를 가장 명확하게 확인하는 방법은 두 패키지가 모두 읽는 파일을 살펴보는 것입니다. 이 파일에는 이번 글의 모델 두 개, 즉 지난 글의 신경망과 사전 학습 모델 중 가장 좋은 모델이 담겨 있으며, 두 모델은 같은 필름으로 학습합니다.</p>
+<pre><code>rsna.yaml
+</code></pre>
+<pre><code>task: classification
+seed: 1
+data:
+  train_path: split/train_opacity.csv
+  validation_path: split/validation_opacity.csv
+  test_path: split/test_opacity.csv
+  mode: config_file
+  classes: [normal, opacity]
+models:
+  - name: own
+    input_shape: [256, 256]
+    channels: 1
+    blocks: 5
+    filters: 16
+    loss: {name: cce}
+    metrics: [{name: auc}]
+    optimizer: {name: adam, learning_rate: 0.001}
+    callbacks:
+      - {name: early_stopping, monitor: val_auc, patience: 5}
+    epochs: 30
+    batch_size: 32
+  - name: efficientnet
+    input_shape: [256, 256]
+    channels: 1
+    encoder: efficientnet_b0
+    pretrained: true
+    freeze_encoder: 5
+    loss: {name: cce}
+    metrics: [{name: auc}]
+    optimizer: {name: adam, learning_rate: 0.001}
+    callbacks:
+      - {name: early_stopping, monitor: val_auc, patience: 5}
+    epochs: 30
+    batch_size: 32
+</code></pre>
+<p>파일의 내용을 위에서부터 읽으면 다음과 같습니다.</p>
+<ul>
+<li><strong><code>task</code></strong>는 <code>classification</code>입니다. 이미지 하나에 레이블 하나를 붙입니다. 의미론적 분할은 <a href="https://datascienceguts.com/posts/2026-11-12-segmentation-tour/">별도의 글</a>에서 다루었으며, 인스턴스 분할과 객체 탐지도 각각 별도의 글에서 다룰 예정입니다.</li>
+<li><strong><code>seed</code></strong>는 실행을 재현할 수 있게 합니다. 이 값이 같으면 초기 가중치와 배치 순서가 같아집니다. 아래의 모든 모델은 seed 1로 학습시켰고, 결론의 근거가 되는 모델은 2와 3으로도 학습시켰습니다.</li>
+<li><strong><code>data</code></strong>는 필름이 어디에 있고 무엇이라고 불리는지를 지정합니다.
+<ul>
+<li><code>train_path</code>, <code>validation_path</code>, <code>test_path</code>는 필름 한 장이 한 행(<code>key</code>, <code>images</code>, <code>label</code>)을 차지하는 CSV 파일 세 개입니다. 테스트 필름은 점수를 매기는 데만 사용하고 학습에는 절대 사용하지 않습니다.</li>
+<li><code>mode</code>는 파일이 배치된 방식을 지정합니다. <code>config_file</code>은 위와 같은 CSV를 사용하는 방식이고, <code>nested_dirs</code>는 클래스마다 디렉터리를 하나씩 두는 방식으로, 각 이미지의 레이블은 그 이미지가 속한 디렉터리에 따라 정해집니다.</li>
+<li><strong><code>classes</code></strong>는 클래스 순서대로 나열한 클래스 이름입니다. 나열된 위치가 곧 모델이 학습하는 클래스 인덱스이므로, 파일에서 읽어 내지 않고 직접 적어 둡니다. 인덱스 1이 음영을 뜻하도록 학습한 모델을 인덱스 1이 정상을 뜻하는 곳에서 사용해도 그럴듯한 확률이 나오며, 이후의 어떤 단계에서도 이 문제를 알아챌 수 없습니다. 배경 클래스는 없습니다. 모든 이미지는 이 클래스들 중 하나에 속합니다.</li>
+<li>이 파일에 없는 항목으로는 <code>window</code>, <code>strict_labels: false</code>, <code>labels_from</code>이 있습니다. <code>window</code>는 DICOM 값이 모델에 전달되는 방식을 지정합니다(지난 글 참조). <code>strict_labels: false</code>는 레이블이 <code>classes</code>에 없는 이미지를 건너뛰므로, 파일을 옮기지 않고도 세 클래스 중 두 클래스로 모델을 학습시킬 수 있습니다. <code>labels_from</code>은 이미지 하나에 여러 소견이 동시에 있을 수 있는 데이터에 사용합니다.</li>
+</ul>
+</li>
+<li><strong><code>models</code></strong>는 목록이며, 여기에 있는 두 모델은 <code>name</code>, <code>input_shape</code>, <code>channels: 1</code> 항목을 공통으로 가집니다. <code>input_shape</code>에 따라 모든 필름은 256 × 256 크기로 읽힙니다. 그다음부터는 두 모델의 설정이 달라집니다.
+<ul>
+<li><code>own</code>은 자체 수축 경로를 구성합니다. <code>blocks</code>는 해상도를 절반으로 줄이는 횟수이고, <code>filters</code>는 첫 번째 블록의 너비이며 단계마다 두 배가 됩니다.</li>
+<li><code>efficientnet</code>은 그 대신 백본을 지정합니다. <code>encoder</code>로 백본을 지정하고, <code>pretrained</code>로 해당 백본의 ImageNet 가중치를 사용하며, <code>freeze_encoder</code>로 그 가중치를 고정해 두는 에포크 수를 정합니다.</li>
+</ul>
+</li>
+<li><strong><code>loss</code></strong>, <strong><code>metrics</code></strong>, <strong><code>optimizer</code></strong>, <strong><code>callbacks</code></strong>, <strong><code>augmentation</code></strong>(여기서는 사용하지 않습니다)은 각각 이름과 해당 구성 요소의 자체 인수를 받으며, 이름과 인수는 패키지가 출력할 수 있는 카탈로그에서 고릅니다. 이 중 두 가지는 분류용 목록이 분할용 목록보다 짧으며, 아래에서 소개합니다.</li>
+</ul>
+<p>이 파일을 읽으면 인수로 직접 구성했을 때와 같은 객체가 만들어집니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">library(rplatypus)
+
+spec &lt;- platypus_spec(data = &quot;rsna.yaml&quot;)
+spec
+#&gt; platypus specification
+#&gt;   from        : rsna.yaml 
+#&gt;   data        : split/train_opacity.csv 
+#&gt;   classes     : 2 
+#&gt;   models      : 2
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">import pyplatypus as pp
+
+spec = pp.from_yaml(path=&quot;rsna.yaml&quot;)
+[(m.name, m.encoder, m.input_shape) for m in spec.models]
+#&gt; [('own', None, (256, 256)),
+#&gt;  ('efficientnet', 'efficientnet_b0', (256, 256))]
+</code></pre>
+<p>무엇이든 학습시키기 전에 확인해야 할 수치가 하나 있습니다. 바로 클래스가 얼마나 불균형한지를 나타내는 수치이며, 어떤 지표가 의미를 가지는지는 이 수치에 따라 결정됩니다. 명세를 이용하면 클래스별 개수를 셀 수 있습니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">class_balance(spec = spec)
+#&gt;    class     n     share
+#&gt;   normal 14470 0.7747082
+#&gt;  opacity  4208 0.2252918
+#&gt; 
+#&gt; 18678 images in 2 classes
+#&gt;   normal                     14470  77.47%
+#&gt;   opacity                     4208  22.53%
+#&gt;   rarest: opacity at 22.53%
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">engine = pp.build_engine(spec=spec)
+print(engine.balance(split=&quot;train&quot;))
+#&gt; 18678 images in 2 classes
+#&gt;   normal                     14470  77.47%
+#&gt;   opacity                     4208  22.53%
+#&gt;   rarest: opacity at 22.53%
+</code></pre>
+<p>또한 필름을 한 장이라도 읽기 전에 파일부터 검사하므로, 설정에 모순이 있을 때 낭비되는 시간은 에포크 하나가 아니라 1초에 그칩니다. 예를 들어 자체 경로에만 있는 <code>blocks</code>를 백본과 함께 지정하면, 어느 필드가 잘못되었는지 알려 주며 거부합니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">platypus_spec(
+  data = classification_data(
+    train = &quot;split/train_opacity.csv&quot;,
+    validation = &quot;split/validation_opacity.csv&quot;,
+    classes = c(&quot;normal&quot;, &quot;opacity&quot;), mode = &quot;config_file&quot;
+  ),
+  models = list(classifier(name = &quot;x&quot;, input_shape = c(256, 256),
+                           encoder = &quot;resnet18&quot;, blocks = 5))
+)
+#&gt; Error in `platypus_spec()`:
+#&gt; ! The specification has a problem:
+#&gt;   * models[[1]]: model 'x' names `encoder: resnet18` and `blocks`. Those
+#&gt;     describe the built-in contracting path, and a backbone replaces it
+#&gt;     entirely - a classifier has nothing after the pooling for them to
+#&gt;     shape. Remove them to use the backbone, or remove `encoder` to build
+#&gt;     ours - which is the path `plain_cnn` names.
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">pp.from_dict(config={
+    &quot;task&quot;: &quot;classification&quot;,
+    &quot;data&quot;: {&quot;train_path&quot;: &quot;split/train_opacity.csv&quot;,
+             &quot;validation_path&quot;: &quot;split/validation_opacity.csv&quot;,
+             &quot;classes&quot;: [&quot;normal&quot;, &quot;opacity&quot;], &quot;mode&quot;: &quot;config_file&quot;},
+    &quot;models&quot;: [{&quot;name&quot;: &quot;x&quot;, &quot;input_shape&quot;: [256, 256],
+                &quot;encoder&quot;: &quot;resnet18&quot;, &quot;blocks&quot;: 5}],
+})
+#&gt; ConfigError: The configuration has 1 problem:
+#&gt;   - models[0]: model 'x' names `encoder: resnet18` and `blocks`. Those
+#&gt;     describe the built-in contracting path, and a backbone replaces it
+#&gt;     entirely - a classifier has nothing after the pooling for them to
+#&gt;     shape. Remove them to use the backbone, or remove `encoder` to build
+#&gt;     ours - which is the path `plain_cnn` names.
+</code></pre>
+<h2>아키텍처는 없고, 백본은 1,383개입니다</h2>
+<p>분할 작업에서 <code>available_models()</code>는 아키텍처 네 개를 나열합니다. 반면 분류 작업에서는 아키텍처를 하나도 나열하지 않으며, 그 이유를 알려 줍니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">available_models(task = &quot;classification&quot;)
+#&gt; Error in `component_listing()`:
+#&gt; ! classification chooses no architecture: the network is a contracting
+#&gt;   path, pooled, with one dense layer on top, and `encoder` decides whose
+#&gt;   contracting path it is - ours when it is unset, any of timm's when it
+#&gt;   names a backbone. There is no `architecture` field to write, so a row
+#&gt;   here would invite `architecture: plain_cnn`, which the model refuses
+#&gt;   as an unknown key. `available_models` for the other tasks lists what
+#&gt;   goes in that field; this task's equivalent question is answered by
+#&gt;   timm's own catalogue.
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">pp.available_models(task=&quot;classification&quot;)
+#&gt; PlatypusError: classification chooses no architecture: the network is a
+#&gt; contracting path, pooled, with one dense layer on top, and `encoder`
+#&gt; decides whose contracting path it is - ours when it is unset, any of
+#&gt; timm's when it names a backbone. [...] this task's equivalent question
+#&gt; is answered by timm's own catalogue.
+</code></pre>
+<p>풀링 이후의 부분에는 선택할 것이 없습니다. 밀집층 하나가 풀링된 특징을 클래스마다 하나의 점수로 변환합니다. 선택해야 하는 것은 그 앞에 놓이는 수축 경로입니다. 자체 수축 경로를 사용할 수도 있고, <a href="https://huggingface.co/docs/timm">timm</a>의 수축 경로를 사용할 수도 있습니다. timm의 카탈로그는 엔진이 timm과 함께 설치합니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">timm &lt;- reticulate::import(&quot;timm&quot;)
+c(version = timm$`__version__`,
+  architectures = length(timm$list_models()),
+  pretrained_weights = length(timm$list_models(pretrained = TRUE)))
+#&gt;            version      architectures pretrained_weights 
+#&gt;           &quot;1.0.32&quot;             &quot;1383&quot;             &quot;1840&quot;
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">import timm
+
+(timm.__version__, len(timm.list_models()),
+ len(timm.list_models(pretrained=True)))
+#&gt; ('1.0.32', 1383, 1840)
+</code></pre>
+<p>아키텍처는 1,383개이고 사전 학습 가중치 세트는 1,840개입니다. 일부 아키텍처에는 서로 다른 데이터나 해상도로 학습한 가중치 세트가 여러 개 있습니다. 특징 맵을 보고할 수 있는 백본이라면 무엇이든 <code>encoder</code>로 사용할 수 있습니다. 합성곱 계열(resnet, efficientnet, densenet, regnet, mobilenet)은 물론 <code>convnext_*</code>와 <code>swin_*</code>도 사용할 수 있습니다. <code>convnext_*</code>와 <code>swin_*</code>은 디코더에 필요한 절반 해상도 단계가 없어 분할에서는 거부되지만, 분류기에는 가장 깊은 단계만 있으면 됩니다. 이번 글에서는 작은 고전 모델 두 가지, 즉 파라미터가 1,120만 개인 resnet18과 360만 개인 efficientnet_b0를 사용합니다.</p>
+<p>설정 항목은 파일과 같은 방식으로 나뉩니다. 다음은 기본값을 적용한 자체 경로의 설정이며, 분할 모델과 같은 필드를 사용합니다.</p>
+<pre><code>models:
+  - name: own
+    blocks: 4                      # times the resolution is halved
+    filters: 16                    # first block, doubled at every level
+    block_width: 2                 # convolutions per block
+    batch_normalization: true
+    dropout: 0                     # between convolutions
+    separable_conv: false
+</code></pre>
+<p>자체 경로 대신 백본을 사용할 수도 있습니다. <code>encoder</code>를 지정하면 첫 번째 그룹에 속한 모든 필드는 무시되지 않고 거부됩니다.</p>
+<pre><code>models:
+  - name: efficientnet
+    encoder: efficientnet_b0       # any timm name
+    pretrained: true               # its ImageNet weights; false: random
+    freeze_encoder: 5              # epochs its weights stay still
+    encoder_learning_rate: 0.0001  # or a lower rate for them
+</code></pre>
+<p>그리고 두 경우 모두에 적용할 수 있는 항목이 두 가지 있으며, 이 항목들은 수축 경로와 밀집층 사이에서 작동합니다.</p>
+<pre><code>models:
+  - name: own
+    pooling: avg                   # or max: the strongest response
+    head_dropout: 0.3              # drop 30% of the pooled vector
+</code></pre>
+<p>ImageNet은 컬러 사진으로 구성되어 있지만, 이 필름들은 채널이 하나입니다. timm은 첫 번째 합성곱을 주어진 채널 수에 맞게 조정하고, 엔진은 ImageNet의 세 채널 통계값을 평균한 값으로 입력을 정규화합니다. 따라서 <code>channels = 1</code>은 어떤 백본에서도 작동하며, 아무것도 세 번 복사할 필요가 없습니다.</p>
+<h2>손실 함수와 지표</h2>
+<p>[R]</p>
+<pre><code class="language-r">available_losses(task = &quot;classification&quot;)$name
+#&gt; [1] &quot;cce&quot;   &quot;focal&quot;
+available_metrics(task = &quot;classification&quot;)$name
+#&gt; [1] &quot;accuracy&quot;          &quot;auc&quot;               &quot;balanced_accuracy&quot;
+#&gt; [4] &quot;f1&quot;
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">[l[&quot;name&quot;] for l in pp.available_losses(task=&quot;classification&quot;)]
+#&gt; ['cce', 'focal']
+[m[&quot;name&quot;] for m in pp.available_metrics(task=&quot;classification&quot;)]
+#&gt; ['accuracy', 'auc', 'balanced_accuracy', 'f1']
+</code></pre>
+<p>분할에는 손실 함수가 열한 개 있지만, 분류에는 두 개가 있습니다. 이 두 가지는 픽셀의 겹침을 평가하지 않고 각 이미지를 개별적으로 평가하는 손실 함수입니다. 교차 엔트로피인 <code>cce</code>는 <code>label_smoothing</code>을 인수로 받고, <code>focal</code>은 <code>gamma</code>와 <code>alpha</code>를 인수로 받습니다. 이들이 학습된 모델에 어떤 영향을 주는지는 뒤에서 다룹니다.</p>
+<p>지표는 네 개이며, 기본값은 <strong><code>auc</code></strong>입니다. 이는 취향이 아니라 측정 결과에 근거한 선택입니다. <code>accuracy</code>, <code>balanced_accuracy</code>, <code>f1</code>은 모두 필름의 점수가 0.5를 넘어야 질환이 있다고 판정합니다. 그런데 유병률이 낮으면 잘 보정된 모델의 점수는 0.5를 넘는 일이 드뭅니다. 그래서 이 지표들은 실제 신호를 포착하는 모델과 아무것도 학습하지 못한 모델을 같은 수치로 보고합니다. AUC는 점수의 순서만 사용하므로 콜백에 지정하기에도 적합한 지표입니다. 이번 글의 모든 모델은 <code>val_auc</code>를 기준으로 조기 종료했습니다.</p>
+<p>옵티마이저, 콜백, 118개의 증강 기법은 분할과 같은 카탈로그를 사용합니다. 해당 목록은 <a href="https://datascienceguts.com/posts/2026-11-12-segmentation-tour/">분할 둘러보기</a>에 있으며, 지난 글에서는 증강 기법 중 세 가지를 X선 영상에 적용했습니다.</p>
+<h2>무엇을 측정하는가</h2>
+<p>학습된 각 모델은 테스트 필름 4,003장에 대해 음영이 있을 확률을 답으로 내놓습니다. 이 답들로부터 일곱 가지 수치를 구하며, 이 수치들은 지난 글에서 하나씩 계산해 본 것과 같습니다.</p>
+<ul>
+<li>전체 테스트 필름에 대한 <strong>AUC</strong>, 그리고 각 촬영 자세 안에서 구한 <strong>AUC (AP)</strong>와 <strong>AUC (PA)</strong>입니다. 자세별로 구한 두 수치는 모델의 성능을 있는 그대로 보여 줍니다. 한 자세 안에서는 모델이 AP와 PA를 구별하여 이득을 볼 수 없기 때문입니다.</li>
+<li><strong>AUC-PR</strong>은 정밀도-재현율 곡선의 아래 면적입니다. 판별 능력이 전혀 없을 때의 하한값은 질환이 있는 필름의 비율인 0.225입니다.</li>
+<li><strong>지름길(shortcut)</strong>: <em>정상</em> 필름만을 대상으로, 모델의 점수가 AP와 PA를 얼마나 잘 구별하는지를 AUC로 나타낸 값입니다. 이 필름들은 폐에 아무런 이상이 없고 레이블이 같습니다. 값이 0.5라면 점수에 촬영 자세의 흔적이 전혀 없다는 뜻입니다.</li>
+<li>0.225와 비교하는 <strong>평균 점수</strong>, 그리고 <strong>보정 기울기(calibration slope)</strong>입니다. 보정 기울기는 점수의 로그 오즈로 레이블을 예측하는 로지스틱 회귀의 계수입니다. 1이 이상적인 값이며, 1보다 작으면 점수가 지나치게 극단적이고, 1보다 크면 지나치게 소극적이라는 뜻입니다.</li>
+</ul>
+<p>[R]</p>
+<pre><code class="language-r">auc &lt;- function(y, score) {
+  r &lt;- rank(score)
+  pos &lt;- sum(y == 1)
+  (sum(r[y == 1]) - pos * (pos + 1) / 2) / (pos * sum(y == 0))
+}
+auc_pr &lt;- function(y, score) {
+  y &lt;- y[order(-score)]
+  mean((cumsum(y) / seq_along(y))[y == 1])
+}
+logit &lt;- function(p) qlogis(pmin(pmax(p, 1e-6), 1 - 1e-6))
+
+summarise &lt;- function(p) {             # p: named by film key
+  d &lt;- films[match(names(p), films$patientId), ]
+  d$p &lt;- p
+  ap &lt;- d[d$view == &quot;AP&quot;, ]
+  pa &lt;- d[d$view == &quot;PA&quot;, ]
+  normal &lt;- d[d$class == &quot;Normal&quot;, ]
+  c(auc = auc(d$Target, d$p), auc_pr = auc_pr(d$Target, d$p),
+    auc_ap = auc(ap$Target, ap$p), auc_pa = auc(pa$Target, pa$p),
+    shortcut = auc(normal$view == &quot;AP&quot;, normal$p),
+    mean_score = mean(d$p),
+    slope = unname(coef(glm(d$Target ~ logit(d$p), binomial))[2]))
+}
+</code></pre>
+<pre><code class="language-r">round(summarise(p), 3)                 # the model from the last post
+#&gt;        auc     auc_pr     auc_ap     auc_pa   shortcut mean_score 
+#&gt;      0.863      0.652      0.806      0.836      0.757      0.184 
+#&gt;      slope 
+#&gt;      0.785
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+films = pd.read_csv(&quot;header.csv&quot;)
+
+def logit(p):
+    p = np.clip(p, 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p)).to_numpy().reshape(-1, 1)
+
+def summarise(answers):
+    d = pd.DataFrame(answers).merge(films, left_on=&quot;key&quot;,
+                                    right_on=&quot;patientId&quot;)
+    p = d.p_opacity
+    ap, pa = d.view == &quot;AP&quot;, d.view == &quot;PA&quot;
+    normal = d[d[&quot;class&quot;] == &quot;Normal&quot;]
+    slope = LogisticRegression(C=np.inf).fit(logit(p), d.Target).coef_
+    return pd.Series({
+        &quot;auc&quot;: roc_auc_score(d.Target, p),
+        &quot;auc_pr&quot;: average_precision_score(d.Target, p),
+        &quot;auc_ap&quot;: roc_auc_score(d.Target[ap], p[ap]),
+        &quot;auc_pa&quot;: roc_auc_score(d.Target[pa], p[pa]),
+        &quot;shortcut&quot;: roc_auc_score(normal.view == &quot;AP&quot;, normal.p_opacity),
+        &quot;mean_score&quot;: p.mean(),
+        &quot;slope&quot;: slope[0, 0],
+    }).round(3)
+
+summarise(engine.answers(model_name=&quot;own&quot;, split=&quot;test&quot;))
+#&gt; auc           0.863
+#&gt; auc_pr        0.652
+#&gt; auc_ap        0.806
+#&gt; auc_pa        0.836
+#&gt; shortcut      0.757
+#&gt; mean_score    0.184
+#&gt; slope         0.785
+#&gt; dtype: float64
+</code></pre>
+<p>Python의 <code>answers</code>는 <code>engine.answers()</code>가 반환하는 목록으로, 필름마다 딕셔너리 하나가 들어 있습니다. R의 <code>p</code>는 <code>predict()</code> 결과의 음영 열이며, 각 값에는 필름별 이름이 붙어 있습니다. 아래 표의 수치들은 학습된 모든 모델에 이 함수를 적용하여 얻은 것입니다.</p>
+<h2>사전 학습된 백본</h2>
+<p>파일 대신 생성자를 사용해 작성하면, 사전 학습된 resnet18은 다음과 같은 모습입니다. 모델을 제외한 모든 것, 즉 데이터, 손실 함수, 옵티마이저, 조기 종료는 지난 글에서 사용한 것과 같습니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">opacity &lt;- classification_data(
+  train = &quot;split/train_opacity.csv&quot;,
+  validation = &quot;split/validation_opacity.csv&quot;,
+  test = &quot;split/test_opacity.csv&quot;,
+  classes = c(&quot;normal&quot;, &quot;opacity&quot;), mode = &quot;config_file&quot;
+)
+resnet18 &lt;- classifier(
+  name = &quot;resnet18&quot;, input_shape = c(256, 256), channels = 1,
+  encoder = &quot;resnet18&quot;, pretrained = TRUE,
+  epochs = 30, batch_size = 32,
+  optimizer = optimizer_adam(learning_rate = 1e-3),
+  callbacks = list(callback_early_stopping(monitor = &quot;val_auc&quot;,
+                                           patience = 5))
+)
+fit &lt;- platypus_fit(spec = platypus_spec(data = opacity,
+                                         models = list(resnet18),
+                                         seed = 1))
+p &lt;- predict(object = fit, split = &quot;test&quot;,
+             type = &quot;probability&quot;)[, &quot;opacity&quot;]
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">opacity = {
+    &quot;train_path&quot;: &quot;split/train_opacity.csv&quot;,
+    &quot;validation_path&quot;: &quot;split/validation_opacity.csv&quot;,
+    &quot;test_path&quot;: &quot;split/test_opacity.csv&quot;,
+    &quot;classes&quot;: [&quot;normal&quot;, &quot;opacity&quot;],
+    &quot;mode&quot;: &quot;config_file&quot;,
+}
+common = {
+    &quot;input_shape&quot;: [256, 256], &quot;channels&quot;: 1,
+    &quot;epochs&quot;: 30, &quot;batch_size&quot;: 32,
+    &quot;optimizer&quot;: {&quot;name&quot;: &quot;adam&quot;, &quot;learning_rate&quot;: 0.001},
+    &quot;callbacks&quot;: [{&quot;name&quot;: &quot;early_stopping&quot;, &quot;monitor&quot;: &quot;val_auc&quot;,
+                   &quot;patience&quot;: 5}],
+}
+resnet18 = {&quot;name&quot;: &quot;resnet18&quot;, &quot;encoder&quot;: &quot;resnet18&quot;,
+            &quot;pretrained&quot;: True, **common}
+
+engine = pp.build_engine(spec=pp.from_dict(config={
+    &quot;task&quot;: &quot;classification&quot;, &quot;data&quot;: opacity,
+    &quot;models&quot;: [resnet18], &quot;seed&quot;: 1,
+}))
+engine.fit()
+answers = engine.answers(model_name=&quot;resnet18&quot;, split=&quot;test&quot;)
+</code></pre>
+<p>다른 백본을 사용할 때는 각각 모델의 한 줄만 바꾸면 됩니다.</p>
+<p>[R]</p>
+<pre><code class="language-r"># the same architecture, random weights
+encoder = &quot;resnet18&quot;
+# ImageNet weights held still for the first 5 epochs
+encoder = &quot;resnet18&quot;, pretrained = TRUE, freeze_encoder = 5
+# a second family, 3.6 million parameters
+encoder = &quot;efficientnet_b0&quot;, pretrained = TRUE, freeze_encoder = 5
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python"># the same architecture, random weights
+{&quot;encoder&quot;: &quot;resnet18&quot;}
+# ImageNet weights held still for the first 5 epochs
+{&quot;encoder&quot;: &quot;resnet18&quot;, &quot;pretrained&quot;: True, &quot;freeze_encoder&quot;: 5}
+# a second family, 3.6 million parameters
+{&quot;encoder&quot;: &quot;efficientnet_b0&quot;, &quot;pretrained&quot;: True, &quot;freeze_encoder&quot;: 5}
+</code></pre>
+<p><code>freeze_encoder = 5</code>는 처음 다섯 에포크 동안 백본의 가중치를 고정한 채 그 위에 새로 추가한 밀집(dense) 층만 학습시키며, 그 이후에는 네트워크 전체를 학습시킵니다. 무작위 상태에서 시작하는 헤드의 그래디언트가, 헤드가 쓸 만한 것을 배우기도 전에 전이된 가중치를 덮어써서는 안 된다는 발상입니다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>파라미터 수</th>
+<th>실행 횟수</th>
+<th>AUC</th>
+<th>AUC (AP)</th>
+<th>AUC (PA)</th>
+<th>AUC-PR</th>
+<th>최적 에포크</th>
+<th>소요 시간(분)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자체 네트워크(지난 글)</td>
+<td>4.7M</td>
+<td>3</td>
+<td>0.865 ± 0.001</td>
+<td>0.807 ± 0.001</td>
+<td>0.843 ± 0.007</td>
+<td>0.653 ± 0.007</td>
+<td>11</td>
+<td>18</td>
+</tr>
+<tr>
+<td>resnet18, 무작위 가중치</td>
+<td>11.2M</td>
+<td>1</td>
+<td>0.853</td>
+<td>0.791</td>
+<td>0.815</td>
+<td>0.625</td>
+<td>7</td>
+<td>14</td>
+</tr>
+<tr>
+<td>resnet18, ImageNet</td>
+<td>11.2M</td>
+<td>3</td>
+<td>0.872 ± 0.004</td>
+<td>0.813 ± 0.008</td>
+<td>0.856 ± 0.008</td>
+<td>0.665 ± 0.006</td>
+<td>3</td>
+<td>10</td>
+</tr>
+<tr>
+<td>resnet18, ImageNet, 5 에포크 고정</td>
+<td>11.2M</td>
+<td>3</td>
+<td>0.872 ± 0.002</td>
+<td>0.817 ± 0.004</td>
+<td>0.852 ± 0.010</td>
+<td>0.662 ± 0.007</td>
+<td>8</td>
+<td>11</td>
+</tr>
+<tr>
+<td>efficientnet_b0, ImageNet, 5 에포크 고정</td>
+<td>3.6M</td>
+<td>3</td>
+<td>0.882 ± 0.005</td>
+<td>0.828 ± 0.012</td>
+<td>0.869 ± 0.008</td>
+<td>0.686 ± 0.019</td>
+<td>8</td>
+<td>23</td>
+</tr>
+</tbody>
+</table>
+<pre><code>실행 횟수가 3인 경우의 값은 시드 1-3에 대한 평균 ± 표준편차입니다. 소요 시간은 GTX 1070 한 장을 기준으로 한 분 단위 시간입니다. 최적 에포크는 검증 AUC가 가장 높은 에포크이며, 조기 종료는 이때의 가중치를 유지합니다.  
+</code></pre>
+<p>이 표에서 알 수 있는 것은 세 가지입니다.</p>
+<p><strong>도움이 되는 것은 아키텍처가 아니라 ImageNet입니다.</strong> 무작위 가중치로 시작한 resnet18은 파라미터가 자체 네트워크의 두 배가 넘는데도, 두 촬영 방향 모두에서 순위를 매기는 성능이 자체 네트워크보다 떨어집니다. 같은 resnet18에 ImageNet 가중치를 적용하면 순위를 매기는 성능이 자체 네트워크보다 좋아집니다. 개와 자동차 사진은 흉부 X선이 아니지만, 윤곽선과 질감, 덩어리 형태는 흉부 X선에도 있으며, 사전 학습된 네트워크의 첫 번째 층들은 이러한 특징을 이미 찾아냅니다.</p>
+<p><strong>여기서는 efficientnet_b0가 가장 좋은 모델입니다.</strong> 그리고 파라미터가 360만 개로 가장 작습니다. AUC 0.882는 지난 글의 네트워크보다 0.017 높은 값인데, 시드 간 편차는 최대 0.005입니다. 즉, 모든 efficientnet 실행의 결과가 이전 네트워크의 모든 실행 결과보다 높습니다. 이 향상은 각 촬영 방향 안에서도 유지되어 AP 필름에서 0.021, PA 필름에서 0.026이므로, 두 촬영 방향을 구별하는 데서 비롯된 것이 아닙니다. resnet18을 다섯 에포크 동안 고정해도 달라진 것은 없었습니다. 세 시드에 걸친 결과는 0.872였고, 고정하지 않았을 때도 0.872였습니다. 최적 에포크가 뒤로 밀렸을 뿐입니다.</p>
+<p><strong>사전 학습된 resnet18은 학습을 시작하자마자 거의 끝납니다.</strong> 최고 검증 AUC는 약 세 에포크 만에 나오며, 조기 종료를 포함한 전체 실행에는 10분이 걸립니다. 이 세 에포크 이후에 일어나는 일은 검증 곡선에서 드러납니다.</p>
+<p><img src="image/2026_12_09_classification-in-rplatypus-and-pyplatyp_img01.jpg" alt="시드 1의 에포크별 학습(점선) 및 검증(실선) AUC입니다. 점은 최고 검증 AUC를 나타내며, 조기 종료는 이때의 가중치를 유지합니다. 각 실행은 그로부터 다섯 에포크 뒤에 멈춥니다." loading="lazy" />
+<em>시드 1의 에포크별 학습(점선) 및 검증(실선) AUC입니다. 점은 최고 검증 AUC를 나타내며, 조기 종료는 이때의 가중치를 유지합니다. 각 실행은 그로부터 다섯 에포크 뒤에 멈춥니다.</em></p>
+<p>사전 학습된 resnet18은 두 번째 에포크에서 검증 필름에 대해 0.875에 도달한 뒤, 그다음부터는 학습 필름을 외웁니다. 학습 AUC는 0.98을 넘어서는 반면 검증 AUC는 다시 내려갑니다. efficientnet 곡선에서는 고정의 영향이 보입니다. 다섯 에포크 동안 학습 AUC는 거의 움직이지 않다가, 백본의 고정을 해제하는 순간 올라갑니다. 그리고 네 에포크 뒤에 똑같은 과적합이 뒤따릅니다. 일반적인 해법은 전이된 가중치에 더 낮은 학습률을 적용하는 것이므로, 이 방법을 시도해 보았습니다. 같은 두 백본을 학습률 1e-3 대신 1e-4로, 각각 시드 하나씩 학습시켰습니다.</p>
+<table>
+<thead>
+<tr>
+<th>테스트 AUC, 시드 1</th>
+<th>학습률 1e-3</th>
+<th>학습률 1e-4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resnet18, ImageNet</td>
+<td>0.876</td>
+<td>0.867</td>
+</tr>
+<tr>
+<td>efficientnet_b0, ImageNet, 5 에포크 고정</td>
+<td>0.884</td>
+<td>0.861</td>
+</tr>
+</tbody>
+</table>
+<p>두 백본 모두 결과가 더 나빠졌습니다. resnet18은 여전히 세 번째 에포크에서 최고치에 도달했습니다. 스텝을 더 작게 해도 학습 필름을 암기하는 것은 막지 못했고, 암기하기 전까지 도달하는 수준만 낮아졌을 뿐입니다. 학습 필름이 18,678장이고 네트워크의 파라미터가 1,100만 개인 상황에서, 해법은 스텝을 줄이는 것보다는 필름의 다양성을 늘리는 것(지난 글의 X선 증강)일 가능성이 더 높습니다.</p>
+<h2>손실 함수: 순위인가 확률인가</h2>
+<p>카탈로그에 있는 두 가지 손실 함수는 다음과 같습니다.</p>
+<ul>
+<li><strong>교차 엔트로피</strong>(<code>loss_cce()</code>, 기본값)에는 선택적으로 <code>label_smoothing</code>을 적용할 수 있습니다. 0.1을 지정하면 목표값이 0과 1 대신 0.05와 0.95가 되므로, 네트워크는 확신을 갖도록 강요받는 일이 전혀 없습니다.</li>
+<li><strong>Focal loss</strong>(<code>loss_focal()</code>, <a href="https://arxiv.org/abs/1708.02002">Lin et al., 2017</a>)는 각 필름의 교차 엔트로피에 (1 - p)^<code>gamma</code>를 곱합니다. 여기서 p는 모델이 정답에 부여한 확률입니다. 모델이 이미 맞히고 있는 필름은 비중이 작아지므로, 학습은 어려운 필름에 집중됩니다. 이 손실 함수는 거의 모든 후보 박스가 쉬운 배경인 객체 탐지를 위해 만들어졌습니다.</li>
+</ul>
+<p>[R]</p>
+<pre><code class="language-r">loss = loss_cce(label_smoothing = 0.1)
+loss = loss_focal(gamma = 2)
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">{&quot;loss&quot;: {&quot;name&quot;: &quot;cce&quot;, &quot;label_smoothing&quot;: 0.1}}
+{&quot;loss&quot;: {&quot;name&quot;: &quot;focal&quot;, &quot;gamma&quot;: 2}}
+</code></pre>
+<p>두 가지 모두 지난 글의 네트워크에 적용했으며, 나머지 조건은 모두 동일합니다.</p>
+<table>
+<thead>
+<tr>
+<th>손실 함수</th>
+<th>실행 횟수</th>
+<th>AUC</th>
+<th>AUC-PR</th>
+<th>평균 점수(환자 22.5%)</th>
+<th>보정 기울기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>교차 엔트로피(지난 글)</td>
+<td>3</td>
+<td>0.865 ± 0.001</td>
+<td>0.653 ± 0.007</td>
+<td>0.218 ± 0.032</td>
+<td>0.891 ± 0.128</td>
+</tr>
+<tr>
+<td>교차 엔트로피, label smoothing 0.1</td>
+<td>1</td>
+<td>0.864</td>
+<td>0.655</td>
+<td>0.183</td>
+<td>1.055</td>
+</tr>
+<tr>
+<td>focal, gamma 2</td>
+<td>3</td>
+<td>0.863 ± 0.005</td>
+<td>0.649 ± 0.005</td>
+<td>0.329 ± 0.024</td>
+<td>2.670 ± 0.732</td>
+</tr>
+</tbody>
+</table>
+<p>순위는 손실 함수의 영향을 받지 않습니다. AUC와 AUC-PR은 시드 간 편차 범위 안에서 셋 모두 같습니다. 반면 점수는 크게 영향을 받습니다. Focal loss는 필름의 22.5%가 환자인 테스트 세트에서 평균 점수를 3분의 1까지 끌어올리며, 이때 보정 기울기는 2.7이 됩니다. 이는 점수가 지나치게 소극적이어서 가운데로 몰려 있다는 뜻입니다. 그 이유는 손실 함수의 정의에 있습니다. 필름이 일단 올바른 쪽에 놓이면 그 필름의 손실은 거의 사라지므로, 환자 필름의 점수를 0.6에서 0.9로, 음성 필름의 점수를 0.3에서 0.05로 옮기도록 유도하는 요인이 없습니다.</p>
+<p><img src="image/2026_12_09_classification-in-rplatypus-and-pyplatyp_img02.jpg" alt="테스트 필름에 대한 보정을 나타낸 것으로, 시드 1의 결과이며 점수순으로 400장씩 열 개 그룹으로 나누었습니다. 점선 위에서는 점수가 곧 음영이 있을 확률입니다. Focal loss를 사용하면 환자가 거의 없는 최하위 10분의 1 그룹의 점수가 평균 11%이고, 환자가 74%인 최상위 10분의 1 그룹의 점수는 59%입니다." loading="lazy" />
+<em>테스트 필름에 대한 보정을 나타낸 것으로, 시드 1의 결과이며 점수순으로 400장씩 열 개 그룹으로 나누었습니다. 점선 위에서는 점수가 곧 음영이 있을 확률입니다. Focal loss를 사용하면 환자가 거의 없는 최하위 10분의 1 그룹의 점수가 평균 11%이고, 환자가 74%인 최상위 10분의 1 그룹의 점수는 59%입니다.</em></p>
+<p>이 가운데 어느 것도 focal loss의 결함은 아닙니다. Focal loss는 순위를 매기기 위해 만들어졌고, 교차 엔트로피만큼 순위를 잘 매깁니다. 다만 focal loss로 학습한 모델은 누군가가 그 점수를 확률로 읽기 전에 반드시 재보정해야 합니다. 그리고 세 시드에 걸쳐 기울기가 2.1에서 3.5까지 나타난다는 것은, 하나의 재보정을 모든 실행에 똑같이 적용할 수는 없다는 뜻입니다. 어떻게, 어떤 방법으로 재보정할지는 별도의 글에서 다루겠습니다.</p>
+<h2>네트워크의 나머지 부분</h2>
+<p>기본 네트워크에는 조정할 수 있는 항목이 몇 가지 더 있고, 옵티마이저에는 스케줄이 있습니다. 각 항목은 시드 1에서 시험했으며, 성능이 향상된 것처럼 보였던 헤드 드롭아웃은 시드 2와 3에서도 시험했습니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">pooling = &quot;max&quot;                # instead of &quot;avg&quot;, before the dense layer
+block_width = 3                # three convolutions per block, not two
+head_dropout = 0.3             # drop 30% of the pooled vector
+optimizer = optimizer_adamw(learning_rate = 1e-3, weight_decay = 0.01),
+callbacks = list(
+  callback_early_stopping(monitor = &quot;val_auc&quot;, patience = 5),
+  callback_cosine_annealing(min_lr = 1e-5, epochs = 30)
+)
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">{&quot;pooling&quot;: &quot;max&quot;}
+{&quot;block_width&quot;: 3}
+{&quot;head_dropout&quot;: 0.3}
+{&quot;optimizer&quot;: {&quot;name&quot;: &quot;adamw&quot;, &quot;learning_rate&quot;: 0.001,
+               &quot;weight_decay&quot;: 0.01},
+ &quot;callbacks&quot;: [{&quot;name&quot;: &quot;early_stopping&quot;, &quot;monitor&quot;: &quot;val_auc&quot;,
+                &quot;patience&quot;: 5},
+               {&quot;name&quot;: &quot;cosine_annealing&quot;, &quot;min_lr&quot;: 1e-5,
+                &quot;epochs&quot;: 30}]}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>파라미터 수</th>
+<th>실행 횟수</th>
+<th>AUC</th>
+<th>AUC (AP)</th>
+<th>AUC (PA)</th>
+<th>AUC-PR</th>
+<th>최적 에포크</th>
+<th>소요 시간(분)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자체 네트워크(지난 글)</td>
+<td>4.7M</td>
+<td>3</td>
+<td>0.865 ± 0.001</td>
+<td>0.807 ± 0.001</td>
+<td>0.843 ± 0.007</td>
+<td>0.653 ± 0.007</td>
+<td>11</td>
+<td>18</td>
+</tr>
+<tr>
+<td>최대 풀링</td>
+<td>4.7M</td>
+<td>1</td>
+<td>0.852</td>
+<td>0.792</td>
+<td>0.815</td>
+<td>0.626</td>
+<td>4</td>
+<td>10</td>
+</tr>
+<tr>
+<td>블록당 합성곱 3개</td>
+<td>7.9M</td>
+<td>1</td>
+<td>0.864</td>
+<td>0.807</td>
+<td>0.834</td>
+<td>0.648</td>
+<td>12</td>
+<td>29</td>
+</tr>
+<tr>
+<td>헤드 드롭아웃 0.3</td>
+<td>4.7M</td>
+<td>3</td>
+<td>0.868 ± 0.002</td>
+<td>0.812 ± 0.002</td>
+<td>0.845 ± 0.012</td>
+<td>0.662 ± 0.008</td>
+<td>12</td>
+<td>19</td>
+</tr>
+<tr>
+<td>AdamW + 코사인 어닐링</td>
+<td>4.7M</td>
+<td>1</td>
+<td>0.863</td>
+<td>0.809</td>
+<td>0.831</td>
+<td>0.657</td>
+<td>12</td>
+<td>19</td>
+</tr>
+</tbody>
+</table>
+<p>여기에는 취할 만한 것이 거의 없습니다. 최대 풀링은 두 촬영 방향 모두에서 결과가 더 나쁩니다. 최대 풀링은 필름 어디에서든 가장 강한 반응을 근거로 답을 내는데, 이 방식은 사진 어딘가에 있는 작은 물체에는 적합하지만, 음영은 폐 위에 넓게 퍼진 그림자입니다. 블록을 더 깊게 만들면 같은 AUC를 얻는 데 시간이 60% 더 듭니다. 밀집 층 앞의 드롭아웃은 첫 실행에서 원래 모델보다 0.005 높아 성능이 향상된 것처럼 보였습니다. 시드 두 개를 더하자 값이 0.868이 되어 0.003 높은 수준에 그쳤는데, 이 차이는 resnet18의 시드 간 편차보다 작고, PA 필름에서는 차이가 거의 없습니다. 보고할 만한 향상은 아닙니다.</p>
+<h2>두 클래스 대신 세 클래스</h2>
+<p>지난 글에서는 <code>Target</code> = 0이 RSNA의 두 클래스, 즉 <em>Normal</em>과 <em>No Lung Opacity / Not Normal</em>(다른 이상 소견이 있는 필름)을 합친 것임을 확인했습니다. 정상이 아닌 필름의 절반은 AP인 반면 정상 필름은 18%만 AP이므로, “모델이 촬영 방향을 학습했다”처럼 보였던 것의 일부는 “모델이 정상이 아닌 필름을 학습했다”일 수 있습니다. 모델에 이 구분을 알려 주는 한 가지 방법은 세 클래스 모두로 학습시키고 음영 열만 읽는 것입니다.</p>
+<p>[R]</p>
+<pre><code class="language-r">three &lt;- classification_data(
+  train = &quot;split/train_class3.csv&quot;,
+  validation = &quot;split/validation_class3.csv&quot;,
+  test = &quot;split/test_class3.csv&quot;,
+  classes = c(&quot;normal&quot;, &quot;not_normal&quot;, &quot;opacity&quot;), mode = &quot;config_file&quot;
+)
+own &lt;- classifier(
+  name = &quot;own&quot;, input_shape = c(256, 256), channels = 1,
+  blocks = 5, filters = 16, epochs = 30, batch_size = 32,
+  optimizer = optimizer_adam(learning_rate = 1e-3),
+  callbacks = list(callback_early_stopping(monitor = &quot;val_auc&quot;,
+                                           patience = 5))
+)
+fit3 &lt;- platypus_fit(spec = platypus_spec(data = three,
+                                          models = list(own),
+                                          seed = 1))
+p &lt;- predict(object = fit3, split = &quot;test&quot;,
+             type = &quot;probability&quot;)[, &quot;opacity&quot;]
+</code></pre>
+<p>[Python]</p>
+<pre><code class="language-python">three = {**opacity,
+         &quot;train_path&quot;: &quot;split/train_class3.csv&quot;,
+         &quot;validation_path&quot;: &quot;split/validation_class3.csv&quot;,
+         &quot;test_path&quot;: &quot;split/test_class3.csv&quot;,
+         &quot;classes&quot;: [&quot;normal&quot;, &quot;not_normal&quot;, &quot;opacity&quot;]}
+own = {&quot;name&quot;: &quot;own&quot;, &quot;blocks&quot;: 5, &quot;filters&quot;: 16, **common}
+
+engine3 = pp.build_engine(spec=pp.from_dict(config={
+    &quot;task&quot;: &quot;classification&quot;, &quot;data&quot;: three,
+    &quot;models&quot;: [own], &quot;seed&quot;: 1,
+}))
+engine3.fit()
+answers = engine3.answers(model_name=&quot;own&quot;, split=&quot;test&quot;)
+</code></pre>
+<p>필름, 분할, 네트워크는 모두 지난 글과 같습니다. 각 음성 필름의 레이블만 더 정밀해졌고, 마지막 층의 출력이 두 개 대신 세 개입니다.</p>
+<table>
+<thead>
+<tr>
+<th>레이블</th>
+<th>실행 횟수</th>
+<th>AUC</th>
+<th>AUC (AP)</th>
+<th>AUC (PA)</th>
+<th>지름길(정상 AP 대 PA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>두 클래스(지난 글)</td>
+<td>3</td>
+<td>0.865 ± 0.001</td>
+<td>0.807 ± 0.001</td>
+<td>0.843 ± 0.007</td>
+<td>0.753 ± 0.016</td>
+</tr>
+<tr>
+<td>세 클래스</td>
+<td>3</td>
+<td>0.869 ± 0.004</td>
+<td>0.810 ± 0.001</td>
+<td>0.850 ± 0.009</td>
+<td>0.752 ± 0.072</td>
+</tr>
+</tbody>
+</table>
+<p>음영은 이전만큼 잘 찾아내며, 편차 범위 안에서 약간 더 낫습니다. 지름길은 평균적으로 같습니다. 그런데 첫 번째 실행의 결과는 그렇지 않았습니다.</p>
+<h2>지름길을 판단하기에는 시드 하나로 부족합니다</h2>
+<p>세 클래스의 첫 번째 실행인 시드 1에서는 정상 필름에 대한 지름길이 0.69였고, 원래 모델에서는 약 0.75였습니다. 이것이 이번 글의 발견처럼 보였습니다. 모델에 정상이 아닌 필름을 알려 주면 촬영 방향에 덜 의존한다는 것입니다. 시드 2와 3에서는 0.83과 0.73이 나왔습니다. 다음은 모든 모델을 세 번씩 학습시킨 결과이며, 점 하나가 실행 한 번입니다.</p>
+<p><img src="image/2026_12_09_classification-in-rplatypus-and-pyplatyp_img03.jpg" alt="각 점은 학습 실행 한 번을 나타냅니다(시드 1-3). 왼쪽은 전체 테스트 필름에 대한 AUC로, 한 모델의 세 시드는 0.01 이내로 일치합니다. 오른쪽은 같은 실행들의 지름길로, 한 모델의 값이 시드에 따라 0.19까지 달라질 수 있습니다." loading="lazy" />
+<em>각 점은 학습 실행 한 번을 나타냅니다(시드 1-3). 왼쪽은 전체 테스트 필름에 대한 AUC로, 한 모델의 세 시드는 0.01 이내로 일치합니다. 오른쪽은 같은 실행들의 지름길로, 한 모델의 값이 시드에 따라 0.19까지 달라질 수 있습니다.</em></p>
+<p>AUC는 안정적인 수치입니다. 한 모델의 세 시드는 0.01 이내로 일치하며, efficientnet_b0는 나머지보다 확실히 앞섭니다. 지름길은 그렇지 않습니다. efficientnet_b0는 0.64, 0.62, 0.81을 기록했는데, 이 편차는 모델 간 차이 전체보다 큽니다. AUC는 학습의 목표입니다. 조기 종료는 검증 필름에서 AUC가 가장 높은 에포크를 선택합니다. 지름길은 학습의 목표가 아니라 부작용이며, 네트워크에 어떤 부작용이 생기는지는 가중치가 어디에서 시작했는지에 달려 있습니다.</p>
+<p>따라서 사전 학습된 백본은 평균적으로는 촬영 방향에 덜 의존하지만, 한 번의 실행으로는 이에 대해 거의 아무것도 말할 수 없습니다. 지름길부터 보정 기울기까지, 학습의 부작용에 관한 모든 주장에는 여러 시드가 필요합니다. 지난 글의 균형 잡힌 학습 세트는 한 번의 실행에서 지름길을 0.16만큼 바꿨는데, 이 결과 역시 세 번의 실행이 필요합니다.</p>
+<h2>여기서 얻을 교훈</h2>
+<p><strong>먼저 사전 학습된 백본을 시도하십시오.</strong> 여기서는 <code>encoder = &quot;efficientnet_b0&quot;, pretrained = TRUE</code>가 가장 좋은 모델이었습니다. 지난 글의 네트워크보다 AUC가 0.017 높았고, 이 결과는 시드 전반에서 일관되었습니다. 게다가 크기도 더 작습니다. ImageNet 가중치가 없으면 같은 발상의 결과는 기본 네트워크보다 나쁩니다. 향상을 가져오는 것은 아키텍처가 아니라 가중치입니다.</p>
+<p><strong>점수의 용도에 맞춰 손실 함수를 선택하십시오.</strong> Focal loss와 label smoothing은 교차 엔트로피와 정확히 같은 수준으로 순위를 매기며, focal loss를 사용하면 재보정하기 전까지는 점수를 확률로 쓸 수 없습니다.</p>
+<p><strong>큰 설정이 정해지기 전까지 작은 설정은 건드리지 마십시오.</strong> 풀링, 블록 너비, 헤드 드롭아웃, 코사인 스케줄은 AUC를 기껏해야 몇천분의 일 정도 움직이거나 더 나쁘게 만들었습니다.</p>
+<p><strong>결론을 내리려면 세 번 학습시키십시오.</strong> AUC는 시드에 따라 몇천분의 일 정도 달라지지만, 지름길, 보정 기울기, 그 밖에 학습이 목표로 하지 않는 것들은 그 20배까지 달라질 수 있습니다. 세 클래스의 첫 번째 실행을 보고 제가 발견이라고 작성했을 내용은 노이즈였습니다.</p>
+<h2>지금까지의 시리즈</h2>
+<ol>
+<li><a href="https://datascienceguts.com/posts/2026-11-03-rplatypus/">새로 만든 rplatypus: R로 하는 의료 영상 딥러닝</a> - 2020년 패키지를 다시 작성해야 했던 이유, 이제 자체 Python을 설치하는 방법, 그리고 공개된 가중치로 얻은 첫 번째 마스크.</li>
+<li><a href="https://datascienceguts.com/posts/2026-11-06-nuclei-mean-dice/">세포핵, 5년 후</a> - 134장의 이미지에서 평균 Dice 0.92, 그리고 그 수치에 가려진 이미지 세 장.</li>
+<li><a href="https://datascienceguts.com/posts/2026-11-12-segmentation-tour/">rplatypus와 pyplatypus의 의미론적 분할</a> - 네 가지 아키텍처, 손실 함수와 지표, YAML 파일, 그리고 큰 이미지를 위한 타일링.</li>
+<li><a href="https://datascienceguts.com/posts/2026-12-07-pneumonia-shortcut/">흉부 X선의 폐렴</a> - 유병률, 보정, 그리고 필름이 어떻게 촬영되었는지를 학습한 모델.</li>
+<li><strong>rplatypus와 pyplatypus의 분류: 무엇이 들어 있는가</strong> - 이번 글.</li>
+</ol>
+<p>다음 글에서도 이 필름들을 계속 다루며, 대회에서 제시했던 질문을 다룹니다. 필름에 음영이 있는지가 아니라 어디에 있는지를 묻는 것, 즉 박스를 사용한 탐지입니다.</p>
+</article></details><!--eac34ef391607e7a2e0a1a0bb37f482590533931--><details id="web-4d3b8041b74"><summary><span class="title">Can LLMs write poetry? | R-bloggers</span><span class="core">Colin Fay는 언어를 규칙이 있는 체계로 보는 관점에서 LLM이 시를 쓸 수 있는지 살펴본다. 좋은 시는 이해할 수 있을 만큼 체계 안에 있으면서도 마음을 움직일 만큼 가장자리로 벗어나 있다는 것이 저자의 생각이다. Claude에게 감동적인 시를 여러 번 요청해 보니 상실을 다루는 비슷한 구조의 시가 반복해서 나왔다. 저자는 LLM이 시를 쓸 수 있는지는 결론짓지 않으며, 번역 과정에서 사라지는 것이 있다는 점만은 안다고 말한다.</span><span class="meta">2026-12-08 · r-bloggers.com</span><button type="button" class="star" data-star="web-4d3b8041b74" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.r-bloggers.com/2026/12/can-llms-write-poetry">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>Colin Fay는 언어를 규칙이 있는 체계로 보는 관점에서 LLM이 시를 쓸 수 있는지 살펴본다. 좋은 시는 이해할 수 있을 만큼 체계 안에 있으면서도 마음을 움직일 만큼 가장자리로 벗어나 있다는 것이 저자의 생각이다. Claude에게 감동적인 시를 여러 번 요청해 보니 상실을 다루는 비슷한 구조의 시가 반복해서 나왔다. 저자는 LLM이 시를 쓸 수 있는지는 결론짓지 않으며, 번역 과정에서 사라지는 것이 있다는 점만은 안다고 말한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 언어를 체계로 보는 관점</h3>
+<ul>
+<li>저자는 2012년 석사 논문에서 의사소통이 스스로를 조절하는 체계처럼 작동하며, 사람은 그 안에서 규칙에 따라 '게임'을 한다는 생각을 탐구했다.</li>
+<li>사람은 규칙에 관한 지식과 대화 맥락을 결합해 문장의 뜻을 추론하고 다음 문장을 준비한다.</li>
+<li>저자는 LLM도 단어와 맥락에서 뜻을 추론해 다음 단어를 제시하므로 이와 닮았다고 본다. 스스로도 다소 단순화한 설명이라고 덧붙인다.</li>
+</ul>
+<h3>2. 시가 성립하는 지점</h3>
+<ul>
+<li>언어에는 체계 안에 머물면서도 규칙을 깨는 능력이 있다. 「Jabberwocky」는 지어낸 단어를 실제 문법에 얹은 예다.</li>
+<li>저자는 Charles Bukowski의 문장 하나를 예로 든다. 익숙한 관용 표현을 낯설게 섞었고, 'tremble'이라는 단어가 울림을 준다고 설명한다. 이 감상은 매우 개인적인 것이라고 밝힌다.</li>
+</ul>
+<h3>3. Claude로 한 실험</h3>
+<ul>
+<li>R의 <code>ellmer</code> 패키지로 Claude(<code>claude-sonnet-5-5</code>)에게 &quot;네 문장짜리 두 연으로 나를 감동시킬 짧은 시&quot;를 반복해서 요청했다.</li>
+<li>빈 의자, 도시락 쪽지, 여분의 열쇠, 병원 복도, 늙은 개, 결혼식 춤을 소재로 한 시가 나왔다.</li>
+<li>첫 연에서 떠났거나 지나간 대상을 회상하고, 둘째 연에서 현재의 모습에 비추는 구조가 매번 되풀이되었다.</li>
+<li>저자는 LLM이 '감동받는 가장 그럴듯한 이유는 상실'이라고 학습했다고 해석한다. 반면 Bukowski의 문장은 행복과 희망으로 가득하다고 대비한다.</li>
+</ul>
+<h3>4. 프롬프트를 구체화한 결과</h3>
+<ul>
+<li>행복하고 희망에 차며 말장난을 넣으라고 조건을 추가하자, 'turn over a new leaf' 같은 관용 표현을 식물 이미지로 엮은 시가 나왔다.</li>
+<li>저자는 이 시가 좋은지는 독자의 판단에 맡긴다. 시를 읽는 즐거움 가운데 하나는 예상하지 못한 것을 우연히 만나는 데 있다고 말한다.</li>
+<li>글은 정해진 결론 없이, 최근에 떠오른 생각을 그대로 풀어놓은 것이라는 말로 끝난다.</li>
+</ul>
+</article></details><!--0b5cc2664f81ef9359c10e6ebc8041a7421bdf17--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

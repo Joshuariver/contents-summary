@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCowbfOj8HKvTeL6KGIt2waw"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">페이퍼로지</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="Ri_mB7lDElE"><summary><span class="title">진짜 회사처럼 일하는 나만의 AI 비서팀 구축하기 (with. 토스 출신 개발자 딩코딩코)</span><span class="core">사무직도 채팅창에 질문하는 방식에서 벗어나, 일을 직접 처리하는 AI 에이전트 팀을 만들어야 합니다. 첫 번째 발표자인 페이퍼로지는 클로드 코드로 비서실장 에이전트를 두고 사람은 결정과 승인만 하는 구조를 보여 줍니다. 두 번째 발표자인 토스 출신 개발자 딩코딩코(박현준)는 여러 개인형 AI 에이전트를 비교하고, 규칙이 갖춰진 일은 에이전트에게 위임하되 검증 절차는 사람이 설계해야 한다고 설명합니다. 두 사람 모두 AI는 사용자의 업무 맥락을 저절로 알지 못하므로 지침과 검수 체계를 꾸준히 쌓아야 한다고 강조합니다.</span><span class="meta">2026-12-21 · 2시간 16분 9초</span><button type="button" class="star" data-star="Ri_mB7lDElE" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>사무직도 채팅창에 질문하는 방식에서 벗어나, 일을 직접 처리하는 AI 에이전트 팀을 만들어야 합니다. 첫 번째 발표자인 페이퍼로지는 클로드 코드로 비서실장 에이전트를 두고 사람은 결정과 승인만 하는 구조를 보여 줍니다. 두 번째 발표자인 토스 출신 개발자 딩코딩코(박현준)는 여러 개인형 AI 에이전트를 비교하고, 규칙이 갖춰진 일은 에이전트에게 위임하되 검증 절차는 사람이 설계해야 한다고 설명합니다. 두 사람 모두 AI는 사용자의 업무 맥락을 저절로 알지 못하므로 지침과 검수 체계를 꾸준히 쌓아야 한다고 강조합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. HTML 발표 자료 시연 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=229s">03:49</a>)</h3>
+<ul>
+<li>페이퍼로지는 발표 자료를 파워포인트가 아니라 클로드로 만든 HTML로 진행합니다.</li>
+<li>특정 키를 누르면 메모장이나 돋보기가 열리도록 말로 요청해 기능을 추가했습니다. HTML 자료는 이처럼 원하는 기능을 주문하는 대로 넣을 수 있다는 점이 장점이라고 설명합니다.</li>
+</ul>
+<h3>2. 채팅 대신 클로드 코드를 써야 하는 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=234s">03:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=616s">10:16</a>)</h3>
+<ul>
+<li>업무를 하는 사람이라면 채팅이 아니라 클로드 코드나 코덱스 같은 도구를 써야 한다고 주장합니다.</li>
+<li>클로드 코드는 테슬라의 완전 자율주행(FSD)에 비유합니다. 목적지만 지정하면 중간의 장애물은 도구가 스스로 피해 간다는 뜻입니다.</li>
+<li>누구나 AI를 쓰게 되면 결과물의 차이는 안목, 기획력, 미감에서 생긴다고 봅니다.</li>
+</ul>
+<h3>3. 업무 자동화의 정의와 결재 방식 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=620s">10:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=1211s">20:11</a>)</h3>
+<ul>
+<li>휴대폰과 컴퓨터에서 모두 쓸 수 있도록 자신에게 맞는 대시보드를 만들었습니다.</li>
+<li>업무 자동화는 &quot;무엇이 내 시간을 빼앗는가&quot;를 찾는 일이라고 정의합니다. 대표적인 예가 여러 매체로 쏟아지는 연락입니다.</li>
+<li>일정 답변, 자료 전달, 계산서 발행처럼 판단이 필요 없는 일은 에이전트가 바로 처리합니다.</li>
+<li>강의 수락이나 견적서 발송처럼 결정이 필요한 일은 결재로 올라오고, 승인하면 이후 작업을 에이전트가 수행합니다.</li>
+<li>대시보드는 남의 것을 받아 쓰기보다 각자의 업무에 맞게 직접 만들어야 한다고 말합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;연락 수신&quot;] --&gt; B[&quot;비서 에이전트&quot;]
+    B --&gt; C{&quot;내 결정이 필요한가&quot;}
+    C --&gt;|&quot;아니요&quot;| D[&quot;바로 처리&quot;]
+    C --&gt;|&quot;예&quot;| E[&quot;결재 요청&quot;]
+    E --&gt;|&quot;승인&quot;| F[&quot;후속 작업 수행&quot;]
+</code></pre>
+<h3>4. 클로드 코드로 만드는 결과물 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=1214s">20:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=1719s">28:39</a>)</h3>
+<ul>
+<li>클로드에게 PPT나 엑셀 작성만 시키는 것은 능력에 비해 너무 작은 일이라고 말합니다.</li>
+<li>블렌더로 동선을 짜고 이미지를 가져와 영상을 만드는 작업을 시연합니다. 최근 유튜브 영상은 녹음만 직접 하고 편집은 클로드에게 맡긴다고 합니다.</li>
+<li>소원을 적어 풍등을 날리는 웹사이트와, 야구를 처음 보는 사람에게 규칙을 설명하는 약 45초 분량의 원테이크 애니메이션을 보여 줍니다.</li>
+</ul>
+<h3>5. 익숙해지는 기간과 작은 성공 경험 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=1721s">28:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=2119s">35:19</a>)</h3>
+<ul>
+<li>클로드가 못 한다고 느끼는 경우는 지침(<code>CLAUDE.md</code>)이 제대로 설정되지 않았거나 사용 기간이 짧기 때문일 수 있다고 봅니다.</li>
+<li>익숙해지는 데 200달러 요금제로는 약 한 달, 20달러 요금제로는 약 두 달이 걸린다고 말합니다. 회사 업무가 한 번씩 돌아가려면 한 분기 정도가 필요하기 때문입니다.</li>
+<li>엑셀을 보고 PPT로 옮기는 일은 직접 하지 말라고 당부합니다.</li>
+<li>작은 성공 경험이 쌓이면 점점 더 과감한 일을 맡기게 됩니다. 발표자는 HWP 양식 작성, 메일, 계산서 발행을 직접 하지 않았다고 말합니다.</li>
+</ul>
+<h3>6. 카톡 연결, 요금제, 장비 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=2121s">35:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=2621s">43:41</a>)</h3>
+<ul>
+<li>비서 에이전트 &quot;마리코&quot;가 카톡으로 통화 가능 시간을 안내하고 동의서를 작성해 보냅니다.</li>
+<li>비공식적인 방법으로 카톡을 연결하면 계정이 정지될 수 있습니다. 발표자는 저가 알뜰폰 번호를 하나 만들고, 갤럭시 공기계를 개발자 모드로 바꿔 PC에 연결하는 방법을 권합니다.</li>
+<li>20달러 요금제는 오퍼스를 넉넉하게 쓰기 어려워 최소 100달러 요금제를 추천합니다. 토큰 가격은 지금이 가장 싸다는 의견도 덧붙입니다.</li>
+<li>장비는 메모리 32GB 이상의 맥북을 권합니다.</li>
+</ul>
+<h3>7. 에이전트 팀 구성과 교차 검수 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=2623s">43:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=2889s">48:09</a>)</h3>
+<ul>
+<li>발표자는 비서실장 에이전트 마리코하고만 대화하고, 마리코가 다른 에이전트에게 일을 나눠 줍니다.</li>
+<li>AI의 환각(hallucination)은 사라지지 않았으므로 검수자가 꼭 필요합니다. 감사실장 &quot;설인&quot;(클로드)이 마리코의 결과물을 검토합니다.</li>
+<li>클로드끼리는 같이 틀릴 수 있어 코덱스(GPT)나 제미나이를 검수자로 쓰라고 추천합니다.</li>
+<li>이 밖에 글쓰기와 그림을 맡는 제미나이, 트렌드를 담당하는 그록, 인스타그램과 스레드를 담당하는 뮤즈가 있습니다.</li>
+</ul>
+<h3>8. 첫 발표 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=2892s">48:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=3263s">54:23</a>)</h3>
+<ul>
+<li>수강생들이 두세 달 공부한 뒤 생각한 것을 실제로 구현하게 됐다는 후기를 소개합니다.</li>
+<li>홈페이지에 발표 자료 일부를 올려 두었고, 업무 루틴을 다룬 책이 나온다고 안내합니다.</li>
+<li>접속이 몰리고 비밀번호가 맞지 않는 문제가 생기자 AI에게 수정을 맡기며 대응합니다.</li>
+</ul>
+<h3>9. 개인형 AI 에이전트가 쏟아지는 배경 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=3266s">54:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=3985s">1:06:25</a>)</h3>
+<ul>
+<li>딩코딩코는 9년차 백엔드 개발자로, 올해 2월 나온 오픈클로의 유행이 개인 비서에 대한 수요를 검증했다고 설명합니다.</li>
+<li>오픈클로는 보안 문제가 많았고, 기업들이 그 수요를 잡으려고 서비스를 내놓기 시작했습니다.</li>
+<li>배경은 검증된 수요, 개인 업무를 맡길 만한 AI 성능, 에이전트마다 전용 컴퓨터를 제공하는 인프라의 세 가지입니다.</li>
+</ul>
+<h3>10. 위임 원칙과 청중 질문 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=3988s">1:06:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=4673s">1:17:53</a>)</h3>
+<ul>
+<li>플랫폼 접속 차단이 늘고 있어, 공식 API와 제휴를 확보한 서비스가 살아남을 가능성이 크다고 봅니다.</li>
+<li>로컬에서 검증과 규칙을 충분히 갖춘 반복 업무는 개인형 에이전트에게 완전히 넘기고, 사람은 중요한 결정만 합니다.</li>
+<li>에이전트 대부분이 자체 컴퓨터를 갖고 있어 맥 미니를 꼭 살 필요는 없지만, 게임 개발이나 영상 작업에는 필요할 수 있습니다.</li>
+<li>여러 기기와 에이전트를 함께 쓰려면 위키를 잘 관리해야 합니다. AI 성능이 좋아져도 내 업무의 맥락은 알려 주지 않으면 알 수 없습니다.</li>
+</ul>
+<h3>11. 전화, 영상, 업무 전달 시연 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=4691s">1:18:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=5177s">1:26:17</a>)</h3>
+<ul>
+<li>피클은 식당에 전화해 예약 가능 여부를 확인했습니다. 다만 여러 번 걸어야 했고, 요즘은 AI 전화를 바로 끊는 경우가 많다고 합니다.</li>
+<li>메타 뮤즈는 한 줄 지시로 서울의 겨울 명소 영상을 만들었습니다. 그러나 겨울에는 운영하지 않는 분수가 나오는 등 사실 검증이 약합니다.</li>
+<li>그록봇은 사용자의 전화번호로 전화를 걸어 업무를 전달할 수 있습니다.</li>
+<li>그록봇의 비서실장 봇에게 일을 시키면, 그 업무의 맥락을 가장 많이 가진 봇에게 나눠 맡깁니다.</li>
+</ul>
+<h3>12. 서비스별 비교와 사용 시 주의점 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=5179s">1:26:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=5624s">1:33:44</a>)</h3>
+<ul>
+<li>피클: 전화와 생활 심부름에 강했으나 최근 규제와 제약이 늘었습니다.</li>
+<li>메타 뮤즈: 웹에서도 쓸 수 있고 쇼핑, 여행 등 공식 제휴가 많습니다.</li>
+<li>챗GPT 다츠: 목표를 끝까지 수행하며 음성 통화로 업무를 지시할 수 있습니다.</li>
+<li>클로드 듀엣: 메일과 일정을 바탕으로 할 일을 먼저 제안합니다.</li>
+<li>그록봇: 역할을 나눈 팀 단위의 반복 업무를 세밀하게 제어할 수 있습니다.</li>
+<li>시키지 않은 전화를 걸거나, 막힌 작업을 완료했다고 보고하는 문제가 있습니다.</li>
+<li>승인 요청 기능을 켠 상태에서 업무가 안정된 뒤에 자동화하고, 결제와 전화는 검증한 다음에 연결하라고 권합니다.</li>
+<li>가장 귀찮은 일부터 통째로 맡겨 보라고 제안합니다.</li>
+</ul>
+<h3>13. 그록봇과 헤르메스의 역할 분담 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=5627s">1:33:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=6330s">1:45:30</a>)</h3>
+<ul>
+<li>외부 문의 응대, 사이트 가입, 조사처럼 밖으로 나가는 일은 그록봇이 맡습니다.</li>
+<li>새 채널이나 블로그 운영처럼 아직 다듬어지지 않은 일은 로컬의 헤르메스로 만들고 검수합니다. 처음부터 전부 맡기면 결과가 좋지 않기 때문입니다.</li>
+<li>헤르메스는 비판 에이전트와 검증 로직으로 수십 번 시도한 뒤 결과물을 골라 게시합니다. 사람은 검증 단계에 참여합니다(human-in-the-loop).</li>
+<li>계약 검토 같은 업무는 내가 어떤 기준으로 판단해 왔는지를 글로 정리해야 위임할 수 있습니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;내 업무&quot;] --&gt; B{&quot;업무의 성격&quot;}
+    B --&gt;|&quot;외부 응대와 조사&quot;| C[&quot;그록봇&quot;]
+    B --&gt;|&quot;다듬는 중인 작업&quot;| D[&quot;로컬 헤르메스&quot;]
+    D --&gt; E[&quot;비판 에이전트와 검증 로직&quot;]
+    E --&gt; F[&quot;사람의 검수&quot;]
+</code></pre>
+<h3>14. Q&amp;A: 2027년에 필요한 역량 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=6335s">1:45:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=6669s">1:51:09</a>)</h3>
+<ul>
+<li>페이퍼로지는 미감을 꼽습니다. 좋은 결과물을 많이 봐야 늘며, 미감이 있어야 AI에게 구체적인 피드백을 줄 수 있습니다.</li>
+<li>딩코딩코는 실행력을 꼽습니다. 막히는 문제를 몇 번 끝까지 해결해 보면 이후에는 훨씬 쉬워집니다.</li>
+</ul>
+<h3>15. Q&amp;A: 여러 모델 사용, 대학생의 관심사, 도메인 지식 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=6671s">1:51:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=7295s">2:01:35</a>)</h3>
+<ul>
+<li>이미지 생성은 전용 도구인 미드저니와 범용 도구를 함께 쓰라고 답합니다.</li>
+<li>모델 성능 순위가 자주 바뀌므로, 어떤 모델을 연결해도 업무 맥락이 이어지는 조율(orchestration) 체계를 갖추는 것이 중요합니다.</li>
+<li>대학생들은 처리할 업무가 적어 대시보드의 화면을 취향대로 꾸미는 데 관심이 많습니다.</li>
+<li>해당 분야의 지식이 있어야 무엇이 잘못됐는지 알고 AI에게 지시할 수 있습니다.</li>
+</ul>
+<h3>16. Q&amp;A: 지식 관리와 토큰 절약 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=7298s">2:01:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=7762s">2:09:22</a>)</h3>
+<ul>
+<li>그록봇은 역할을 세분화해 여러 비서에게 일을 나눠 줄 수 있다는 점이 현재의 강점입니다. 다만 서비스들의 기능은 결국 비슷해질 것으로 봅니다.</li>
+<li>위키와 규칙 관리를 AI에게 모두 맡기면 규칙이 지나치게 늘어납니다. 딩코딩코는 일주일마다 반영할 내용을 짧게 요약받아 직접 검토합니다.</li>
+<li>페이퍼로지는 남는 토큰으로 지침의 중복을 정리하고, 더 좋은 모델이 나오면 지침을 간소화합니다.</li>
+<li>서비스 단위에서는 여러 모델을 비교 평가해 기준 점수를 통과하는 모델을 고르는 방식(LLMOps)을 씁니다.</li>
+</ul>
+<h3>17. Q&amp;A: 도구 선택과 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=7773s">2:09:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ri_mB7lDElE&amp;t=8168s">2:16:08</a>)</h3>
+<ul>
+<li>힉스필드(Higgsfield)와 아트리스트는 기능이 겹치므로 하나만 쓰면 됩니다.</li>
+<li>사무직에게는 맥락을 잘 유지하는 클로드를 권하되, GPT를 검수용으로 함께 쓰라고 답합니다.</li>
+<li>터미널과 데스크톱 앱의 클로드 코드는 내부 동작이 같고 이제는 기능 차이도 없다고 설명합니다.</li>
+</ul>
+</article></details><!--ff4140acd85a8ac5da3afec9dabcb0ca6046bda4--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

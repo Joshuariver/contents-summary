@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCU9Z1eLsDa_meEfsmx-Ys0w"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Wharton School</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="2Dzk3f0DP7I"><summary><span class="title">Leading Through Change &amp; Crisis – Wharton in Focus Hong Kong 2026</span><span class="core">Wharton 학장 Erika James, Cathay의 Ronald, HKIC 초대 CEO Clara가 홍콩 동문 행사에서 나눈 리더십 대담입니다. 위기가 일상이 된 시대의 리더는 현실을 솔직하게 알리면서도 희망을 제시해야 하고, 자신의 에너지부터 관리해야 하며, 정체성과 관계망을 바탕으로 세계와 계속 연결되어야 합니다. AI 도입은 기술보다 사람과 문화의 문제이며, AI가 정보를 보편화할수록 판단력, 공감, 관계 형성 같은 인간의 역량이 차별점이 됩니다.</span><span class="meta">2026-12-15 · 51분 56초</span><button type="button" class="star" data-star="2Dzk3f0DP7I" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>Wharton 학장 Erika James, Cathay의 Ronald, HKIC 초대 CEO Clara가 홍콩 동문 행사에서 나눈 리더십 대담입니다. 위기가 일상이 된 시대의 리더는 현실을 솔직하게 알리면서도 희망을 제시해야 하고, 자신의 에너지부터 관리해야 하며, 정체성과 관계망을 바탕으로 세계와 계속 연결되어야 합니다. AI 도입은 기술보다 사람과 문화의 문제이며, AI가 정보를 보편화할수록 판단력, 공감, 관계 형성 같은 인간의 역량이 차별점이 됩니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 개회와 패널 소개 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=5s">00:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=159s">02:39</a>)</h3>
+<ul>
+<li>Wharton 1996년 학부 졸업생인 사회자 Kenny Lam이 Erika James 학장, Cathay의 Ronald, HKIC의 Clara를 홍콩을 대표하는 리더로 소개합니다.</li>
+<li>청중이 질문을 올릴 수 있는 쌍방향 방식이라고 안내하고, Erika James의 학장 연임을 축하합니다.</li>
+</ul>
+<h3>2. 위기 리더십의 변화와 팬데믹 속 부임 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=160s">02:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=385s">06:25</a>)</h3>
+<ul>
+<li>Erika는 예전에는 경력 중 한두 번 겪던 위기가 이제는 해마다 한두 번 이상 일어나므로, 리더와 조직 모두 그 속도에 대비해야 한다고 말합니다.</li>
+<li>위기를 견디려면 체력과, 조직을 뒷받침할 관계망이 필요하며, 리더 혼자 아는 것보다 넓은 공동체를 활용하는 일이 중요합니다.</li>
+<li>코로나19 중에 학장으로 부임한 Erika는 만난 적 없는 사람들과 서로 신뢰를 쌓아야 했고, 작은 방식으로 자신을 드러내며 기존 구성원의 전문성에 의지했습니다.</li>
+<li>격리 상황에서는 Zoom으로 공동체를 만들었고, 초기에 연결된 동문들이 지금도 든든한 조언자로 남아 있습니다.</li>
+</ul>
+<h3>3. Cathay: 폭풍 속에서 배를 안정시키기 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=386s">06:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=713s">11:53</a>)</h3>
+<ul>
+<li>Cathay에서 30년을 일한 Ronald는 항공업에서 위기는 상수이며, 바다를 바꿀 수는 없으니 배를 더 안정적으로 만들어야 한다고 말합니다.</li>
+<li>리더는 상황이 얼마나 어려운지 현실적이고 투명하게 알리는 동시에, 속으로는 비관적이더라도 미래에 대한 낙관을 보여 줘야 합니다.</li>
+<li>코로나19 때 리더십팀은 시간의 절반은 생존을 위한 싸움에, 나머지 절반은 이후의 성장 기회를 찾는 데 썼습니다.</li>
+<li>브랜드가 겹치던 Cathay Dragon을 폐쇄해 고급 노선은 Cathay Pacific, 저비용 노선은 HK Express가 맡게 했습니다.</li>
+<li>시장 수준보다 높은 것이 많았던 여러 조종사 계약을 생산성 중심의 단일 계약으로 바꿨습니다. 이런 전환이 지금의 경쟁력이 되었으며, 잘 관리한 위기는 전화위복이 될 수 있다고 말합니다.</li>
+</ul>
+<h3>4. HKIC의 역할과 홍콩의 기회 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=714s">11:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=993s">16:33</a>)</h3>
+<ul>
+<li>법정 변호사(barrister) 출신인 Clara는 정부에서 강주아오 대교 계획 등 여러 정책을 다루고 금융관리국(HKMA)을 거쳐 2023년 HKIC 초대 CEO가 되었습니다.</li>
+<li>코로나19 때 정부의 Cathay 투자에 관여했으며, 홍콩은 국적 항공사를 지원하면서 투자 수익도 얻었다고 설명합니다.</li>
+<li>HKIC의 목표는 재무 수익을 넘어, 투자한 기업과 파트너가 홍콩의 경제 성장 동력과 사회적 혜택으로 이어지게 하는 것입니다.</li>
+<li>미국 정치가 극단으로 갈수록 홍콩으로 자본과 인재가 유입되며, 일국양제와 본토의 기술 발전도 기회라고 보아 낙관합니다.</li>
+</ul>
+<h3>5. 탈세계화 시대의 글로벌 전략 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=994s">16:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=1267s">21:07</a>)</h3>
+<ul>
+<li>Erika는 세계 곳곳의 동문 공동체와 교수진의 연구 덕분에 지정학 상황과 무관하게 Wharton의 세계적 위상을 유지할 수 있다고 말합니다. 세계는 이미 너무 긴밀히 연결되어 되돌릴 수 없다고 봅니다.</li>
+<li>Clara는 홍콩이 번영한 이유가 개방성에 있으므로 HKIC도 처음부터 글로벌해야 한다고 말합니다. 입법회에서 왜 홍콩에만 투자하지 않느냐는 질문을 받곤 했습니다.</li>
+<li>포트폴리오는 홍콩과 중국 본토가 각각 약 40%이고 나머지는 해외 기업이며, 해외 비중이 늘고 있습니다.</li>
+<li>해외 기업은 홍콩에 해외 본부나 연구개발 거점을 두고 대학과 협력하는 방식으로 연결됩니다.</li>
+</ul>
+<h3>6. Cathay의 브랜드 포지셔닝 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=1268s">21:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=1449s">24:09</a>)</h3>
+<ul>
+<li>Cathay는 홍콩에서 100곳이 넘는 목적지로 운항합니다.</li>
+<li>고유한 위치를 &quot;홍콩에 깊이 뿌리내리고, 자랑스러운 중국의 일부이며, 세계를 연결한다&quot;로 정의하고, 가장 국제적인 중국 항공사이자 가장 중국적인 국제 항공사를 지향합니다.</li>
+<li>기내 영상, 기내식, 승무원 구성에도 홍콩, 본토, 대만, 아시아, 국제적 요소를 함께 담습니다.</li>
+<li>Ronald는 어느 기업이든 브랜드 포지셔닝을 분명히 정하고 지키는 것이 가장 중요하다고 말합니다.</li>
+</ul>
+<h3>7. 리더를 만든 전환점 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=1450s">24:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=1781s">29:41</a>)</h3>
+<ul>
+<li>Erika는 2008년 가을 Harvard에서 강의하던 중 Lehman이 무너지자, 불안해하는 학생들을 보며 리더의 역할은 지식을 증명하는 것이 아니라 상대에게 필요한 것을 이해하고 돕는 것임을 깨달았습니다.</li>
+<li>Clara는 변호사 시절 반복해서 범죄로 입건되던 청소년을 만났습니다. 사건이 있을 때만 부모가 힘을 합쳐 가족의 온기를 느낄 수 있었기 때문이라는 것을 알게 되었습니다.</li>
+<li>이 일을 계기로 개인을 변호하는 것을 넘어 사회 문제를 다루는 정책 분야로 진로를 바꿨고, 겉만 보지 말고 더 소통하고 관찰해야 한다고 배웠습니다.</li>
+</ul>
+<h3>8. 자기 관리: 미시 리더십 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=1782s">29:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=2160s">36:00</a>)</h3>
+<ul>
+<li>Ronald는 40세에 첫 CEO가 된 뒤 2년 동안 무리하다가 여러 차례 입원했고, 자신의 시간, 감정, 에너지를 관리하는 &quot;미시 리더십&quot;의 중요성을 깨달았습니다.</li>
+<li>산소마스크를 자신부터 써야 하듯이, 리더의 안정된 감정과 에너지가 팀 전체에 영향을 줍니다.</li>
+<li>Copilot으로 만든 에이전트를 하루 두 번 실행해 이메일을 분류, 삭제, 전달하게 했더니 받은 편지함에 몇 건만 남게 되었습니다.</li>
+<li>Clara는 회의 대신 개별이나 소그룹 대화를 하고, 구성원이 솔직하게 말할 수 있는 문화를 장려합니다.</li>
+<li>Erika는 사람들에게 날카로워지거나 피곤할 때는 대개 운동을 못 한 탓이며, 근력 운동 등으로 에너지를 채운다고 말합니다.</li>
+</ul>
+<h3>9. AI 시대의 인재: HKIC와 Cathay (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=2161s">36:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=2594s">43:14</a>)</h3>
+<ul>
+<li>Clara는 인공지능보다 중요한 것은 호기심, 공감, 다양성 수용, 불확실한 미래에 대한 판단력 같은 &quot;진짜 지능(authentic intelligence)&quot;이라고 말합니다. 직원의 대체 불안을 덜기 위해 자신이 먼저 AI를 써 보겠다고 합니다.</li>
+<li>직원 약 35,000명인 Cathay는 조종사와 객실 승무원에게는 향후 5년간 큰 변화를 예상하지 않지만, 고객 응대와 공항 업무는 크게 바뀔 것으로 봅니다.</li>
+<li>간접 부문에는 AI 목표 대신, 2030년까지 2025년보다 간접 인력 비용을 20% 줄인다는 사업 목표를 세웠습니다.</li>
+<li>AI 도입은 기술이 20%, 사람과 문화가 80%이며, 변화 관리와 교육이 핵심입니다.</li>
+<li>AI 활용을 1단계(AI가 나를 돕기), 2단계(AI가 나와 함께 일하기), 3단계(AI가 나를 위해 일하기)로 나눕니다.</li>
+<li>3단계는 고객 불만 접수부터 조사, 답변, 보상까지 에이전트가 처리하고 사람은 그 위에서 감독하는(human on the loop) 방식이며, 여러 사업 부문이 이를 향해 나아가고 있습니다.</li>
+</ul>
+<h3>10. Wharton의 AI 시대 교육 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=2595s">43:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=2784s">46:24</a>)</h3>
+<ul>
+<li>설립 150년에 가까운 Wharton은 엄밀함, 분석적 사고, 실증적 의사 결정이라는 가치를 바탕으로 교육과정을 시대에 맞춰 바꿔 왔습니다.</li>
+<li>AI를 생산적이고 윤리적으로 쓰도록 가르치지만, AI 기술과 정보는 빠르게 보편화되어 그것만으로는 차별화되기 어렵습니다.</li>
+<li>판단과 의사 결정, 소통, 고객 응대, 영업, 관계 형성 같은 인간의 역량을 함께 강조합니다.</li>
+<li>재무 외에도 법학, 윤리, 의료 경영까지 아우르는 폭넓은 학문이 어느 산업에서든 일할 역량을 줍니다.</li>
+</ul>
+<h3>11. 앞으로의 기대와 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=2785s">46:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2Dzk3f0DP7I&amp;t=3107s">51:47</a>)</h3>
+<ul>
+<li>창립 80주년인 Cathay는 고객이 가장 사랑하는 서비스 브랜드를 목표로 하며, Cathay Pacific, Cathay Cargo, HK Express, Cathay 라이프스타일의 네 사업에서 홍콩을 대표해 세계 최고가 되고자 합니다.</li>
+<li>Clara는 지난해 기준 약 14%의 성과와, 투입한 1달러당 8달러가 넘는 국제 자본을 끌어온 것을 소개합니다. 다음 단계로 투자 성과를 MPF 상품 등으로 묶어 시민에게 돌려주는 방안을 검토하고 있습니다.</li>
+<li>Erika는 AI와 금융의 연계, 그리고 2028년 1월 샌프란시스코 새 건물 개관으로 서부에서 교육과 동문 교류를 넓히는 것에 기대를 나타냅니다.</li>
+<li>사회자가 패널에게 감사를 전하고 동문 교류 자리로 안내하며 마칩니다.</li>
+</ul>
+</article></details><!--fc62d68ea76e0942706fef888772a450d3855cfc--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

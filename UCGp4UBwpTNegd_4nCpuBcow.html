@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCGp4UBwpTNegd_4nCpuBcow"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">JetBrains</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="Rp1eZ9mZeNY"><summary><span class="title">How Is the Role of the IDE Changing? Answering Your Reddit Comments</span><span class="core">JetBrains는 &quot;아직 IDE가 필요한가&quot;를 다룬 이전 영상에 달린 Reddit 댓글에 답하면서, 코드를 직접 타이핑하는 일이 줄어도 IDE의 역할은 남는다고 주장합니다. 에이전트가 코드를 작성해도 출시하는 결과물의 책임은 개발자에게 있으므로, 변경 내용을 확인하고 필요할 때 개입할 도구가 필요하다는 것입니다. 또한 IDE가 가진 프로젝트 정보를 에이전트가 도구로 활용하면 시간과 비용을 줄일 수 있다고 설명합니다. JetBrains는 IDE를 판매하는 회사로서 이해관계가 있다는 점도 인정합니다.</span><span class="meta">2026-12-11 · 6분 7초</span><button type="button" class="star" data-star="Rp1eZ9mZeNY" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>JetBrains는 &quot;아직 IDE가 필요한가&quot;를 다룬 이전 영상에 달린 Reddit 댓글에 답하면서, 코드를 직접 타이핑하는 일이 줄어도 IDE의 역할은 남는다고 주장합니다. 에이전트가 코드를 작성해도 출시하는 결과물의 책임은 개발자에게 있으므로, 변경 내용을 확인하고 필요할 때 개입할 도구가 필요하다는 것입니다. 또한 IDE가 가진 프로젝트 정보를 에이전트가 도구로 활용하면 시간과 비용을 줄일 수 있다고 설명합니다. JetBrains는 IDE를 판매하는 회사로서 이해관계가 있다는 점도 인정합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. IDE 회사의 입장과 문제의식 (<a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=76s">01:16</a>)</h3>
+<ul>
+<li>&quot;IDE를 파는 회사니까 IDE가 필요하다고 말한다&quot;는 지적에 이해관계가 있음을 인정하고, IDE가 어떻게 바뀌어야 하는지 공개적으로 논의하고 싶다고 말합니다.</li>
+<li>작업을 에이전트에게 맡기더라도 진행 상황을 따라가고, 결과를 검사하고, 필요하면 수정해야 합니다.</li>
+<li>최근 JetBrains IDE에 도입한 Air에서는 여러 에이전트를 실행하고 IDE 기능으로 결과를 확인할 수 있습니다. 이미 쓰는 에이전트와 구독도 그대로 사용할 수 있습니다.</li>
+</ul>
+<h3>2. 생성된 코드를 검토하는 도구 (<a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=78s">01:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=155s">02:35</a>)</h3>
+<ul>
+<li>에이전트가 바꾼 내용을 보고 직접 고칠 수 있어야 합니다.</li>
+<li>&quot;사람이 코딩하는 시대는 끝났다&quot;는 댓글에는, 손으로 코드를 쓰는 일은 드물어졌어도 결과의 책임은 여전히 개발자에게 있다고 반박합니다.</li>
+<li>2025년 Stack Overflow 설문에서 AI 도구에 대한 가장 흔한 불만은 &quot;거의 맞지만 완전히 맞지는 않은&quot; 해결책이었습니다.</li>
+<li>에이전트가 여러 기능이 함께 쓰는 검증 함수를 바꿨다면, IDE에서 호출 위치를 확인하고 테스트와 디버거로 다른 기능에 미치는 영향을 점검할 수 있습니다.</li>
+</ul>
+<h3>3. 에이전트가 IDE 도구를 쓸 때의 효과 (<a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=156s">02:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=268s">04:28</a>)</h3>
+<ul>
+<li>에이전트가 MCP를 통해 중단점과 대화형 디버깅을 사용하면 토큰 사용량을 줄일 수 있다는 댓글에 동의합니다.</li>
+<li>Netflix와 진행한 사례 연구에서는 IDE 창을 열지 않고 IntelliJ IDEA의 코드 분석 기능만 에이전트에게 제공했습니다. 시간과 토큰 사용량을 측정한 결과, 일반적으로 약 20~30%의 효율 향상이 나타났습니다.</li>
+<li>메서드 이름을 바꿀 때 텍스트 검색은 동명의 메서드를 구분하기 어렵지만, IDE의 리팩터링 도구는 해당 호출만 찾아 갱신합니다.</li>
+<li>Rider의 C# 리팩터링 스킬을 적용하고 15개 과제를 비교했더니, 테스트 시간의 중앙값은 83% 줄고 해결한 과제당 비용은 64% 줄었습니다.</li>
+<li>에이전트가 쓸 수 있는 도구는 IDE와 연동 방식에 따라 다릅니다.</li>
+</ul>
+<h3>4. 터미널 작업 흐름과 남은 불편 (<a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=269s">04:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=346s">05:46</a>)</h3>
+<ul>
+<li>타이핑이 줄어도 개발자는 AI에게 방향을 지시해야 하고, IDE와 LLM의 연동에는 아직 불편이 있다는 댓글을 소개합니다.</li>
+<li>지원되는 에이전트는 터미널 탭에서 실행하고, 변경 내용은 IDE의 diff 화면에서 검토할 수 있습니다. 여러 세션을 띄우면 입력을 기다리는 세션이 목록에 표시됩니다.</li>
+<li>2026.3 버전의 터미널은 Ghostty의 라이브러리인 libghostty를 사용합니다. 이제 에이전트 입력창에서 Shift+Enter를 누르면 메시지가 전송되지 않고 줄이 바뀝니다.</li>
+<li>JetBrains는 다음 단계의 IDE를 준비하고 있으며 곧 공개하겠다고 예고합니다.</li>
+</ul>
+<h3>5. 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=348s">05:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Rp1eZ9mZeNY&amp;t=367s">06:07</a>)</h3>
+<ul>
+<li>&quot;내가 무엇에 돈을 내는 것인가&quot;라는 댓글에는 이번에는 답하지 않겠다고 넘깁니다.</li>
+<li>반론을 포함한 의견을 계속 남겨 달라고 요청합니다.</li>
+</ul>
+</article></details><!--b134ffa21af34c301ac2feb39d033dd02331813a--><details id="umgZ4z-F9Mo"><summary><span class="title">DataGrip for VS Code Extension</span><span class="core">DataGrip for VS Code 확장은 AI 에이전트가 DataGrip의 데이터베이스 도구를 이용해 데이터베이스에 접속하고, 스키마를 탐색하고, 쿼리를 실행하게 해 준다. 작업 종류별로 매번 승인을 받거나 아예 거부하도록 권한을 정할 수 있어, 에이전트가 하는 일을 사용자가 통제할 수 있다. 공개 프리뷰 기간에는 무료다.</span><span class="meta">2026-12-08 · 4분 42초</span><button type="button" class="star" data-star="umgZ4z-F9Mo" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>DataGrip for VS Code 확장은 AI 에이전트가 DataGrip의 데이터베이스 도구를 이용해 데이터베이스에 접속하고, 스키마를 탐색하고, 쿼리를 실행하게 해 준다. 작업 종류별로 매번 승인을 받거나 아예 거부하도록 권한을 정할 수 있어, 에이전트가 하는 일을 사용자가 통제할 수 있다. 공개 프리뷰 기간에는 무료다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 설치와 설정 (<a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=50s">00:50</a>)</h3>
+<ul>
+<li>확장 보기에서 DataGrip for VS Code를 설치하고 활동 표시줄의 아이콘을 누릅니다.</li>
+<li>설정에는 MCP 서버가 두 개 있습니다. DataGrip MCP 서버는 접속, 스키마 탐색, SQL 실행 도구를 제공하고, Table Viewer MCP 서버는 결과를 대화형 표로 보여 줍니다.</li>
+<li>AI integrations에서 이 기능을 사용 중인 AI 도우미에 추가하고 승인 정책을 고릅니다. 시연에는 Claude Code를 사용합니다.</li>
+</ul>
+<h3>2. 권한과 스킬 (<a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=52s">00:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=86s">01:26</a>)</h3>
+<ul>
+<li>데이터베이스 스키마 읽기 권한이 있으면 에이전트가 테이블 이름, 열, 자료형 같은 정보를 볼 수 있습니다.</li>
+<li>데이터 수정과 스키마 수정은 권한이 따로 있습니다. 시연에서는 네 가지 권한을 모두 '매번 묻기'로 설정합니다.</li>
+<li>접속 관리, SQL 작성, 데이터 가져오기와 내보내기 같은 작업을 안내하는 스킬이 함께 제공됩니다.</li>
+</ul>
+<h3>3. 접속 만들기와 데이터 질문 (<a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=89s">01:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=169s">02:49</a>)</h3>
+<ul>
+<li>에이전트에게 PostgreSQL 접속을 만들어 달라고 요청하면 확장이 호스트, 포트, 데이터베이스 이름을 입력받습니다.</li>
+<li>사용자 이름과 비밀번호는 확장의 입력 창에 넣으므로 채팅에 붙여 넣지 않아도 됩니다.</li>
+<li>Sakila 데이터베이스의 테이블을 물으면 스키마 읽기 승인을 요청한 뒤 목록을 가져옵니다. 왼쪽의 데이터베이스 트리도 같은 접속을 쓰므로 답을 대조할 수 있습니다.</li>
+<li>대여는 많지만 수익이 가장 적은 영화 분류를 묻자, 에이전트가 관련 테이블과 열을 찾아 쿼리를 작성하고 결과 표와 설명을 내놓습니다.</li>
+</ul>
+<h3>4. 수정과 삭제 차단 (<a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=170s">02:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=226s">03:46</a>)</h3>
+<ul>
+<li>스포츠 영화의 대여료를 0.93으로 바꿔 달라고 하면 에이전트가 먼저 읽기 승인을 받고 UPDATE 문을 제안합니다. 사용자가 SQL을 확인하고 거부하면 실행되지 않습니다.</li>
+<li>스키마 수정 권한을 '항상 거부'로 바꾼 뒤 actor 테이블 삭제를 요청하면 확장이 작업을 차단하고, 테이블은 그대로 남습니다.</li>
+<li>수정 작업을 시험할 때는 테스트 데이터베이스를 쓰라고 권합니다.</li>
+</ul>
+<h3>5. 내보내기와 직접 사용 (<a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=229s">03:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=umgZ4z-F9Mo&amp;t=280s">04:40</a>)</h3>
+<ul>
+<li>쿼리 결과를 XLSX로 내보내면 저장된 파일의 링크를 돌려줍니다. CSV, JSON, SQL INSERT 문도 요청할 수 있습니다.</li>
+<li>사용자가 직접 여러 접속을 관리하고 스키마를 탐색할 수 있으며, 데이터 뷰어에서 정렬, 필터, 기본 통계, 분포 확인이 가능합니다.</li>
+<li>확장은 아직 개발 초기 단계이며 의견을 요청합니다.</li>
+</ul>
+</article></details><!--601c52f81c65e4502a86177147ddcaef33cb0926--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

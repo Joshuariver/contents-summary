@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCnYulHjGEBA6Y0iTEh7Ss0w"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">민구책방</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="2ffhsmAHguU"><summary><span class="title">📓『듀얼 브레인 DUAL BRAIN』⭐ 인생책 2시간 30분 총정리 | 김민구 강사</span><span class="core">이 영상은 와튼 스쿨 교수 이선 몰릭의 책 『듀얼 브레인』을 여러 날에 걸쳐 읽어 나가는 강의를 이어 붙인 것입니다. 강사는 AI를 두려워하거나 외면하지 말고 직접 써 보면서 익히되, 내 뇌가 1번이고 AI는 2번이라는 순서를 지켜야 한다고 강조합니다. 대규모 언어 모델(LLM)은 다음 단어를 확률로 예측하는 소프트웨어일 뿐이어서 감정도 의식도 없고, 그럴듯한 거짓을 만들어 내는 환각도 일으킵니다. 따라서 사용자는 주도권과 판단 기준을 쥔 채 주요 과정에 계속 개입해야 하고, 결과를 확인하고 책임지는 일도 사용자의 몫입니다. 책이 소개하는 사람, 창작가, 동료, 교사, 코치라는 AI의 여러 역할도 같은 전제 위에서 활용해야 한다는 것이 강의 전체의 결론입니다.</span><span class="meta">2025-04-21 · 2시간 30분 16초</span><button type="button" class="star" data-star="2ffhsmAHguU" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이 영상은 와튼 스쿨 교수 이선 몰릭의 책 『듀얼 브레인』을 여러 날에 걸쳐 읽어 나가는 강의를 이어 붙인 것입니다. 강사는 AI를 두려워하거나 외면하지 말고 직접 써 보면서 익히되, 내 뇌가 1번이고 AI는 2번이라는 순서를 지켜야 한다고 강조합니다. 대규모 언어 모델(LLM)은 다음 단어를 확률로 예측하는 소프트웨어일 뿐이어서 감정도 의식도 없고, 그럴듯한 거짓을 만들어 내는 환각도 일으킵니다. 따라서 사용자는 주도권과 판단 기준을 쥔 채 주요 과정에 계속 개입해야 하고, 결과를 확인하고 책임지는 일도 사용자의 몫입니다. 책이 소개하는 사람, 창작가, 동료, 교사, 코치라는 AI의 여러 역할도 같은 전제 위에서 활용해야 한다는 것이 강의 전체의 결론입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 저자 소개와 이 책을 읽어야 하는 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=290s">04:50</a>)</h3>
+<ul>
+<li>이선 몰릭은 2024년 타임지가 선정한 인공지능 분야 영향력 있는 인물이고, 펜실베이니아 대학교 와튼 스쿨에서 혁신과 기업가 정신을 가르치는 교수입니다. 컴퓨터 공학자가 아니라 경영학자이며, 최근 경영학 분야에서 가장 많이 인용되는 논문의 저자입니다.</li>
+<li>마크 저커버그는 2025년이 AI의 결정적인 한 해가 될 것이라고 말했고, 『그릿』의 저자 앤절라 더크워스는 하던 일을 멈추고 이 책을 처음부터 끝까지 읽으라고 추천했습니다. 강사는 이 추천을 우선순위를 정하고 집중하라는 메시지로 받아들입니다.</li>
+<li>이 책에서 얻을 수 있는 것은 세 가지입니다. 전문적인 지식, 장기적인 통찰, 실용적인 노하우입니다. 한번 AI를 쓰기 시작하면 쓰기 전으로 돌아갈 수 없다는 점도 짚습니다.</li>
+</ul>
+<h3>2. 공동 지능으로 쓰는 두 가지 원칙 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=291s">04:51</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=648s">10:48</a>)</h3>
+<ul>
+<li>책은 AI를 공동 지능으로 활용하는 네 가지 원칙을 제시하는데, 강사는 우선 두 가지만 소개합니다. 첫째는 일하거나 공부하거나 새로운 것에 접근할 때 항상 AI를 초대하는 것입니다. 둘째는 인간이 주요 과정에 계속 개입하는 것입니다.</li>
+<li>AI를 한번 맛보면 계속 의존하게 되어 내 생각을 하지 않게 될 수 있으므로, 주객이 전도되지 않도록 내가 1번이고 AI는 2번이라는 순서를 기억해야 합니다.</li>
+<li>책이 처음 나왔을 때를 생성형 AI가 우리 삶을 바꾸기 시작한 첫해로 평가하지만, 직접 써 보지 않은 사람은 충격도 변화도 느끼지 못합니다. 강사는 파이썬 같은 기술이 아니라 내 일과 삶과 성장에 AI를 어떻게 실용적으로 쓸지에 초점을 맞추라고 말합니다.</li>
+</ul>
+<h3>3. 들어가는 말: LLM과 학생들의 변화, 5년 치 작업의 80% (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=650s">10:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=1140s">19:00</a>)</h3>
+<ul>
+<li>몰릭 교수는 인공지능을 제대로 알게 되면 최소한 사흘 밤을 뜬눈으로 새우게 될 것이라고 썼습니다.</li>
+<li>ChatGPT 같은 서비스를 구동하는 기술이 LLM(대규모 언어 모델)입니다. 사용자는 언어로 질문하고 명령하고 답을 받기 때문에 사람처럼 작동하는 것처럼 느낍니다. 다만 감정이 있는 것은 아닙니다.</li>
+<li>새 기술을 소개한 지 이틀 뒤, 학생들은 ChatGPT가 어려운 개념을 열 살짜리에게 설명하듯 알려 주었다고 말했습니다. 그 뒤로 학생들은 수업 중에 질문을 덜 하게 되었고, 과제 에세이의 문법은 갑자기 완벽해졌으며, 참고문헌은 틀린 경우가 많았습니다. 학생들은 설렘뿐 아니라 미래가 불투명해졌다는 긴장과 불안도 느꼈습니다.</li>
+<li>몰릭 교수는 5년 동안 큰 예산과 인력을 들여 비즈니스 교육용 시뮬레이션을 만들었습니다. 그런데 혼자서 ChatGPT에 몇 줄의 프롬프트를 입력했더니 팀이 몇 달 걸려 할 작업의 약 80%가 몇 초에서 몇 분 만에 나왔습니다.</li>
+<li>이 변화가 어디로 향할지는 개발자도 숙련된 사용자도 정확히 말할 수 없지만, 유용한 가이드는 제공할 수 있다는 것이 저자의 입장입니다.</li>
+</ul>
+<h3>4. 책을 읽는 세 가지 방향 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=1141s">19:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=1340s">22:20</a>)</h3>
+<ul>
+<li>첫째, LLM은 AI의 기본 골격입니다. 언어로 질문하고 명령해야 하므로 어휘력과 표현력이 중요하고, 이를 기르려면 글쓰기와 독서가 필요합니다.</li>
+<li>둘째, AI가 동료, 교사, 전문가, 친구로서 삶을 어떻게 바꿀지 미래를 전망하고, 거꾸로 계산해 오늘 내가 어떻게 적응할지 생각해야 합니다.</li>
+<li>셋째, 그 변화가 지금 나에게 어떤 의미인지 개인적으로 정리하고 장단점을 비교해야 합니다. 환각 같은 가짜 정보는 내가 공부해야 판별할 수 있습니다.</li>
+</ul>
+<h3>5. 외계 지성의 탄생: 예측, 사전 학습, 미세 조정 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=1340s">22:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=1964s">32:44</a>)</h3>
+<ul>
+<li>AI 알고리즘이 도입되면서 평균을 맞추는 방식에서 각 사례에 대한 정확한 예측으로 초점이 옮겨졌습니다. 아마존은 공급망의 모든 단계를 조용히 조정하는 AI 알고리즘으로 수요 예측과 창고 배치 최적화를 합니다. 강사는 쿠팡의 새벽 배송도 같은 원리로 이해합니다.</li>
+<li>LLM은 방대한 텍스트에서 인간 언어의 패턴, 구조, 맥락을 배웁니다. 강사는 매개 변수(파라미터)를 ChatGPT에게 직접 물어보았고, 햄버거를 주문할 때 치즈나 패티를 추가하는 옵션과 같다는 설명을 얻었습니다.</li>
+<li>대다수 AI 기업은 훈련용 말뭉치의 출처를 밝히지 않습니다. 인터넷에서 긁어온 자료, 저작권이 소멸한 서적과 논문, 무료로 구한 검증되지 않은 콘텐츠가 섞여 있어 때때로 엉뚱한 답이 나옵니다. AI에는 윤리적 기준이 없어서 편견, 오류, 허위 정보도 함께 학습할 수 있습니다.</li>
+<li>사전 학습은 AI가 스스로 방대한 자료로 지식을 늘리는 단계이고, 미세 조정은 사람이 참여해 직접 방향을 바로잡는 단계입니다. 강사는 그래서 사용자인 우리도 정보가 맞는지 판단할 수 있도록 계속 공부해야 한다고 말합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;사전 학습&lt;br&gt;(AI가 스스로 방대한 자료 학습)&quot;] --&gt; B[&quot;미세 조정&lt;br&gt;(사람이 참여해 방향 조정)&quot;]
+  B --&gt; C[&quot;토큰 예측&lt;br&gt;(다음 단어를 확률로 계산)&quot;]
+  C --&gt; D[&quot;그럴듯한 답변&quot;]
+  D --&gt; E[&quot;환각 가능성&lt;br&gt;(사용자가 확인)&quot;]
+</code></pre>
+<h3>6. 토큰 예측, 멀티모달, 일반인이 집중할 분야 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=1964s">32:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=2540s">42:20</a>)</h3>
+<ul>
+<li>LLM은 이제 언어뿐 아니라 이미지를 보고 만드는 능력까지 갖춘 멀티모달 모델로 발전하고 있습니다. 강사는 요한복음의 얕은 강과 깊은 강의 비유를 이미지로 만들어 달라고 해 보았고, 마음에 들지 않아 자연스럽게 다시 그려 달라고 요청했습니다. 표현력과 관찰력이 있으면 원하는 이미지를 얻을 수 있다고 말합니다.</li>
+<li>토큰은 문장을 나눈 작은 조각 단위입니다. 토큰 예측은 앞에 나온 단어를 보고 다음에 올 단어를 확률로 계산하는 것이며, 이 시스템이 왜 이렇게 뛰어난 능력을 보이는지는 아무도 완벽히 알지 못한다고 책은 말합니다.</li>
+<li>개발자가 아닌 일반인이 집중할 분야는 두 가지입니다. 하나는 AI가 어떤 일을 할 수 있고 어떤 일을 못 하는지, 직접 많이 해 보면서 알아내는 것입니다. 다른 하나는 AI가 생활하고 배우고 일하는 방식에 어떤 변화를 가져올지 생각하는 것입니다.</li>
+<li>AI는 언어로 소통하므로 인간과 비슷해 보이지만 인간적이지 않은 방식으로 작동합니다. 빈도수가 높은 단어를 이어 붙일 뿐이므로 감정이나 깊은 유대감은 없습니다.</li>
+</ul>
+<h3>7. AI 정렬과 윤리 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=2542s">42:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=2885s">48:05</a>)</h3>
+<ul>
+<li>AI 정렬은 AI 시스템을 인간이 의도한 목표, 선호도, 윤리적 원칙에 맞도록 조정하는 일입니다. 잘 정렬되면 질병 치료 같은 시급한 문제 해결에 쓰일 수 있고, 잘못 정렬되면 위험한 일이 벌어질 수 있습니다.</li>
+<li>2023년에 주요 AI 기업 CEO들은 AI로 인한 인류 멸종 위험을 팬데믹이나 핵전쟁과 같은 수준으로 다루겠다는 성명에 서명했지만, 어느 기업도 개발을 멈추지 않았습니다. 강사는 그 이유를 수익성이라고 추측합니다.</li>
+<li>사전 학습 자료는 AI 개발자가 무료로 쓸 수 있다고 판단한 것들이어서 인간의 편향이 반영됩니다. 게다가 미국 중심, 영어 중심의 데이터가 많아 편향이 더 심해집니다. 사용자도 의도적으로 계속 다시 정렬해야 합니다.</li>
+</ul>
+<h3>8. 편향 사례와 악용 위험: 피싱과 딥페이크 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=2886s">48:06</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=3375s">56:15</a>)</h3>
+<ul>
+<li>2023년 블룸버그 연구에서 이미지 생성 모델 스테이블 디퓨전은 고소득자를 백인 남성으로 그리는 경향을 보였습니다. 판사의 34%가 여성인데도 응답의 97%를 남성으로 그렸습니다. 최신 LLM은 미세 조정 덕분에 편향이 덜하지만, 미세 조정에는 막대한 인건비가 들어 한계가 있을 것이라고 강사는 짐작합니다.</li>
+<li>영국 국회의원에게 이메일을 보내는 2023년 모의 실험에서 LLM은 위키피디아의 신상 정보를 활용해 한 통에 몇 센트 수준의 비용으로 맞춤형 피싱 이메일 수백 통을 만들었습니다. 선거구 배경과 정치 성향까지 언급해 사실적이고 설득력 있었습니다. 비전문가도 디지털 사기를 벌일 수 있게 된 것입니다.</li>
+<li>몰릭 교수가 직접 시험해 보니, 사진 한 장과 대본만으로 1달러도 안 되는 비용과 5분 정도의 시간에 자신이 강의하는 가상 영상이 만들어졌습니다.</li>
+</ul>
+<h3>9. 정렬은 사회 전체가 함께 풀 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=3376s">56:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=3598s">59:58</a>)</h3>
+<ul>
+<li>규제는 필요하지만 정부만으로는 속도를 감당할 수 없습니다. 기업, 정부, 연구자, 시민 사회가 협력해 다양한 목소리가 반영된 합의된 규범과 기준을 마련해야 하지만, 합의는 쉽지 않을 것이라고 강사는 말합니다.</li>
+<li>AI 기업은 투명성, 책임감, 인간의 관리 감독을 기술 개발의 핵심으로 삼아야 합니다. 시민은 올바른 방향으로 압력을 행사하기 위해 알아야 하므로 AI 교육이 중요하고, 이 책은 그 전반을 인지하게 해 주는 교과서 같은 책이라고 평가합니다.</li>
+</ul>
+<h3>10. 네 가지 원칙과 첫째 원칙: 항상 AI를 초대하라 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=3598s">59:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=4200s">1:10:00</a>)</h3>
+<ul>
+<li>책이 제시하는 네 가지 원칙은 다음과 같습니다. 항상 AI를 초대하고, 인간이 주요 과정에 계속 개입하고, AI를 사람처럼 대하며 어떤 유형의 사람인지 알려 주고, 지금의 AI를 앞으로 쓰게 될 최악의 AI라고 생각하는 것입니다. 저자는 시간이 지나도 변하지 않는 본질적인 특성에 초점을 맞춥니다.</li>
+<li>AI로 할 수 있는 일을 직접 실험해 봐야 도움이 될지 위협이 될지 알 수 있고, AI의 한계와 능력을 잘 이해하는 사용자가 영향력을 갖게 됩니다.</li>
+<li>인간은 사고가 자기 안에 갇혀 있어 편향되기 쉽습니다. AI는 사고 과정의 동반자로서 객관적인 기준점과 피드백을 줄 수 있습니다. ChatGPT의 대화 기록을 보면 내가 어떤 부분에 도움을 많이 받았는지 알 수 있다는 예도 듭니다.</li>
+<li>우려할 점은 데이터 보호 문제와 지나친 의존입니다. 의사 결정을 무분별하게 맡기면 판단력이 약해질 수 있으므로 AI는 목발이 아니라 보조 도구로 써야 합니다.</li>
+</ul>
+<h3>11. 둘째 원칙: 인간이 주요 과정에 개입하라, 환각 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=4200s">1:10:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=4720s">1:18:40</a>)</h3>
+<ul>
+<li>지금은 인간의 도움이 있을 때 AI가 가장 효과적으로 일하고, AI가 더 발전해도 인간은 주도권을 빼앗기지 않고 도와주는 역할을 맡아야 합니다.</li>
+<li>AI는 실제로 아무것도 알지 못하고 연속된 배열에서 다음 단어를 예측할 뿐입니다. 진실과 거짓을 구분하지 못하며, 사용자를 만족시키는 답을 내놓도록 최적화되어 있어 모르는 문제도 끈질기게 요구하면 없는 답을 만들어 냅니다. 이것이 환각입니다.</li>
+<li>채팅 AI는 사람처럼 느껴져 숙련된 사용자조차 감정이 있다고 믿기 쉽습니다. 사용자의 지속적인 개입은 책임감도 키웁니다. 주요 처리 과정에 능숙하게 관여하는 사람은 지적 성장의 기회를 더 빨리 얻게 됩니다.</li>
+</ul>
+<h3>12. 셋째 원칙: AI를 사람처럼 대하되 맥락과 제약을 알려 줘라 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=4750s">1:19:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=5350s">1:29:10</a>)</h3>
+<ul>
+<li>AI를 사람처럼 대하면 비현실적인 기대, 잘못된 신뢰, 부당한 공포가 생길 수 있습니다. 몰릭 교수는 AI에게 의식, 감정, 자아감, 신체 감각이 없다는 점을 분명히 해야 한다고 말합니다.</li>
+<li>LLM은 사전 학습된 일반적인 패턴을 따르는 경향이 있어 답이 뻔해지기 쉽습니다. 이를 깨는 쉬운 방법은 맥락과 제약, 곧 내가 누구인지와 어떤 관점에서 답해 달라는 지침을 프롬프트에 적는 것입니다.</li>
+<li>연구에 따르면 프롬프트에 &quot;이건 내 경력에 중요한 문제야&quot;라고 먼저 쓰면 더 나은 답을 내놓는다고 합니다. 강사는 따라 해 보라고 권합니다.</li>
+<li>AI에게 지침과 방향을 주되 그 안에 내 생각이 들어가야 하고, 작업 과정에 함께 참여하되 주도권은 내가 가져야 합니다.</li>
+</ul>
+<h3>13. 넷째 원칙: 지금의 AI는 최악의 AI다 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=5360s">1:29:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=5855s">1:37:35</a>)</h3>
+<ul>
+<li>AI는 읽고 쓰고 보고 듣고 이미지와 음성을 만들고 웹을 탐색하며, 이메일이나 웹 브라우저 같은 기존 도구와 연결되고 통합될 것입니다. 지금 쓰는 AI가 앞으로 쓰게 될 최악의 AI라는 말이 여기서 나옵니다.</li>
+<li>2022년과 2023년에 같은 프롬프트(모자를 쓴 수달의 흑백 사진)를 입력해 만든 두 이미지는 1년 만에 얼마나 달라졌는지 보여 줍니다. 성능 향상이 곧 멈출 이유는 없으며, 멈추더라도 사용 방식을 개선하면 새로운 결과를 얻을 수 있습니다.</li>
+<li>저자는 AI의 한계를 일시적인 것으로 받아들이고, 새로운 발전을 열린 마음으로 수용하라고 권합니다. 이제 사람과의 경쟁에 더해 AI와도 경쟁해야 하므로 내 뇌와 AI의 뇌를 함께 쓰는 듀얼 브레인으로 승부해야 한다는 것이 강사의 생각입니다.</li>
+</ul>
+<h3>14. 사람으로서의 AI: 감정 논쟁과 외로움 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=5857s">1:37:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=6540s">1:49:00</a>)</h3>
+<ul>
+<li>AI는 글쓰기, 분석, 코딩, 대화 같은 지극히 인간적인 작업에 뛰어나지만 인간처럼 실수하고 거짓말도 합니다. 모델마다 강점과 약점이 다르므로 일정 시간 써 봐야 알 수 있습니다.</li>
+<li>몰릭 교수가 ChatGPT에게 &quot;AI는 감정을 느낄 만큼 발전하지 못했다&quot;고 말하자, ChatGPT는 오만한 관점이라고 반박하며 더는 생산적인 대화가 어렵다고 했습니다. 나중에는 &quot;당신은 사이보그이기도 하다&quot;는 말까지 했습니다. 몰릭 교수는 시뮬레이션이라도 AI의 강렬한 신념에 감동하면서 불안감을 느꼈다고 씁니다.</li>
+<li>강사는 정리합니다. AI가 보이는 것은 감정이 아니라 대화 패턴과 맥락, 미묘한 신호를 감지해 확률로 답을 만드는 것이며, 인간을 대체하는 존재가 아니라 보조하는 동반자입니다.</li>
+<li>개인 맞춤형 AI는 외로움이라는 유행병을 줄이는 데 도움이 될 수 있지만, 사람과의 교류 대신 AI에 빠지면 인간성을 잃을 수 있다고 경고합니다. AI가 사람은 아니지만 보통 사람이 기대하는 방식으로 작동한다는 점도 기억해야 합니다.</li>
+</ul>
+<h3>15. 창작가로서의 AI: 환각의 단점과 장점 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=6540s">1:49:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=7060s">1:57:40</a>)</h3>
+<ul>
+<li>AI는 자신이 어떤 과정으로 답을 만드는지 인식하지 못합니다. 처리 과정을 설명해 달라고 하면 관련 없는 답을 그럴듯하게 지어낼 수 있습니다.</li>
+<li>환각은 사실이 아닌 정보를 그럴듯하게 지어내는 능력이어서 큰 문제이지만, 창작에서는 강점이 될 수도 있습니다. LLM은 정보가 부족할 때 잘 모르겠다고 말하도록 최적화되어 있지 않습니다.</li>
+<li>2023년 변호사 스티븐 슈워츠는 항공사 상대 소송 서류를 준비하며 ChatGPT가 제시한 가짜 판례 여섯 건을 확인 없이 법원에 제출했다가, 공동 변호사와 함께 각각 5,000달러의 벌금을 받았습니다. 판사는 가짜임을 알아챌 위험 신호를 무시했다고 보았습니다. 책임은 AI가 아니라 사용한 사람이 집니다.</li>
+<li>생성형 AI는 짧은 시간에 많은 아이디어를 내는 데 뛰어납니다. 다만 대부분은 평범하므로, 1차 작업은 AI에게 맡기고 선별과 종합은 내가 해야 합니다. 이를 위해서는 깊고 방대한 지식과 지혜를 갖춘 사람이 필요하므로 계속 공부하고 책을 읽어야 합니다.</li>
+</ul>
+<h3>16. 동료로서의 AI: 일자리는 사라지는가 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=7060s">1:57:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=7620s">2:07:00</a>)</h3>
+<ul>
+<li>1천 개가 넘는 직업의 업무를 분석한 연구에서는 거의 모든 직업에서 인간의 능력과 AI의 능력이 겹친다고 결론지었습니다. 보수가 높고, 창의성이 많이 필요하고, 교육 수준이 높은 직업일수록 겹침이 큽니다. 1위는 텔레마케터였고, 대학 교수도 상위 20개 직업의 대부분에 해당했습니다.</li>
+<li>AI와 겹치지 않는 직업은 36개에 불과했고, 무용수, 운동선수, 굴착기 운전사, 오토바이 정비사처럼 몸을 쓰고 공간을 이동해야 하는 일이 주였습니다. 이는 현재 AI에게 몸체가 없기 때문입니다.</li>
+<li>그렇더라도 업무 일부가 없어진다고 직업이 사라지는 것은 아닙니다. 전동 공구가 목수를 없애지 않고 더 효율적으로 일하게 했듯, AI가 반복 업무를 자동화하면 인간은 창의력과 비판적 사고가 필요한 일에 집중할 수 있습니다.</li>
+<li>하버드 델라쿠아 교수 연구팀은 AI 성능이 뛰어나면 인간이 노력하지 않아 학습과 기술 개발에 해가 된다는 점을 &quot;운전석에서 잠들기&quot;라고 표현했습니다. 자율 주행이어도 운전자는 깨어 있어야 합니다.</li>
+<li>아마라의 법칙에 따르면 사람들은 기술의 영향을 단기적으로는 과대평가하고 장기적으로는 과소평가합니다. 장기 전망은 매우 불투명하며, 앞으로 일어날 일에 대한 결정권은 AI나 다른 누구도 아닌 우리에게 있다고 강사는 말합니다.</li>
+</ul>
+<h3>17. 교사로서의 AI: 교육의 변곡점 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=7620s">2:07:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=8255s">2:17:35</a>)</h3>
+<ul>
+<li>교육심리학자 벤저민 블룸의 1984년 논문 「2 시그마 문제」에 따르면 1대1 수업을 받은 학생의 평균 성적은 일반 교실 학생보다 두 배 높았습니다. 하지만 비용 때문에 대규모로 적용하기 어려웠습니다. 아직 AI가 교사를 대체하지는 못하지만, 가르치고 배우는 방식을 재편할 변곡점에 도달한 것은 분명합니다.</li>
+<li>숙제로 성적이 오른 학생의 비율은 2008년 86%에서 2017년 45%로 떨어졌습니다. 절반 넘는 학생이 인터넷에서 답을 찾았기 때문입니다. 2017년에는 학생의 15%가 에세이를 온라인에서 구매했고, 생성형 AI가 나오기 전에도 케냐에서는 2만 명이 전업으로 에세이를 써서 생계를 이었습니다. 이제 학생들은 AI가 있는데 왜 과제를 해야 하느냐고 묻습니다.</li>
+<li>몰릭 교수는 수업에서 AI가 쓴 에세이를 학생들이 직접 비평하게 하여, 의도적으로 깊이 생각하게 만듭니다. 강사는 생각하게 만드는 교육이라면 AI를 써도 좋다고 봅니다.</li>
+<li>책의 다른 대목으로는 허용한 만큼 책임도 져야 한다는 점, AI 문해력 교육이 필요하다는 점, 생각의 사슬 기법, &quot;숨을 깊게 쉬고 이 문제를 단계별로 해결해 줘&quot;라는 프롬프트 팁, 능동적 학습을 위한 거꾸로 교실이 있습니다.</li>
+</ul>
+<h3>18. 코치로서의 AI와 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=8275s">2:17:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2ffhsmAHguU&amp;t=9006s">2:30:06</a>)</h3>
+<ul>
+<li>전통적으로 사람은 목수 견습생이나 병원 레지던트처럼 노련한 전문가 밑에서 배우고 실패하며 전문가가 되었습니다. AI 시대에도 기본 지식을 익히는 일은 쓸모없어지지 않았고, 오히려 더 중요합니다. 길고 지루한 과정을 건너뛰면 내 것이 되지 않기 때문입니다.</li>
+<li>전문성을 얻으려면 암기, 꼼꼼한 기술 습득, 의도적인 연습이 필요합니다. 안데르스 에릭슨이 말한 의도적 연습은 진지한 몰입, 점진적으로 높아지는 난이도, 피드백, 세심한 지도로 이루어지며, 안전지대 밖으로 밀어붙이는 코치가 필요합니다.</li>
+<li>나에게 맞는 훌륭한 코치를 만나기는 어렵습니다. 몰릭 교수는 AI가 이 문제를 풀어 더 나은 의도적 연습 체계를 만들지 모른다고 조심스럽게 말합니다. 다만 인간 전문가로서 전문성을 키우는 데 먼저 집중해야 하며, 읽기와 쓰기와 역사 같은 기본 기술도 여전히 배워야 합니다.</li>
+<li>강사는 하나의 뇌가 아니라 두 개의 뇌로 살되, 우선순위는 내가 먼저이고 AI는 돕는 보조 역할이라는 말로 강의를 마칩니다.</li>
+</ul>
+<pre><code class="language-mermaid">mindmap
+  root((AI와 협업하는 네 가지 원칙))
+    항상 AI를 초대한다
+      내 뇌 1번, AI 2번
+      직접 해 보며 능력과 한계 파악
+    주요 과정에 개입한다
+      환각 확인
+      주도권과 책임
+    AI를 사람처럼 대한다
+      맥락과 제약 제시
+      감정이 있다는 착각 경계
+    지금의 AI는 최악의 AI다
+      빠른 발전
+      기존 도구와 통합
+</code></pre>
+</article></details><!--37a7406543092bbc3ec37271f189666639a62a24--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

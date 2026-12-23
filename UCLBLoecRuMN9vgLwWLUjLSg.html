@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCLBLoecRuMN9vgLwWLUjLSg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">아는개발자</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="g0c1YEPpTmM"><summary><span class="title">[5시간반] 바이브코딩 기본기 마스터클래스 2027 ver | 바이브코딩PT 과정 전부 무료 공개</span><span class="core">바이브 코딩은 개발 방법의 하나이므로, 도구 사용법보다 개발 기본기를 먼저 갖춰야 결과물을 제대로 요청하고 검증할 수 있습니다. 영상은 웹과 프론트엔드, 백엔드, 데이터베이스, 배포, 모바일 앱, 보안, Claude Code 사용법과 토큰 절약, 하네스 엔지니어링을 하나로 묶은 강의 모음입니다. 기술은 기존의 불편함을 해결하려고 나온 도구이므로 외우기보다 등장한 맥락을 이해해야 합니다. 마지막에는 AI가 코드를 작성하더라도 사람이 코드를 읽고 서비스의 주요 로직을 설명할 수 있어야 주도권을 지킬 수 있다고 강조합니다.</span><span class="meta">2026-12-07 · 5시간 20분 3초</span><button type="button" class="star" data-star="g0c1YEPpTmM" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>바이브 코딩은 개발 방법의 하나이므로, 도구 사용법보다 개발 기본기를 먼저 갖춰야 결과물을 제대로 요청하고 검증할 수 있습니다. 영상은 웹과 프론트엔드, 백엔드, 데이터베이스, 배포, 모바일 앱, 보안, Claude Code 사용법과 토큰 절약, 하네스 엔지니어링을 하나로 묶은 강의 모음입니다. 기술은 기존의 불편함을 해결하려고 나온 도구이므로 외우기보다 등장한 맥락을 이해해야 합니다. 마지막에는 AI가 코드를 작성하더라도 사람이 코드를 읽고 서비스의 주요 로직을 설명할 수 있어야 주도권을 지킬 수 있다고 강조합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 강의 소개와 학습 순서 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=234s">03:54</a>)</h3>
+<ul>
+<li>진행자는 10년 가까이 개발자로 일했고 대기업 AI 교육을 해 왔으며, 바이브 코딩에 필요한 기본기를 한 영상에 담았다고 소개합니다.</li>
+<li>비개발자에게는 웹, 프론트엔드, 백엔드, 웹 서버, 데이터베이스, 모바일 앱, AI 순서의 학습을 권합니다.</li>
+<li>많은 IT 개념이 웹에서 파생되었으므로 웹부터 배워야 하고, 기술이 나온 이유를 알면 훨씬 쉽게 이해할 수 있습니다.</li>
+</ul>
+<h3>2. 인터넷과 웹의 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=236s">03:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=352s">05:52</a>)</h3>
+<ul>
+<li>인터넷은 1969년 컴퓨터 네 대를 연결한 아파넷에서 시작한 통신망이며, 도로망에 비유할 수 있습니다.</li>
+<li>웹은 1989년에 등장했고, 그 도로 위에서 동작하는 여러 서비스 가운데 하나입니다.</li>
+<li>웹 이전의 인터넷은 명령어를 입력해서 사용하는 방식이라 진입장벽이 높았습니다.</li>
+</ul>
+<h3>3. 웹의 탄생: HTML, URL, HTTP (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=355s">05:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=593s">09:53</a>)</h3>
+<ul>
+<li>스위스 CERN의 팀 버너스 리는 인사이동이 잦아 연구 자료를 찾기 어려운 문제를 풀려고 문서끼리 연결하는 하이퍼링크를 제안했습니다.</li>
+<li>그는 문서 양식인 HTML, 문서마다 고유한 주소인 URL, 문서를 주고받는 약속인 HTTP를 만들었습니다.</li>
+</ul>
+<h3>4. 웹페이지는 문서다 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=594s">09:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=849s">14:09</a>)</h3>
+<ul>
+<li>주소에 접속하는 것은 해당 URL에 저장된 HTML 문서를 HTTP로 요청해서 받는 일이며, 개발자 도구의 네트워크 탭에서 확인할 수 있습니다.</li>
+<li>하이퍼텍스트는 링크를 따라 원하는 정보로 바로 이동할 수 있는 문서를 뜻합니다.</li>
+<li>웹페이지를 저장해서 열어 보면 같은 화면이 나오듯이, 브라우저에 보이는 화면은 모두 문서입니다.</li>
+</ul>
+<h3>5. 웹 브라우저의 등장 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=854s">14:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1058s">17:38</a>)</h3>
+<ul>
+<li>브라우저는 HTML 문서를 받아 사람이 읽기 좋게 화면에 그리는 프로그램이며, 초기에는 글자와 링크만 보여 주었습니다.</li>
+<li>1993년 마크 앤드리슨과 에릭 비나가 이미지를 보여 주는 모자이크를 만들면서 웹이 대중화되었습니다.</li>
+<li>이어서 나온 넷스케이프 내비게이터는 점유율이 한때 90%에 이르렀습니다.</li>
+</ul>
+<h3>6. CSS: 내용과 꾸밈의 분리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1059s">17:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1364s">22:44</a>)</h3>
+<ul>
+<li>초기에는 HTML 안에 꾸밈 명령을 직접 넣었기 때문에, 색 하나를 바꾸려면 모든 페이지를 고쳐야 했습니다.</li>
+<li>1996년 꾸밈 규칙을 CSS 파일로 분리하면서 한 곳만 고치면 전체에 적용할 수 있게 되었습니다.</li>
+<li>CSS에는 우선순위가 있으므로, 색이 바뀌지 않으면 AI에게 다른 규칙이 덮어쓰고 있는지 확인하라고 요청하는 것이 좋습니다.</li>
+</ul>
+<h3>7. 자바스크립트와 DOM (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1368s">22:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1594s">26:34</a>)</h3>
+<ul>
+<li>1995년 브렌던 아이크가 약 10일 만에 자바스크립트를 만들었으며, 이름만 비슷할 뿐 자바와는 다른 언어입니다.</li>
+<li>자바스크립트는 클릭이나 입력 같은 이벤트를 감지해서 문서의 구성 요소인 DOM을 찾아 바꿉니다.</li>
+<li>급하게 만들어 허술한 부분이 있었지만, 현재 가장 많이 쓰이는 언어 가운데 하나입니다.</li>
+</ul>
+<h3>8. 1차 브라우저 전쟁 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1596s">26:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1750s">29:10</a>)</h3>
+<ul>
+<li>마이크로소프트는 인터넷 익스플로러를 윈도우에 끼워 팔고 무료로 배포해서 넷스케이프를 역전했습니다.</li>
+<li>두 회사가 자기 브라우저 전용 기능을 늘리면서 같은 코드가 다르게 보이는 크로스 브라우징 문제가 생겼고, 액티브X도 이때의 산물입니다.</li>
+</ul>
+<h3>9. 플래시와 제이쿼리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=1752s">29:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2014s">33:34</a>)</h3>
+<ul>
+<li>당시 자바스크립트로 어려운 게임과 동영상은 플래시 플러그인이 담당했습니다.</li>
+<li>2006년 존 레식이 만든 제이쿼리는 브라우저별 차이를 대신 처리해 주는 라이브러리(남이 만든 코드 묶음)였습니다.</li>
+<li>다만 화면 요소를 하나씩 지정해서 바꿔야 했기 때문에 화면이 복잡해지면 관리하기 어려웠습니다.</li>
+</ul>
+<h3>10. 아이폰과 플래시의 몰락 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2017s">33:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2204s">36:44</a>)</h3>
+<ul>
+<li>2007년 아이폰이 나오면서 웹은 작은 화면, 터치, 배터리 환경에 대응해야 했습니다.</li>
+<li>애플은 배터리 소모와 보안 문제를 이유로 플래시를 지원하지 않았고, 그 기능은 HTML 표준이 흡수했습니다.</li>
+<li>모바일 앱을 경험한 사용자들은 웹에도 깜빡임 없는 부드러운 화면 전환을 요구하기 시작했습니다.</li>
+</ul>
+<h3>11. 크롬과 V8 엔진 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2206s">36:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2407s">40:07</a>)</h3>
+<ul>
+<li>구글은 웹 서비스가 느려 보이는 문제를 해결하려고 2008년 크롬을 내놓았습니다.</li>
+<li>V8 엔진은 코드를 한 줄씩 해석하지 않고 번역해 두고 실행해서 자바스크립트를 크게 빠르게 만들었습니다.</li>
+<li>크롬은 4년 만에 인터넷 익스플로러를 넘어섰고, 인터넷 익스플로러는 2022년에 서비스를 종료했습니다.</li>
+</ul>
+<h3>12. Node.js와 npm (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2407s">40:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2550s">42:30</a>)</h3>
+<ul>
+<li>2009년 라이언 달은 V8을 이용해서 브라우저 밖에서도 자바스크립트를 실행하는 런타임인 Node.js를 만들었습니다.</li>
+<li>npm은 전 세계 라이브러리를 한곳에 모아 명령어 한 줄로 설치하고 관리하게 해 줍니다.</li>
+</ul>
+<h3>13. 리액트: 컴포넌트와 상태 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2550s">42:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2829s">47:09</a>)</h3>
+<ul>
+<li>페이스북은 데이터가 바뀔 때마다 화면 요소를 일일이 고쳐야 하는 문제를 해결하려고 리액트를 만들었습니다.</li>
+<li>리액트는 엑셀 수식처럼 데이터가 바뀌면 관련 화면을 자동으로 갱신합니다.</li>
+<li>핵심 개념은 재사용할 수 있는 조립 블록인 컴포넌트와, 서비스가 기억해야 하는 정보인 상태(state)입니다.</li>
+</ul>
+<h3>14. CSS 프레임워크 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=2833s">47:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3027s">50:27</a>)</h3>
+<ul>
+<li>부트스트랩은 미리 디자인한 버튼과 반응형 기능을 제공해 주었지만, 사이트들이 비슷해 보이는 부작용이 있었습니다.</li>
+<li>테일윈드는 여백이나 글자 크기 같은 작은 조각을 조합하게 해서 개성을 살릴 수 있게 했습니다.</li>
+<li>라이브러리가 필요한 것만 사 오는 반찬 가게라면, 프레임워크는 재료와 순서가 정해진 밀키트입니다.</li>
+</ul>
+<h3>15. 빌드 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3029s">50:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3140s">52:20</a>)</h3>
+<ul>
+<li>파일이 너무 많고 브라우저가 읽지 못하는 형식(JSX 등)이 섞여 있어서, 파일을 묶고 변환하는 빌드 과정이 필요합니다.</li>
+<li>대표 도구로는 웹팩이 유명했고 요즘은 비트(Vite)가 대세입니다.</li>
+</ul>
+<h3>16. SPA, 서버 사이드 렌더링, Next.js (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3142s">52:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3364s">56:04</a>)</h3>
+<ul>
+<li>SPA는 HTML 문서 한 장을 받은 뒤 자바스크립트로 화면을 바꿔서 깜빡임을 없앱니다.</li>
+<li>대신 첫 로딩이 느리고 검색 봇이 빈 문서만 보게 되는 문제가 생겼습니다.</li>
+<li>서버가 화면을 미리 그려 보내는 서버 사이드 렌더링이 해결책이며, Next.js가 이를 쉽게 구현하게 해 줍니다.</li>
+</ul>
+<h3>17. 프론트엔드 편 정리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3367s">56:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3662s">1:01:02</a>)</h3>
+<ul>
+<li>모든 기술은 앞선 문제를 해결하려고 나왔으므로 이야기처럼 흐름을 이해하면 됩니다.</li>
+<li>LLM은 증폭기이므로 프롬프트가 좋아야 결과도 좋습니다. 예를 들어 막연히 고쳐 달라고 하기보다 CSS 우선순위나 리액트 상태를 확인해 달라고 요청할 수 있습니다.</li>
+</ul>
+<h3>18. 백엔드, 서버, IP와 DNS (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3668s">1:01:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3962s">1:06:02</a>)</h3>
+<ul>
+<li>백엔드는 서버, 데이터베이스, API처럼 눈에 보이지 않는 뒤쪽 영역 전체이며, 서버는 요청을 받아 응답하는 컴퓨터나 프로그램입니다.</li>
+<li>인터넷에 연결된 컴퓨터에는 IP 주소가 있고, DNS는 도메인 이름을 IP 주소로 바꿔 주는 전화번호부 역할을 합니다.</li>
+</ul>
+<h3>19. 백엔드의 탄생과 데이터베이스 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=3964s">1:06:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4363s">1:12:43</a>)</h3>
+<ul>
+<li>방명록이나 검색처럼 사용자마다 다른 화면이 필요해지면서, 1993년 CGI를 시작으로 서버가 요청 시점에 HTML을 만들게 되었습니다.</li>
+<li>텍스트 파일 저장은 검색, 수정, 안정성에 한계가 있어 표 형태의 관계형 데이터베이스를 쓰게 되었습니다.</li>
+<li>표는 테이블, 항목은 컬럼, 한 줄은 로우라고 하며, 조건을 걸어 데이터를 뽑는 것이 쿼리입니다.</li>
+<li>서버의 일은 요청을 받고, 데이터를 저장하거나 꺼내고, 결과를 돌려주는 것입니다.</li>
+</ul>
+<h3>20. 디자인 패턴과 MVC (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4367s">1:12:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4637s">1:17:17</a>)</h3>
+<ul>
+<li>화면, 데이터, 권한 확인 코드가 한 파일에 섞이면 작은 수정이 서비스 전체를 망칠 수 있습니다.</li>
+<li>디자인 패턴은 반복되는 설계 문제에 대해 검증된 해결 공식입니다.</li>
+<li>MVC는 코드를 데이터(모델), 화면(뷰), 둘을 연결하는 역할(컨트롤러)로 나눠서 필요한 부분만 고칠 수 있게 합니다.</li>
+</ul>
+<h3>21. 아이폰, API, JSON (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4640s">1:17:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4744s">1:19:04</a>)</h3>
+<ul>
+<li>모바일 앱은 HTML이 필요 없으므로 서버의 역할이 화면 생성에서 데이터 공급으로 바뀌었습니다.</li>
+<li>데이터를 요청하는 창구가 API이고, 주로 키와 값으로 이루어진 JSON 형식으로 주고받습니다.</li>
+</ul>
+<h3>22. 서버 프레임워크 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4747s">1:19:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4936s">1:22:16</a>)</h3>
+<ul>
+<li>언어는 문법의 차이가 크지 않으므로, 로그인과 DB 연결 같은 공통 작업을 미리 만들어 둔 프레임워크를 아는 것이 중요합니다.</li>
+<li>대표 예시는 자바의 스프링, 파이썬의 Django와 FastAPI, 자바스크립트의 Express와 Next.js입니다.</li>
+</ul>
+<h3>23. API를 직접 확인하기 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=4940s">1:22:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=5311s">1:28:31</a>)</h3>
+<ul>
+<li>인터페이스는 소통하는 접점이며, UI는 사용자와 프로그램의 접점이고 API는 프로그램끼리의 접점입니다.</li>
+<li>진행자는 직접 만든 책장 서비스가 Open Library API에 검색을 요청하고 JSON 응답을 받아 화면에 보여 주는 과정을 시연합니다.</li>
+</ul>
+<h3>24. 웹 서버와 WAS (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=5311s">1:28:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=5629s">1:33:49</a>)</h3>
+<ul>
+<li>웹 서버는 미리 만든 파일을 그대로 돌려주는 정적 방식입니다.</li>
+<li>WAS(웹 애플리케이션 서버)는 요청마다 프로그램을 실행해서 사용자와 상황에 따라 다른 결과를 만드는 동적 방식입니다.</li>
+<li>현대의 서버는 대부분 WAS라고 볼 수 있습니다.</li>
+</ul>
+<h3>25. 배포와 로컬 호스트 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=5629s">1:33:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=6148s">1:42:28</a>)</h3>
+<ul>
+<li>배포는 내 컴퓨터의 프로그램을 다른 사람이 접속할 수 있게 공개하는 일입니다.</li>
+<li>localhost는 자기 컴퓨터를 가리키는 예약어라 다른 사람은 접속할 수 없습니다.</li>
+<li>보통 AWS 같은 클라우드의 컴퓨터를 빌려 배포하며, 로컬에서 수정한 내용은 커밋과 푸시로 배포 서버에 반영해야 합니다.</li>
+</ul>
+<h3>26. 파일 저장의 한계와 데이터베이스 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=6151s">1:42:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=6619s">1:50:19</a>)</h3>
+<ul>
+<li>파일로 저장하면 동시 저장 때 데이터가 덮어써지고, 검색이 느리며, 파일 사이의 값이 어긋날 수 있습니다.</li>
+<li>데이터베이스는 동시 접근을 처리하고, 빠르게 검색하며, 테이블 사이의 불일치를 막아 줍니다.</li>
+<li>데이터베이스도 프로그램이므로 24시간 켜져 있는 컴퓨터에서 실행해야 합니다.</li>
+</ul>
+<h3>27. Firebase와 Supabase 비교 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=6619s">1:50:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=6945s">1:55:45</a>)</h3>
+<ul>
+<li>두 서비스는 클라우드 컴퓨터에 더해 데이터베이스와 로그인 같은 공통 기능까지 갖춰 줍니다.</li>
+<li>Firebase는 NoSQL 방식이라 테이블 설계 없이 저장하기 편하지만 조건 검색에는 약합니다.</li>
+<li>Supabase는 PostgreSQL 기반의 관계형 데이터베이스라 설계가 필요하지만 조회와 체계적인 관리에 유리합니다.</li>
+</ul>
+<h3>28. 어떤 도구를 고를지와 추상화 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=6948s">1:55:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=7156s">1:59:16</a>)</h3>
+<ul>
+<li>개인 도구나 빠른 시제품에는 Firebase를, 회원과 결제가 있는 서비스에는 Supabase를 권합니다.</li>
+<li>AI에게 만들 앱을 설명하고 필요한 정보를 역으로 질문해 달라고 하면 선택에 도움이 됩니다.</li>
+<li>복잡한 일을 감춰 주는 추상화는 편리하지만 원리를 이해하기 어렵게 만들므로 의식적으로 공부해야 합니다.</li>
+</ul>
+<h3>29. 배포의 역사: FTP와 온프레미스 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=7160s">1:59:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=7521s">2:05:21</a>)</h3>
+<ul>
+<li>Cloudflare, Vercel, Netlify는 배포, DNS, CDN을 도와주는 플랫폼입니다.</li>
+<li>초기에는 FTP로 파일을 직접 올렸기 때문에 누락하거나 덮어쓰는 실수가 생길 수 있었습니다.</li>
+<li>회사가 서버를 직접 두는 온프레미스는 전력, 냉방, 고장 대응, 사양 예측의 부담이 컸습니다.</li>
+</ul>
+<h3>30. IaaS, PaaS, BaaS, Docker, CI/CD (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=7524s">2:05:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=7909s">2:11:49</a>)</h3>
+<ul>
+<li>AWS EC2 같은 IaaS는 컴퓨터를 빌려주고, Heroku 같은 PaaS는 서버 설정까지, Firebase나 Supabase 같은 BaaS는 백엔드 기능까지 제공합니다.</li>
+<li>Docker는 실행 환경을 컨테이너로 묶어 어느 서버에서나 같게 실행하게 합니다.</li>
+<li>Vercel과 Netlify는 GitHub에 코드를 올리면 자동으로 빌드(CI)하고 배포(CD)합니다.</li>
+</ul>
+<h3>31. 도메인과 DNS 설정 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=7912s">2:11:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8107s">2:15:07</a>)</h3>
+<ul>
+<li>서비스 이름이 들어간 도메인은 기본 배포 주소보다 신뢰를 줍니다.</li>
+<li>도메인을 산 뒤 DNS 서버에 기록해야 실제로 적용됩니다.</li>
+<li>Cloudflare는 HTTPS를 비롯한 무료 기능이 많고 DNS와 배포를 함께 처리할 수 있어 널리 쓰입니다.</li>
+</ul>
+<h3>32. CDN (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8109s">2:15:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8317s">2:18:37</a>)</h3>
+<ul>
+<li>서버가 멀면 요청과 응답의 왕복 시간이 길어지며, 한 화면에도 여러 번의 왕복이 필요합니다.</li>
+<li>CDN은 이미지와 영상처럼 무거운 자원을 전 세계 서버에 복사해 두고 가까운 곳에서 전달합니다.</li>
+<li>쿠팡의 이미지가 별도의 CDN 주소에서 오는 것을 개발자 도구로 확인합니다.</li>
+</ul>
+<h3>33. 기본 보안: 무차별 대입, 크롤러, 디도스 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8320s">2:18:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8534s">2:22:14</a>)</h3>
+<ul>
+<li>Cloudflare는 무차별 대입 공격, 디도스, 봇과 크롤러를 막는 기능을 제공합니다.</li>
+<li>도구가 알아서 해 주더라도, AI에게 물어 가며 각 도구가 서비스에서 맡는 역할을 공부해야 합니다.</li>
+</ul>
+<h3>34. 모바일 앱의 장점: 모객과 재방문 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8537s">2:22:17</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8821s">2:27:01</a>)</h3>
+<ul>
+<li>진행자는 앱스토어가 웹 검색보다 경쟁 결과가 적어, 갓 출시한 앱도 키워드를 잘 잡으면 상단에 오를 수 있다고 설명합니다.</li>
+<li>앱은 홈 화면에 남고 푸시 알림을 보낼 수 있어 다시 방문하는 비율(리텐션)에서 유리합니다.</li>
+</ul>
+<h3>35. 모바일 앱의 장점: 진입장벽과 수익화 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=8823s">2:27:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9154s">2:32:34</a>)</h3>
+<ul>
+<li>구글은 12명이 14일 동안 참여하는 비공개 테스트를, 애플은 까다로운 심사를 요구하므로 통과하면 경쟁이 덜합니다.</li>
+<li>웹 결제는 PG사 계약에 비용과 시간이 들지만(진행자 사례는 가입비 30만 원과 심사 2개월), 앱은 인앱 결제를 쉽게 붙일 수 있습니다.</li>
+<li>개발자 계정 비용은 구글이 한 번 내는 3~4만 원 정도, 애플이 연 12만 9천 원이라고 안내합니다.</li>
+</ul>
+<h3>36. 보안 점검의 필요성 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9158s">2:32:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9396s">2:36:36</a>)</h3>
+<ul>
+<li>진행자는 저장소 설정 실수로 사진 7만 장 이상이 유출된 앱 사례를 소개합니다.</li>
+<li>API 키가 프론트엔드에 노출되면 누구나 가져다 쓸 수 있고 요금은 키 주인에게 청구됩니다.</li>
+</ul>
+<h3>37. 환경 변수와 API 키 노출 점검 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9398s">2:36:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9611s">2:40:11</a>)</h3>
+<ul>
+<li><code>.env</code> 파일을 GitHub에 올리지 않도록 <code>.gitignore</code>에 등록하고, 과거 커밋에 올라간 적이 있는지도 확인해야 합니다.</li>
+<li>파일을 지워도 커밋 기록에는 남습니다.</li>
+<li>프론트엔드 코드는 누구나 볼 수 있으므로, <code>NEXT_PUBLIC</code>이 붙은 변수에 비밀 키를 넣으면 안 됩니다.</li>
+</ul>
+<h3>38. API 키 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9612s">2:40:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9789s">2:43:09</a>)</h3>
+<ul>
+<li>AI 채팅창에도 키를 붙여 넣지 말아야 합니다.</li>
+<li>노출된 적이 있는 키는 가리는 것으로 끝내지 말고 폐기하고 새로 발급해야 합니다.</li>
+<li>유효 기간은 무제한으로 두지 말고 가능한 한 짧게 설정하는 것이 좋습니다.</li>
+</ul>
+<h3>39. RLS와 관리자 키 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=9791s">2:43:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10007s">2:46:47</a>)</h3>
+<ul>
+<li>데이터베이스에서는 행 수준 보안(RLS)을 반드시 켜야 하며, 끄면 공개 키만으로 회원 전체가 조회될 수 있습니다.</li>
+<li>service_role 키는 RLS를 우회하므로 프론트엔드에 노출되면 즉시 교체해야 합니다.</li>
+<li>조회, 추가, 수정, 삭제 정책마다 데이터 소유자인지 확인하도록 설정해야 합니다.</li>
+</ul>
+<h3>40. 파일 저장소 점검 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10009s">2:46:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10160s">2:49:20</a>)</h3>
+<ul>
+<li>저장소 버킷은 비공개로 두고, 파일 이름은 순번 대신 UUID를 쓰며, 만료되는 임시 주소를 활용하는 것이 좋습니다.</li>
+<li>시크릿 모드에서 파일 주소를 열어 접근이 막히는지 확인합니다.</li>
+</ul>
+<h3>41. 인증과 인가 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10164s">2:49:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10496s">2:54:56</a>)</h3>
+<ul>
+<li>인증은 누구인지 확인하는 절차이고, 인가는 어디까지 접근할 수 있는지 정하는 절차입니다.</li>
+<li>AI가 만든 로그인 기능은 인가가 빠진 경우가 많으므로, 권한 없는 계정으로 관리자 화면에 접근해 봐야 합니다.</li>
+<li>주소의 주문 번호를 바꿔도 남의 데이터가 보이지 않도록 서버가 모든 요청에서 소유자를 확인해야 합니다.</li>
+</ul>
+<h3>42. 서버 차단과 로그인 보안 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10498s">2:54:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10692s">2:58:12</a>)</h3>
+<ul>
+<li>버튼을 숨기는 것만으로는 부족하며, 권한 검사는 서버에서 해야 합니다.</li>
+<li>로그인 시도 횟수를 제한하고, 토큰에 만료 기간을 두고, 관리자 토큰을 브라우저 저장소에 넣지 말아야 합니다.</li>
+<li>추측하기 쉬운 계정 정보를 쓰지 말고 관리자 계정에는 2단계 인증을 거는 것이 좋습니다.</li>
+</ul>
+<h3>43. HTTPS, 해시, 개인정보 보호 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10695s">2:58:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10944s">3:02:24</a>)</h3>
+<ul>
+<li>HTTPS는 통신을 암호화하며, 직접 서버를 운영한다면 수동으로 켜야 합니다.</li>
+<li>암호화는 되돌릴 수 있지만 해시는 되돌릴 수 없으며, 비밀번호는 bcrypt처럼 검증된 방식의 해시로 저장해야 합니다.</li>
+<li>진행자는 고유 식별 정보, 비밀번호, 생체 정보, 계좌·카드 번호에도 해시를 적용하라고 말하고, 필요 없는 정보는 아예 수집하지 말라고 권합니다.</li>
+</ul>
+<h3>44. 개인정보 처리 방침과 OWASP (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=10946s">3:02:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=11134s">3:05:34</a>)</h3>
+<ul>
+<li>진행자는 법률 자문이 아니라고 밝히며, 이메일 하나만 받아도 개인정보 처리 방침을 게시해야 한다고 설명합니다.</li>
+<li>AI API나 클라우드 DB를 쓰면 처리 위탁 항목도 적어야 합니다.</li>
+<li>OWASP Top 10을 참고해 AI에게 취약점을 점검받는 방법도 소개합니다.</li>
+</ul>
+<h3>45. Claude와 Claude Code, 요금제 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=11137s">3:05:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=11325s">3:08:45</a>)</h3>
+<ul>
+<li>Claude는 브라우저에서 대화하는 서비스이고, Claude Code는 컴퓨터에 설치해 파일에 직접 접근하며 작업하는 프로그램입니다.</li>
+<li>요금제는 월 20달러 Pro와 100달러, 200달러 Max가 있으며, 입문자는 Pro로 충분하다고 설명합니다.</li>
+</ul>
+<h3>46. 코드 편집기와 설치 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=11325s">3:08:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=11611s">3:13:31</a>)</h3>
+<ul>
+<li>대표 편집기로 VS Code와 안티그래비티를 소개합니다.</li>
+<li>VS Code를 설치한 뒤 Claude Code 확장을 설치하고 로그인하는 과정을 보여 줍니다.</li>
+<li>터미널은 컴퓨터에 문자로 명령을 보내는 창입니다.</li>
+</ul>
+<h3>47. 프롬프트와 모델 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=11613s">3:13:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=12035s">3:20:35</a>)</h3>
+<ul>
+<li>프롬프트는 AI에게 내리는 말이며, 목적, 기능, 디자인을 구체적으로 적을수록 결과가 좋아집니다.</li>
+<li>막연한 요청과 구체적인 요청으로 만든 랜딩 페이지를 비교해 보여 줍니다.</li>
+<li>Haiku는 빠르고 저렴하며, Sonnet은 균형형이고, Opus는 가장 똑똑하지만 비쌉니다. <code>/model</code>로 바꿀 수 있습니다.</li>
+</ul>
+<h3>48. 토큰과 컨텍스트 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=12038s">3:20:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=12402s">3:26:42</a>)</h3>
+<ul>
+<li>토큰은 사용량 단위이며 명령, 답변, 파일 읽기 모두에 쓰입니다.</li>
+<li>컨텍스트는 AI의 작업대에 올라간 모든 것이고, 컨텍스트 윈도우가 차면 오래된 내용을 잊고 성능이 떨어집니다.</li>
+<li><code>/context</code>로 사용량을 확인하고, <code>/compact</code>로 압축하며, <code>/clear</code>로 초기화합니다.</li>
+</ul>
+<h3>49. 작업 흐름을 돕는 스킬과 grill-me (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=12405s">3:26:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=12936s">3:35:36</a>)</h3>
+<ul>
+<li>진행자는 기획, 문서화, 작업 분할, 구현, 개선 순서로 쓰는 스킬 여섯 가지를 소개합니다.</li>
+<li>맷 포콕이 만든 grill-me는 AI가 질문을 하나씩 던지고 권장 답도 제시해서 요구사항을 좁혀 줍니다.</li>
+<li>grill-with-docs는 인터뷰 중에 나온 도메인 용어를 CONTEXT.md에 정리합니다.</li>
+</ul>
+<h3>50. to-prd: 기획서 만들기 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=12936s">3:35:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=13351s">3:42:31</a>)</h3>
+<ul>
+<li>to-prd는 앞선 대화와 코드를 바탕으로 PRD를 작성해 이슈 트래커에 올립니다.</li>
+<li>PRD의 사용자 스토리는 누가 무엇을 왜 원하는지 적게 합니다.</li>
+<li>이번에 만들지 않을 범위를 명시해야 AI가 범위를 계속 늘리는 것을 막을 수 있습니다.</li>
+</ul>
+<h3>51. to-issues: 수직 슬라이스로 나누기 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=13353s">3:42:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=13848s">3:50:48</a>)</h3>
+<ul>
+<li>to-issues는 PRD를 독립적으로 작업할 수 있는 이슈로 나누며, 시연에서는 9개가 등록됩니다.</li>
+<li>수평 슬라이스는 DB, API, 화면을 층별로 만들고, 수직 슬라이스는 기능 하나에 필요한 모든 층을 조금씩 함께 만듭니다.</li>
+<li>각 이슈에는 만들 내용, 완료 기준, 선행 작업을 적습니다.</li>
+</ul>
+<h3>52. caveman: 답변 압축 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=13850s">3:50:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14020s">3:53:40</a>)</h3>
+<ul>
+<li>caveman은 군더더기 표현을 없애고 기술 내용만 간결하게 답하게 해서 토큰을 줄입니다.</li>
+<li>저장소 설명에 따르면 단어 수가 75% 줄어도 성능이 유지된다고 합니다.</li>
+</ul>
+<h3>53. 구현과 handoff (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14035s">3:53:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14283s">3:58:03</a>)</h3>
+<ul>
+<li>이슈를 순서대로 구현하면서 운동 기록 앱이 동작하는 것을 확인합니다.</li>
+<li>handoff는 세션이 길어졌을 때 진행 상황을 문서로 남겨 새 세션에서 이어 가게 합니다.</li>
+</ul>
+<h3>54. 코드베이스 개선과 완성 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14284s">3:58:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14570s">4:02:50</a>)</h3>
+<ul>
+<li>improve-codebase-architecture는 단순한 인터페이스 뒤에 풍부한 기능을 담는 깊은 모듈로 바꿀 후보를 찾아 줍니다.</li>
+<li>남은 이슈를 모두 구현해 완성된 앱을 시연합니다.</li>
+<li>바이브 코딩을 잘하는 사람은 긴 프롬프트를 직접 쓰기보다 잘 만든 스킬을 활용한다고 말합니다.</li>
+</ul>
+<h3>55. 토큰 절약의 원리와 초급 습관 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14573s">4:02:53</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14880s">4:08:00</a>)</h3>
+<ul>
+<li>메시지를 보낼 때마다 이전 대화를 다시 읽기 때문에 누적 사용량이 급격히 늘어납니다. 영상의 예시에서는 30번째 메시지까지 약 23만 2천 토큰으로, 첫 메시지의 31배 비용이 듭니다.</li>
+<li>새 작업 전에 <code>/clear</code>를 하고, 파일과 줄을 콕 집어 요청하고, 간단한 요청은 묶어 보냅니다.</li>
+<li>자동 승인 상태에서는 잘못된 방향의 반복이 생기지 않는지 초반에 확인해야 합니다.</li>
+</ul>
+<h3>56. 모델, 설정, 시간 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=14878s">4:07:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15075s">4:11:15</a>)</h3>
+<ul>
+<li>기본 모델은 Sonnet으로 두고, 단순 작업은 Haiku, 어려운 설계와 디버깅은 Opus를 씁니다.</li>
+<li>안 쓰는 MCP는 끄고, 반복해서 말하는 내용은 메모리와 설정에 저장합니다.</li>
+<li>피크 타임과 사용량 리셋 시점을 고려하고, 하루를 여러 세션으로 나누며, 한 세션에는 한 작업만 합니다.</li>
+</ul>
+<h3>57. 세션 관리와 사용량 확인 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15078s">4:11:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15271s">4:14:31</a>)</h3>
+<ul>
+<li>세션 전에 할 일과 우선순위를 정리하고, 필요하면 초과 사용 기능을 켭니다.</li>
+<li><code>/rename</code>으로 이름을 붙여 두면 <code>/resume</code>으로 이전 세션에 돌아갈 수 있습니다.</li>
+<li><code>/context</code>, <code>/cost</code>, 사용량 화면으로 소비를 점검하고, 요금제에 맞춰 모델 전략을 정합니다.</li>
+</ul>
+<h3>58. CLAUDE.md와 제외 파일 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15272s">4:14:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15490s">4:18:10</a>)</h3>
+<ul>
+<li>진행자는 <code>.claudeignore</code>로 <code>node_modules</code> 같은 파일을 읽지 않게 하라고 권합니다.</li>
+<li>CLAUDE.md는 200줄 이하로 유지하고, 상세 지식은 필요할 때만 불러오는 스킬로 분리합니다.</li>
+<li>파일 재확인과 불필요한 도구 호출을 금지하는 규칙, 이미 결정한 아키텍처와 명령어를 적어 둡니다.</li>
+</ul>
+<h3>59. 압축과 출력 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15491s">4:18:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15651s">4:20:51</a>)</h3>
+<ul>
+<li>500줄이 넘는 파일은 필요한 구간만 지정하고, 2,000줄이 넘으면 파일 분리를 검토합니다.</li>
+<li>자동 압축(95%)을 기다리지 말고 60% 정도에서 남길 내용을 지정해 <code>/compact</code>를 실행합니다.</li>
+<li>5분 넘게 자리를 비우면 프롬프트 캐시가 만료되므로 미리 압축하거나 비웁니다.</li>
+<li>긴 명령 출력과 단순 작업의 확장 사고(extended thinking)는 토큰을 많이 쓰므로 제한합니다.</li>
+</ul>
+<h3>60. MCP 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15654s">4:20:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15798s">4:23:18</a>)</h3>
+<ul>
+<li>MCP 도구 정의는 메시지마다 컨텍스트에 실리며, 진행자가 확인한 Playwright와 Supabase MCP는 합쳐서 약 3만 8천 토큰이었습니다.</li>
+<li>MCP 도구 검색 옵션을 켜고, 사용하지 않는 서버는 정리합니다.</li>
+<li>전역에는 최소한만 두고 프로젝트 전용 MCP는 프로젝트 설정으로 분리합니다.</li>
+</ul>
+<h3>61. 진행 상황 저장과 계획 모드 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15800s">4:23:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15958s">4:25:58</a>)</h3>
+<ul>
+<li>CLAUDE.md는 어떤 문서를 읽어야 하는지 알려 주는 색인으로 씁니다.</li>
+<li>큰 작업은 <code>progress.md</code>에 정리한 뒤 컨텍스트를 비우고 이어 갑니다.</li>
+<li>웹에서 반복해 올리는 문서는 프로젝트 기능을 활용합니다.</li>
+<li>Shift+Tab 두 번으로 계획 모드에 들어가 계획을 검토하면 잘못 만들고 지우는 낭비를 줄일 수 있습니다.</li>
+</ul>
+<h3>62. 모니터링과 서브 에이전트 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=15960s">4:26:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16166s">4:29:26</a>)</h3>
+<ul>
+<li>상태 표시줄, ccusage, <code>/context</code>, 로그 파일, 웹 토큰 계산기로 사용량을 확인합니다.</li>
+<li>서브 에이전트는 각자 컨텍스트를 새로 불러와 토큰을 많이 쓰므로, 단발성 탐색 작업을 Haiku로 맡기는 정도를 권합니다.</li>
+<li>중급 팁의 우선순위는 제외 파일 만들기, CLAUDE.md 줄이기, 안 쓰는 MCP 정리입니다.</li>
+</ul>
+<h3>63. 고급 절약법: 검색과 출력 거르기 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16168s">4:29:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16377s">4:32:57</a>)</h3>
+<ul>
+<li>프로젝트를 미리 색인하는 QMD를 쓰면 탐색에 드는 토큰을 줄일 수 있습니다.</li>
+<li>읽은 파일을 추적하는 read-once 훅은 중복 읽기를 막고 변경된 줄만 돌려줍니다.</li>
+<li>훅으로 테스트와 빌드 로그에서 실패, 경고, 오류만 전달합니다.</li>
+</ul>
+<h3>64. 환경 변수와 도구 다이어트 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16378s">4:32:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16595s">4:36:35</a>)</h3>
+<ul>
+<li>환경 변수로 백그라운드 모델 호출과 비용 경고를 끌 수 있으며, 프롬프트 캐싱은 켜 두는 것이 좋습니다.</li>
+<li>MCP 도구 설명을 줄이고, 노출할 도구를 필터링합니다.</li>
+<li>서브 에이전트에는 역할에 필요한 최소한의 도구만 줘서 토큰과 오작동 위험을 줄입니다.</li>
+</ul>
+<h3>65. 여러 터미널과 적용 순서 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16597s">4:36:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16745s">4:39:05</a>)</h3>
+<ul>
+<li>작업별로 터미널을 나누면 컨텍스트가 섞이지 않고 병렬로 일할 수 있습니다.</li>
+<li>도구에 익숙해지기 전에 토큰 절약에만 매달리지 말아야 합니다.</li>
+<li>먼저 <code>/clear</code>와 Sonnet 기본 설정을 적용하고, 그래도 부족하면 상위 요금제를 고려합니다.</li>
+</ul>
+<h3>66. 하네스란 무엇인가 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16748s">4:39:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16956s">4:42:36</a>)</h3>
+<ul>
+<li>진행자는 하네스 엔지니어링을 에이전트의 실수가 다시 반복되지 않도록 설계하는 일로 소개합니다.</li>
+<li>하네스는 원래 말의 마구를 뜻하며, 모델의 힘을 올바른 방향으로 제어하는 구조를 가리킵니다.</li>
+<li>CLAUDE.md, MCP, 스킬, 훅처럼 모델이 아닌 모든 것이 하네스이며, 대화를 모아 전달하는 채팅 앱도 여기에 해당합니다.</li>
+</ul>
+<h3>67. 프롬프트에서 하네스까지 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=16957s">4:42:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17153s">4:45:53</a>)</h3>
+<ul>
+<li>흐름은 프롬프트 엔지니어링, 컨텍스트 엔지니어링, MCP와 스킬, 하네스 엔지니어링으로 이어졌습니다.</li>
+<li>첫 번째 문제는 컨텍스트 부패이며, 긴 작업에서 한 번에 다 하려다 중단하거나 일찍 끝났다고 선언하는 실패가 생깁니다.</li>
+<li>두 번째 문제는 규칙과 울타리의 부재이며, AI가 정보를 알아도 테이블을 삭제하는 것 같은 행동을 할 수 있습니다.</li>
+</ul>
+<h3>68. CLAUDE.md, 훅, 핵심 철학 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17160s">4:46:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17406s">4:50:06</a>)</h3>
+<ul>
+<li>CLAUDE.md는 새 세션마다 읽는 지침이고, 훅은 타입 검사 같은 규칙을 자동으로 강제합니다.</li>
+<li>프롬프트는 부탁이지만 하네스는 실수가 구조적으로 불가능하게 만드는 강제입니다.</li>
+<li>영상은 OpenAI가 지침 파일, CI 검사, 도구 권한, 피드백 루프를 갖춰 사람이 코드를 직접 쓰지 않고 개발한 사례를 소개합니다.</li>
+<li>LangChain은 모델을 바꾸지 않고 하네스만 개선해 벤치마크 순위를 30위권에서 5위권으로 올렸다고 합니다.</li>
+</ul>
+<h3>69. 하네스의 세 기둥 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17410s">4:50:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17582s">4:53:02</a>)</h3>
+<ul>
+<li>첫째는 지침 파일이며, 긴 설명서가 아니라 60줄 이하의 지도를 주고 실패할 때마다 한 줄씩 보강합니다.</li>
+<li>둘째는 린터와 프리커밋 훅으로 강제하는 것이며, 에이전트가 오류를 보고 스스로 고치게 합니다. 성공은 조용히, 실패만 알립니다.</li>
+<li>셋째는 가비지 컬렉션이며, 청소 에이전트가 어긋난 문서와 나쁜 코드를 주기적으로 정리합니다.</li>
+</ul>
+<h3>70. 하네스 적용법과 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17584s">4:53:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17787s">4:56:27</a>)</h3>
+<ul>
+<li>지침 파일과 프리커밋 훅부터 설정하고, 실제로 실패한 사례를 모아 조금씩 개선합니다.</li>
+<li>아이디어가 검증되지 않았다면 결과물을 먼저 만드는 것이 낫고, 기획이 나쁘면 하네스로도 좋아지지 않습니다.</li>
+<li>모델이 발전하면 하네스는 단순해지고, 일부는 모델에 흡수되거나 서비스 템플릿처럼 제공될 것으로 전망합니다.</li>
+<li>개발자의 역할은 코드 작성에서 AI가 올바르게 작성할 환경을 설계하는 일로 옮겨 가고 있습니다.</li>
+</ul>
+<h3>71. 정보를 내 것으로 만드는 법: 질문과 언러닝 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=17790s">4:56:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18112s">5:01:52</a>)</h3>
+<ul>
+<li>정보가 흔해진 시대에는 정보를 선별하고 체화하는 능력이 중요합니다.</li>
+<li>AI를 자판기가 아니라 토론 상대로 삼아 이유와 원리를 묻고, AI가 나에게 질문하게 합니다. 설명하지 못하면 모르는 것입니다.</li>
+<li>당연하게 알던 지식을 주기적으로 의심하고 다시 배우는 언러닝을 권합니다.</li>
+</ul>
+<h3>72. 어원과 역사 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18114s">5:01:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18444s">5:07:24</a>)</h3>
+<ul>
+<li>하이퍼텍스트나 하네스처럼 용어의 어원을 파고들면 본질을 이해하기 쉽습니다.</li>
+<li>기술이 나오기 전의 불편함과 해결 방식을 살피면 필연성과 반복되는 패턴이 보입니다.</li>
+</ul>
+<h3>73. 코드를 읽어야 하는 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18447s">5:07:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18660s">5:11:00</a>)</h3>
+<ul>
+<li>AI의 요약이 아니라 코드가 실제 결과물이므로, 검증하려면 코드를 읽어야 합니다.</li>
+<li>AI는 구현했다고 말해도 실제로는 빠졌거나 틀린 경우가 있습니다.</li>
+<li>AI는 기존 코드를 참고하므로 나쁜 코드가 쌓이면 다음 코드도 나빠지는 악순환이 생깁니다.</li>
+</ul>
+<h3>74. 주도권과 보안 검증 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18660s">5:11:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18933s">5:15:33</a>)</h3>
+<ul>
+<li>프로젝트가 망가졌다면 개발을 멈추고 핵심 로직, 폴더 구조, 파일과 함수의 역할부터 파악해야 합니다.</li>
+<li>영상은 Veracode 보고서를 인용해 AI가 만든 코드의 45%에서 보안 취약점이 발견되었다고 전합니다.</li>
+<li>프로젝트가 커질수록 주도권을 되찾기 어려우므로 지금 시작하는 것이 가장 쉽습니다.</li>
+</ul>
+<h3>75. 이해하고 설명할 수 있어야 한다 (<a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=18935s">5:15:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=g0c1YEPpTmM&amp;t=19201s">5:20:01</a>)</h3>
+<ul>
+<li>개발자만큼 공부할 필요는 없지만, 버튼을 눌렀을 때의 흐름 같은 주요 로직은 설명할 수 있어야 합니다.</li>
+<li>모델이 좋아져 코드가 늘어날수록 읽을 수 있는 사람과 그렇지 않은 사람의 격차는 커집니다.</li>
+<li>AI에게 만든 결과에서 중요한 점을 알려 달라고 하고, 자기 말로 설명해 보며 이해를 점검합니다.</li>
+</ul>
+</article></details><!--298537a9d792d1704666e5a1449d99e3dcccdeb1--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

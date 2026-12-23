@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCkinYTS9IHqOEwR1Sze2JTw"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">SBS 뉴스</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="FfNQRIjkXI8"><summary><span class="title">&#x27;임을 위한 행진곡&#x27;으로 시작해 &#x27;압도적 가결&#x27;로 끝난 서울대 학생총회 / SBS / 현장영상</span><span class="core">서울대 학생총회가 국회의 대법원장 탄핵소추에 관한 안건을 압도적인 찬성으로 가결했다. 총회는 「임을 위한 행진곡」 제창이 포함된 민중의례를 거쳐 진행됐으며, 표결 결과는 찬성 2,310표, 반대 31표, 기권 50표, 무효 19표다.</span><span class="meta">2026-12-23 · 3분 4초</span><button type="button" class="star" data-star="FfNQRIjkXI8" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>서울대 학생총회가 국회의 대법원장 탄핵소추에 관한 안건을 압도적인 찬성으로 가결했다. 총회는 「임을 위한 행진곡」 제창이 포함된 민중의례를 거쳐 진행됐으며, 표결 결과는 찬성 2,310표, 반대 31표, 기권 50표, 무효 19표다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 총회 개회와 민중의례 (<a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8&amp;t=16s">00:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8&amp;t=39s">00:39</a>)</h3>
+<ul>
+<li>진행자가 학생총회의 개최를 알리고 민중의례를 시작했다.</li>
+<li>참석자들에게 자리에서 일어나 「임을 위한 행진곡」을 함께 부르자고 안내했고, 악보는 배포한 드라이브에서 확인해 달라고 말했다.</li>
+</ul>
+<h3>2. 「임을 위한 행진곡」 제창 (<a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8&amp;t=61s">01:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8&amp;t=127s">02:07</a>)</h3>
+<ul>
+<li>참석자들이 「임을 위한 행진곡」을 함께 불렀다.</li>
+</ul>
+<h3>3. 안건 표결 결과 선포 (<a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8&amp;t=132s">02:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FfNQRIjkXI8&amp;t=157s">02:37</a>)</h3>
+<ul>
+<li>진행자가 국회의 대법원장 탄핵소추에 관한 안건의 표결 결과를 발표했다.</li>
+<li>결과는 찬성 2,310표, 반대 31표, 기권 50표, 무효 19표이며, 안건은 가결됐다.</li>
+<li>네 항목을 합한 2,410표 가운데 찬성은 약 96%다.</li>
+</ul>
+</article></details><!--7c4d454980454fe671d7b47dab4a6355d18c30b5--><details id="krmqCsNOQ10"><summary><span class="title">잔잔한 클래식 음악으로 시작하더니..&quot;우리는 나약하지 않다&quot; 쐐기 박은 이화여대 학생총회 / SBS / 현장영상</span><span class="core">이화여대 학생들이 학생총회를 열어 입장 결정 안건을 가결했다. 총회는 사법부의 독립과 권력 분립을 수호하겠다는 입장을 밝혀 달라는 발언이 나온 가운데 자정을 넘겨 개회했고, 정회를 거친 뒤 다시 정족수를 채워 표결까지 마쳤다. 의결 결과는 출석 1,540명 중 찬성 1,312명, 반대 111명이다.</span><span class="meta">2026-12-23 · 4분 19초</span><button type="button" class="star" data-star="krmqCsNOQ10" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이화여대 학생들이 학생총회를 열어 입장 결정 안건을 가결했다. 총회는 사법부의 독립과 권력 분립을 수호하겠다는 입장을 밝혀 달라는 발언이 나온 가운데 자정을 넘겨 개회했고, 정회를 거친 뒤 다시 정족수를 채워 표결까지 마쳤다. 의결 결과는 출석 1,540명 중 찬성 1,312명, 반대 111명이다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 총회 개회 (<a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=8s">00:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=54s">00:54</a>)</h3>
+<ul>
+<li>한 발언자는 학생 사회가 사법부의 독립과 권력 분립을 수호하겠다는 입장을 분명히 밝히기를 바란다고 말했다.</li>
+<li>출석 인원이 1,490명으로 정족수 1,485명을 넘기자, 오전 12시 2분에 2026년 해방이화 학생총회의 개회가 선포됐다.</li>
+</ul>
+<h3>2. 정회와 자리를 지켜 달라는 호소 (<a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=56s">00:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=133s">02:13</a>)</h3>
+<ul>
+<li>진행자는 2시 15분에 인원을 다시 확인하겠다고 안내했다.</li>
+<li>한 발언자는 자리를 떠난 학생들에게 돌아와 달라고 요청하며, 지금의 정회가 끝나도 인원이 줄면 다시 정회가 선언될 수 있다고 알렸다.</li>
+<li>이 발언자는 서로 의견이 달라도 의견을 존중하고 민주적인 절차를 통해 결론을 맺는 일은 함께할 수 있다고 강조했다.</li>
+<li>끝으로 투표를 마치고 결과가 선포될 때까지 자리를 지켜 달라며 &quot;우리는 나약하지 않습니다&quot;라고 말했다.</li>
+</ul>
+<h3>3. 헌법과 민주주의를 강조한 발언 (<a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=140s">02:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=187s">03:07</a>)</h3>
+<ul>
+<li>다른 발언자는 대법원장을 무조건 옹호하려는 것이 아니며, 잘못이 있다면 책임을 져야 한다고 말했다.</li>
+<li>다만 그 책임은 정치적 판단이나 추측이 아니라 객관적인 증거와 헌법적 원칙에 따라 결정되어야 한다고 주장했다.</li>
+<li>지켜야 할 것은 특정 정치인이나 정당이 아니라 대한민국의 헌법과 민주주의라고 강조했다.</li>
+<li>종강 이후이고 계절학기가 아직 시작되지 않았는데도 많은 학생이 참석해 준 데 감사를 표하며, 정족수를 채울 수 있도록 남아 달라고 부탁했다.</li>
+</ul>
+<h3>4. 총회 재개와 의결 (<a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=196s">03:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=krmqCsNOQ10&amp;t=244s">04:04</a>)</h3>
+<ul>
+<li>출석 인원이 1,500명이 되어 정족수 1,485명을 넘기자 학생총회가 다시 개회했다.</li>
+<li>입장 결정 안건은 출석 1,540명 중 찬성 1,312명, 반대 111명으로 가결됐다.</li>
+</ul>
+</article></details><!--74d531c4f34ad9c04cdbfd6dfdb5c1fe37573b43--><details id="E6egvMddaoA"><summary><span class="title">[단독] 해커의 협박 편지도 그래서?..침해 신고서 살펴 봤더니 / SBS 8뉴스</span><span class="core">LG 계열사의 전산망을 관리하는 LG CNS가 해킹을 당해 가상 데스크톱 인프라(VDI) 관련 장비의 관리자 비밀번호까지 변경된 것으로 드러났다는 SBS의 단독 보도입니다. 이는 변경 권한을 가진 계정이 탈취되었다는 뜻이며, 여러 계열사가 함께 쓰는 시스템은 한 번 뚫리면 그룹 전체가 위험해질 수 있다고 경고합니다.</span><span class="meta">2026-12-14 · 2분 19초</span><button type="button" class="star" data-star="E6egvMddaoA" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>LG 계열사의 전산망을 관리하는 LG CNS가 해킹을 당해 가상 데스크톱 인프라(VDI) 관련 장비의 관리자 비밀번호까지 변경된 것으로 드러났다는 SBS의 단독 보도입니다. 이는 변경 권한을 가진 계정이 탈취되었다는 뜻이며, 여러 계열사가 함께 쓰는 시스템은 한 번 뚫리면 그룹 전체가 위험해질 수 있다고 경고합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 신고서로 확인된 사고 내용 (<a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA&amp;t=56s">00:56</a>)</h3>
+<ul>
+<li>해킹이 발생한 지 일주일 넘게 지난 시점에, SBS는 LG CNS가 한국인터넷진흥원에 제출한 침해 사고 신고서를 확보했습니다.</li>
+<li>신고서상 사고 인지 시점은 6일 오전 11시 42분쯤입니다.</li>
+<li>LG 계열사 임직원이 원격 접속에 사용하는 VDI의 관리 서버 환경에서 이상 징후가 발견되었습니다.</li>
+<li>VDI를 관리하는 서버와 네트워크 데이터 저장 장치의 관리자 비밀번호가 바뀐 사실이 확인되었고, LG CNS는 이후 비밀번호 변경 작업을 진행했다고 밝혔습니다.</li>
+</ul>
+<h3>2. 관리자 계정 탈취의 의미 (<a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA&amp;t=58s">00:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA&amp;t=88s">01:28</a>)</h3>
+<ul>
+<li>관리자 비밀번호가 바뀌었다는 것은 변경 권한을 가진 계정을 해커에게 빼앗겼다는 뜻입니다.</li>
+<li>보도에 나온 발언자는 이런 계정으로 데이터 전체를 암호화하거나 삭제할 수도 있다고 설명합니다.</li>
+<li>앞선 SBS 단독 보도에서는 해커가 LG CNS 내부망에 경영진에게 보내는 협박 편지를 남긴 사실이 드러났는데, 관리자 계정 권한을 탈취했기에 가능했던 것으로 분석됩니다.</li>
+</ul>
+<h3>3. 계속되는 피해와 대응 (<a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA&amp;t=88s">01:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=E6egvMddaoA&amp;t=125s">02:05</a>)</h3>
+<ul>
+<li>일주일이 넘도록 LG전자 등 계열사는 VDI에 접속하지 못하고 있습니다.</li>
+<li>LG CNS는 보안 위협의 확산을 막기 위해 모든 시스템과 사용자 계정의 비밀번호를 변경하라고 임직원에게 공지했습니다.</li>
+<li>LG CNS는 민관합동조사단과 함께 사고 원인을 조사하고 있으며, 사실관계가 규명되도록 적극 협조하겠다는 입장입니다.</li>
+</ul>
+</article></details><!--91956ac6f5b7d9088ebb61f399b17edb9d2222aa--><details id="dikQo827l2o"><summary><span class="title">&quot;분담금 없이 더 넓은 새집&quot;..도장 찍었는데 &#x27;123억&#x27; 날벼락? / SBS 12시뉴스</span><span class="core">대구 도심의 한 아파트에서, 추가 분담금 없이 새 집을 받을 수 있다는 설명을 믿고 재건축에 동의해 집을 신탁사에 맡긴 주민들이 집을 잃을 위기에 놓였습니다. 시행사가 이 집과 상가를 담보로 빌린 돈의 이자를 갚지 못하면서 강제 매각(공매) 절차가 시작되었습니다.</span><span class="meta">2026-12-10 · 2분 51초</span><button type="button" class="star" data-star="dikQo827l2o" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>대구 도심의 한 아파트에서, 추가 분담금 없이 새 집을 받을 수 있다는 설명을 믿고 재건축에 동의해 집을 신탁사에 맡긴 주민들이 집을 잃을 위기에 놓였습니다. 시행사가 이 집과 상가를 담보로 빌린 돈의 이자를 갚지 못하면서 강제 매각(공매) 절차가 시작되었습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 재건축 동의와 담보신탁 계약 (<a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o&amp;t=42s">00:42</a>)</h3>
+<ul>
+<li>주민들은 2022년에 별도의 분담금 없이 지금보다 넓은 새 집을 준다는 말을 듣고 재건축에 동의했습니다.</li>
+<li>시행사가 담보신탁 계약을 의무적으로 해야 한다고 설명해, 주민들은 신탁 계약서에도 서명했습니다.</li>
+</ul>
+<h3>2. 대출 이자 연체와 공매 통보 (<a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o&amp;t=59s">00:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o&amp;t=83s">01:23</a>)</h3>
+<ul>
+<li>시행사는 신탁된 집 93채와 상가 10채를 담보로 금융기관에서 123억 원을 빌렸습니다.</li>
+<li>이자가 1년 동안 연체되어, 주민들은 지난달에 집이 공매로 넘어간다는 통보를 받았습니다.</li>
+<li>보도 당일에 1차 공매가 시작되어 주민들이 집을 잃을 수 있는 상황입니다.</li>
+</ul>
+<h3>3. 주민 부담과 시행사의 해명 (<a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o&amp;t=94s">01:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=dikQo827l2o&amp;t=156s">02:36</a>)</h3>
+<ul>
+<li>주민이 집을 되찾으려면 최소 1억 3,000만 원을 내야 합니다.</li>
+<li>일부 가구는 다른 집과 담보가 묶여 있어, 모두가 함께 갚지 못하면 공매를 막기 어렵습니다.</li>
+<li>관할 지방자치단체는 개입할 권한이 없다는 입장입니다.</li>
+<li>시행사는 주민총회를 세 차례 열어 손실 가능성을 충분히 설명했다고 해명했습니다. 또한 부동산 경기 악화로 사업이 지연되었지만 자금 조달 방법을 찾고 있다고 밝혔습니다.</li>
+<li>기자는 100여 가구의 주민들이 시행사에서 뚜렷한 대책을 듣지 못하고 있다고 전합니다.</li>
+</ul>
+</article></details><!--d5f78d79af284261beec75690314003d4b0133b9--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

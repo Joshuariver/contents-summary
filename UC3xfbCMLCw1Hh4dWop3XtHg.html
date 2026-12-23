@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC3xfbCMLCw1Hh4dWop3XtHg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Posit PBC</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="nsPehIvQykc"><summary><span class="title">How do you build a local LLM modeling assistant in R? ellmer, Ollama, and TabPFN | Frank Hull</span><span class="core">Posit의 Data Science Lab에서 Frank Hull은 R의 ellmer 패키지와 Ollama로 구동하는 로컬 LLM(Gemma 4)에 테이블 파운데이션 모델 TabPFN을 도구로 등록해 예측 보조 도구를 만드는 과정을 시연합니다. 사전 학습된 TabPFN은 학습 데이터와 테스트 데이터를 받아 한 번의 순전파로 예측하므로, 이 흐름을 함수 하나로 감싸면 작은 로컬 모델도 대화로 예측을 수행할 수 있습니다. 데이터를 외부에 보내지 않아도 되지만, 데이터가 커지면 추론이 느려지고 GPU가 필요하며 모델마다 라이선스 조건이 다르다는 점은 확인해야 합니다. 발표자는 이 도구를 정식 벤치마크가 아니라 아이디어를 빠르게 시험하는 첫 단계로 소개합니다.</span><span class="meta">2026-12-13 · 58분 11초</span><button type="button" class="star" data-star="nsPehIvQykc" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>Posit의 Data Science Lab에서 Frank Hull은 R의 ellmer 패키지와 Ollama로 구동하는 로컬 LLM(Gemma 4)에 테이블 파운데이션 모델 TabPFN을 도구로 등록해 예측 보조 도구를 만드는 과정을 시연합니다. 사전 학습된 TabPFN은 학습 데이터와 테스트 데이터를 받아 한 번의 순전파로 예측하므로, 이 흐름을 함수 하나로 감싸면 작은 로컬 모델도 대화로 예측을 수행할 수 있습니다. 데이터를 외부에 보내지 않아도 되지만, 데이터가 커지면 추론이 느려지고 GPU가 필요하며 모델마다 라이선스 조건이 다르다는 점은 확인해야 합니다. 발표자는 이 도구를 정식 벤치마크가 아니라 아이디어를 빠르게 시험하는 첫 단계로 소개합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 진행 안내와 발표자 소개 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=8s">00:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=177s">02:57</a>)</h3>
+<ul>
+<li>Data Science Lab은 화면을 공유하며 매주 새로운 기술 주제를 배우고 Discord에서 질문을 주고받는 자리입니다.</li>
+<li>진행자 Libby Heeren은 출산을 앞두고 당분간 진행을 쉬며, Isabella가 주 진행자를 맡습니다.</li>
+<li>이번 발표자 Frank Hull의 주제는 ellmer로 로컬 모델 보조 도구를 만드는 것입니다.</li>
+</ul>
+<h3>2. 시연의 목표와 구성 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=177s">02:57</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=445s">07:25</a>)</h3>
+<ul>
+<li>ellmer는 여러 LLM 제공자와 대화할 수 있는 R 패키지이며, 그중 Ollama를 쓰면 데이터를 ChatGPT나 Anthropic 같은 외부 서비스에 보내지 않아도 됩니다.</li>
+<li>로컬 모델은 컨텍스트가 제한적이므로 여러 모델 비교, 교차 검증, 하이퍼파라미터 튜닝은 하지 않고 TabPFN에 집중합니다.</li>
+<li>목표는 데이터셋 탐색, TabPFNRegressor 사용, 예측 흐름을 함수 하나로 묶어 LLM의 도구로 등록하는 것입니다.</li>
+<li>참가자 설문에서는 약 80%가 테이블 파운데이션 모델을, 약 65%가 ellmer를 처음 접한다고 답했습니다.</li>
+</ul>
+<h3>3. 도구, 패키지, 데이터셋 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=445s">07:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=683s">11:23</a>)</h3>
+<ul>
+<li>로컬 모델은 도구 호출(tools)을 지원해야 TabPFN을 등록해 쓸 수 있으며, 지원 여부는 ollama.com에서 확인할 수 있습니다.</li>
+<li>R용 TabPFN 패키지는 Python 코드를 reticulate로 감싼 것이라 R과 Python이 모두 필요합니다.</li>
+<li>그래서 Torch for R로 다시 구현한 brulee를 사용하며, ellmer, rsample, dplyr, yardstick도 함께 씁니다.</li>
+<li>데이터는 mtcars이며 다른 변수로 연비(mpg)를 예측합니다. Positron의 View 기능은 열마다 분포 히스토그램을 보여 줍니다.</li>
+</ul>
+<h3>4. 테이블 파운데이션 모델이란 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=685s">11:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=787s">13:07</a>)</h3>
+<ul>
+<li>PFN은 Prior-Data Fitted Network의 약자입니다.</li>
+<li>수많은 표로 미리 학습한 모델이 학습 데이터와 테스트 데이터를 받아 순전파 한 번으로 보지 못한 행을 예측합니다.</li>
+<li>로지스틱 회귀, 선형 모델, XGBoost와는 완전히 다른 계열이며, TabICL도 brulee에 들어 있습니다.</li>
+</ul>
+<h3>5. 모델링 보조 도구를 만드는 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=797s">13:17</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=958s">15:58</a>)</h3>
+<ul>
+<li>이렇게 만든 도구는 ShinyChat 화면에 넣거나 다른 챗봇이나 에이전트의 기능으로 등록할 수 있습니다.</li>
+<li>학습·테스트 데이터를 지정하면 예측, 분석, 시각화, 검증 보고서를 요청할 수 있습니다.</li>
+<li>로컬 모델이라 인터넷 연결 없이 동작합니다.</li>
+<li>데이터가 예측 가능한지 빠르게 살펴본 뒤 XGBoost 같은 다른 방법을 시도할지 판단하는 첫 시험 용도입니다.</li>
+</ul>
+<h3>6. 합성 데이터를 이용한 사전 학습 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=960s">16:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1156s">19:16</a>)</h3>
+<ul>
+<li>TabPFN과 TabICL의 사전 학습에는 주로 합성 데이터가 쓰이는데, 공개된 정형 데이터만으로는 양이 부족하기 때문입니다.</li>
+<li>무작위 인과 그래프와 비선형 함수, 잠재 변수로 데이터를 생성하며, 일부 열에는 잡음만 넣기도 합니다.</li>
+<li>트랜스포머의 어텐션 구조를 사용합니다. 왜 이렇게 잘 동작하는지는 다 알려져 있지 않다고 참석자들은 말합니다.</li>
+</ul>
+<h3>7. 시계열 데이터 지원 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1160s">19:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1256s">20:56</a>)</h3>
+<ul>
+<li>TabPFN은 시계열로 사전 학습한 것으로 보이지 않는다고 발표자는 답합니다.</li>
+<li>시계열용 확장 패키지는 시간 관련 열을 만들어 일반 회귀 문제처럼 다룹니다.</li>
+<li>시계열 파운데이션 모델은 별도로 활발히 나오고 있습니다.</li>
+</ul>
+<h3>8. 데이터 분할과 예측 실행 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1261s">21:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1448s">24:08</a>)</h3>
+<ul>
+<li>mtcars를 학습 80%, 테스트 20%로 나누고, 수식 방식 대신 x, y를 넘기는 방식을 씁니다.</li>
+<li>brulee에는 시계열 파운데이션 모델인 Chronos도 들어 있습니다.</li>
+<li>처음 실행할 때는 Hugging Face에서 사전 학습 체크포인트를 내려받아 느릴 수 있습니다.</li>
+<li>fit은 데이터를 보관만 해서 빠르고, 실제 계산은 predict에서 이루어져 시간이 걸립니다. 일반적인 머신러닝과 반대입니다.</li>
+<li>데이터가 커지면 예측 시간이 크게 늘고, GPU 없이 CPU로 돌리면 매우 느립니다.</li>
+</ul>
+<h3>9. 넓은 데이터셋 처리 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1448s">24:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1539s">25:39</a>)</h3>
+<ul>
+<li>행과 열 중 어느 쪽이 시간에 더 영향을 주는지는 발표자도 정확히 알지 못합니다.</li>
+<li>TabPFN 3.5는 열이 많은 데이터를 겨냥해 열이 1만 개 이상인 데이터셋도 다루려 했다고 소개합니다. 발표자가 직접 시험해 보지는 않았습니다.</li>
+</ul>
+<h3>10. ellmer로 로컬 모델과 대화하기 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1541s">25:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1638s">27:18</a>)</h3>
+<ul>
+<li>ellmer는 API 키를 설정해 Anthropic 같은 제공자의 모델을 쓸 수도 있고, Ollama의 로컬 모델을 쓸 수도 있습니다.</li>
+<li>시연에서는 노트북에서 Gemma 4(12B로 추정)를 실행합니다.</li>
+<li>자기소개를 시켜 의도한 모델이 맞는지 확인하며, 답은 확률적이라 실행할 때마다 달라집니다.</li>
+</ul>
+<h3>11. 예측 함수 작성 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1639s">27:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1821s">30:21</a>)</h3>
+<ul>
+<li>챗봇은 R의 데이터프레임을 직접 볼 수 없으므로, 함수는 JSON으로 전달할 수 있는 문자열을 받아야 합니다.</li>
+<li>함수는 학습 데이터, 테스트 데이터, 목표 변수의 이름을 받아 전역 환경에서 데이터를 가져옵니다.</li>
+<li>최신 ellmer에서는 데이터프레임을 반환하면 경고가 나므로 예측값 벡터만 돌려줍니다.</li>
+<li>파운데이션 모델은 실질적인 학습이 없으므로 fit과 predict를 한 함수로 묶는 것이 자연스럽습니다.</li>
+</ul>
+<h3>12. 도구 등록과 호출 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=1825s">30:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2040s">34:00</a>)</h3>
+<ul>
+<li>ellmer의 tool 함수에 R 함수를 넣고, 이름, 설명, 각 인자에 허용되는 값을 적어 LLM에게 맥락을 줍니다.</li>
+<li>chat 객체의 register_tool로 등록하면, Gemma가 요청에 맞는 도구를 골라 호출하고 결과를 바탕으로 답합니다.</li>
+<li>도구는 작은 로컬 모델에 특히 큰 힘을 주며, Shiny 앱으로 감싸 상사에게 전달하는 식으로도 활용할 수 있습니다.</li>
+</ul>
+<h3>13. 예측값 꺼내기와 오차 계산 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2074s">34:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2200s">36:40</a>)</h3>
+<ul>
+<li>예측값이 대화 안에만 있으면 쓰기 어려우므로, 도구에서 CSV로 저장하거나 모델에게 JSON 형식으로 다시 달라고 요청할 수 있습니다.</li>
+<li>시연에서는 JSON으로 받은 값으로 RMSE를 직접 계산합니다.</li>
+<li>yardstick의 RMSE 함수도 도구로 등록할 수 있고, 사람이 직접 계산해 검산할 수도 있습니다.</li>
+</ul>
+<h3>14. 검증 보고서 도구 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2200s">36:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2399s">39:59</a>)</h3>
+<ul>
+<li>보고서 함수는 Gemma가 작성한 내용을 QMD 파일로 만들고, Quarto로 HTML을 렌더링해 브라우저에서 엽니다.</li>
+<li>로컬 모델이 Quarto의 YAML 헤더 등을 잘 모를 수 있어 가장 실패하기 쉬운 단계입니다.</li>
+<li>도구 설명에 제목만 있는 YAML, 결과 요약, 표와 그래프용 실행 코드, 필요한 라이브러리 로드를 지시합니다. ggplot을 불러오지 않고 그래프를 만들려던 일이 있었기 때문입니다.</li>
+<li>앞서 모델에 주지 않았던 테스트 정답(y test)을 대화에 넘겨 보고서를 만들게 합니다.</li>
+</ul>
+<h3>15. 보고서 결과 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2400s">40:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2632s">43:52</a>)</h3>
+<ul>
+<li>보고서는 생성되었지만 매우 단순하고 오차 계산이 빠졌으며, 뒤에 백틱이 남았습니다.</li>
+<li>도구 설명을 바꾸거나 다시 실행할 때마다 보고서 모양이 크게 달라집니다.</li>
+<li>다른 팀에 넘길 용도라면 채울 인자를 정해 둔 Quarto 템플릿을 만들겠다고 발표자는 말합니다.</li>
+</ul>
+<h3>16. 예측 성능 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2644s">44:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2728s">45:28</a>)</h3>
+<ul>
+<li>정식 비교를 하려면 선형 모델, XGBoost, 랜덤 포레스트 결과와 견주어야 하지만 이번에는 하지 않았습니다.</li>
+<li>일부 크게 빗나간 값이 있으나 전반적으로 무난했고, RMSE는 약 2.3 mpg입니다.</li>
+</ul>
+<h3>17. 주요 모델과 라이선스 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=2730s">45:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=3000s">50:00</a>)</h3>
+<ul>
+<li>발표자는 TabPFN을 만드는 Prior Labs의 앰배서더라고 밝힙니다.</li>
+<li>TabPFN은 가중치가 공개되어 있지만 완전한 오픈 소스는 아니며, 상업적으로 쓰려면 Prior Labs에 문의해야 합니다.</li>
+<li>TabICL은 MIT 계열로 추정하는 발표와 비상업용이라는 채팅 의견이 엇갈립니다. NVIDIA와 Google(TabFM)의 모델도 있으므로 사용 전에 라이선스를 직접 읽어야 합니다.</li>
+<li>어느 모델도 합성 데이터를 공개하지 않은 것으로 알고 있다고 말합니다.</li>
+<li>올해 경쟁이 본격화되었으며, 언어 모델에 비유하면 GPT-2나 GPT-3 단계쯤이라고 평가합니다.</li>
+<li>단순히 시험해 보는 용도라면 Hugging Face에서 가입이나 비용 없이 받을 수 있는 모델이 있습니다.</li>
+</ul>
+<h3>18. R 패키지와 brulee 구현 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=3002s">50:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=3167s">52:47</a>)</h3>
+<ul>
+<li>Max에 따르면 TabPFN R 패키지는 Python 라이브러리를 reticulate로 감싼 것이며, 연구용으로 쓰려면 Prior Labs의 API 토큰을 받습니다.</li>
+<li>Python 라이브러리와 모델이 자주 바뀌어 관리가 어려워서, Claude의 도움으로 같은 Torch 코드를 R로 만들어 brulee에 넣었습니다.</li>
+<li>새 brulee 버전은 아직 CRAN에 배포하지 않았습니다.</li>
+<li>순수 R 구현은 메모리가 충분하면 CPU와 GPU에 나눠 병렬 처리할 수 있는 장점이 있습니다.</li>
+</ul>
+<h3>19. 최소 사양과 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=3167s">52:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=nsPehIvQykc&amp;t=3475s">57:55</a>)</h3>
+<ul>
+<li>발표자는 RTX 4070으로 보이는 GPU를 쓰며, CPU만으로 1만 행 안팎까지 돌린 적이 있고 시간은 걸려도 괜찮았다고 말합니다. 정확한 최소 사양은 제시하지 않습니다.</li>
+<li>외부에 공유해도 되는 데이터라면 TabPFN의 API를 쓰는 것이 매우 빠릅니다.</li>
+<li>다음 랩에서는 Derek Sollberger와 GIS와 지도, Python, Hugging Face를 다룰 예정입니다.</li>
+</ul>
+</article></details><!--a9e9416e09c89ec585469b1c53a55f64ea9696aa--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC0EweXMQqvbiTPYLXY0WFzA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">만나 미디어교회</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="GsZya7pPs68"><summary><span class="title">만나교회 [주일예배] 9. 복음 전하는 사람 되기 - 김병삼 목사 | 히브리서 4:12-13</span><span class="core">김병삼 목사는 히브리서 4장 12~13절을 본문으로, 믿음으로 사는 사람은 복음을 전하는 사람이라고 설교합니다. 복음 전도는 사람을 교회로 데려오는 일과 다르며, 살아 있고 능력 있는 말씀을 믿고 삶으로 살아내는 일입니다. 그렇게 복음을 전할 때 개인과 교회와 세상이 변하고, 하나님의 마음을 함께 품게 되며, 삶의 일관성(integrity)이 드러난다는 것이 설교의 요지입니다.</span><span class="meta">2026-12-20 · 44분 54초</span><button type="button" class="star" data-star="GsZya7pPs68" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>김병삼 목사는 히브리서 4장 12~13절을 본문으로, 믿음으로 사는 사람은 복음을 전하는 사람이라고 설교합니다. 복음 전도는 사람을 교회로 데려오는 일과 다르며, 살아 있고 능력 있는 말씀을 믿고 삶으로 살아내는 일입니다. 그렇게 복음을 전할 때 개인과 교회와 세상이 변하고, 하나님의 마음을 함께 품게 되며, 삶의 일관성(integrity)이 드러난다는 것이 설교의 요지입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 복음을 전하지 못하는 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=146s">02:26</a>)</h3>
+<ul>
+<li>'믿음으로 산다는 것' 시리즈의 아홉 번째 설교이며, 주제는 '복음을 전하는 사람 되기'입니다.</li>
+<li>김성경 목사가 유학 전날 교회에 다니지 않는 친구에게 들은 말을 소개합니다. 하나님이 정말 좋은 분이라면 자신에게 자랑하지 않았을 리가 없다는 말이었습니다.</li>
+<li>아직 때가 아니라거나 내 잘못으로 하나님이 욕을 먹을 수 있다는 핑계 뒤에는, 내가 욕먹는 것을 두려워하는 마음이 있지 않은지 묻습니다.</li>
+</ul>
+<h3>2. 전도와 교회로 데려오기의 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=146s">02:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=322s">05:22</a>)</h3>
+<ul>
+<li>설교자는 어린 시절 많은 친구를 교회에 데려왔지만, 돌이켜 보면 복음을 전한 것이 아니었다고 고백합니다. 당시에는 여학생, 탁구, 악기 같은 교회의 즐길 거리를 내세웠습니다.</li>
+<li>한국 교회를 떠난 사람이 많은 이유 가운데 하나도 복음을 전하지 않고 교회로 데려오기만 한 데 있다고 봅니다.</li>
+<li>선물, 경품, 연예인 간증을 내세운 전도 행사는 복음 전도와 다를 수 있습니다.</li>
+<li>예수를 믿어서 복을 받는다는 말보다, 예수를 믿는 것 자체가 복이라고 고백할 수 있는 것이 복음이라고 말합니다.</li>
+</ul>
+<h3>3. 말씀의 능력을 믿는 믿음 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=322s">05:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=492s">08:12</a>)</h3>
+<ul>
+<li>전도를 두려워하는 원인은 복음에 대한 확신이 없거나, 전하는 대로 살지 못할까 하는 두려움이라고 분석합니다.</li>
+<li>말씀은 살아 있고 혼과 영을 쪼갤 만큼 능력이 있어서, 살아 있는 것과 죽은 것을 분별하게 합니다.</li>
+<li>존 스토트의 말을 인용해, 참된 구별은 성직자와 평신도 사이가 아니라 하나님의 자녀와 세상 사람 사이에 있다고 설명합니다.</li>
+</ul>
+<h3>4. 내가 원하는 삶과 필요한 삶 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=492s">08:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=824s">13:44</a>)</h3>
+<ul>
+<li>복음을 전하는 일의 첫 번째 결과는 개인과 교회와 삶의 변화입니다.</li>
+<li>옥한흠 목사의 『평신도를 깨운다』를 인용해, 교회가 자신을 가만히 내버려 두기를 바라는 태도를 지적합니다.</li>
+<li>정상적인 그리스도인에게는 하나님이 원하시는 일이 곧 자신에게 필요한 일이 됩니다.</li>
+<li>찬양 '아버지의 마음'을 함께 부르며, 하나님의 마음이 있는 곳에 자신의 마음도 있기를 구합니다.</li>
+</ul>
+<h3>5. 삶의 자리에서 나타나는 복음의 능력 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=824s">13:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=1159s">19:19</a>)</h3>
+<ul>
+<li>말씀의 능력은 가정, 개인, 교회뿐 아니라 문화, 경제, 정치의 영역까지 변화시킬 수 있습니다.</li>
+<li>이비인후과 의사 이원상 집사의 이야기를 예로 듭니다. 그분은 수술 전에 환자에게 손을 얹고 기도했으며, 갑작스럽게 세상을 떠난 날에 모은 돈을 전공의 장학금으로 내놓았다고 합니다.</li>
+<li>중요한 것은 직분이 아니라 자신이 있는 자리에서 복음을 살아내는 것입니다. 하나님은 복음대로 사는 사람의 삶을 위대하게 만드십니다.</li>
+<li>교회의 일대일 양육에서 아버지가 아들을 양육한 사례를 들며, 복음을 전하는 일이 가장 가까운 사람에게 복이 된다고 말합니다.</li>
+</ul>
+<h3>6. 하나님과 같은 관심과 거룩한 부담 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=1159s">19:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=1554s">25:54</a>)</h3>
+<ul>
+<li>하나님은 모든 사람이 구원받기를 원하시므로(디모데전서 2:4), 복음을 전한다는 것은 하나님과 같은 관심을 갖는 일입니다.</li>
+<li>사할린에서 러시아인과 고려인을, 일본에서 일본인을 대상으로 영성 훈련을 인도하며 그들을 향한 하나님의 마음을 보았다고 회고합니다. 내년에는 교회에서 첫 일본인 권사가 세워집니다.</li>
+<li>사랑하기 어려운 사람에게도 하나님의 마음이 느껴지면 '거룩한 부담'이 생기며, 설교자는 이 부담을 큰 축복으로 봅니다.</li>
+<li>고생해서 성공한 이민 세대가 기부에 인색하다는 뉴욕 총영사의 말을 전하며, 복을 받고도 복으로 느끼지 못하면 복된 사람으로 살지 못한다고 말합니다.</li>
+</ul>
+<h3>7. 복음이 드러내는 삶의 일관성 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=1554s">25:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=1969s">32:49</a>)</h3>
+<ul>
+<li>복음이 안에 들어와 새로운 피조물이 되면(고린도후서 5:17) 일관되게 사는 삶이 생기고, 그런 삶은 다른 사람에게 감동을 줍니다.</li>
+<li>다윗은 사울을 죽일 기회가 있었지만 하나님이 기름 부으신 사람에게 손대지 않았습니다. 손해처럼 보이는 일관성 덕분에 사람들이 다윗을 믿게 되었습니다.</li>
+<li>한 드라마에서 남편이 가슴에 아내의 얼굴이 새겨진 옷을 보여 오해를 푼 장면처럼, 그리스도를 마음에 모신 사람은 그에 맞게 살아야 합니다.</li>
+<li>한 번 보고 말 선교지 사람에게 전도하기는 쉽지만, 함께 사는 사람에게 전도하기는 삶이 그대로 드러나기 때문에 어렵습니다.</li>
+</ul>
+<h3>8. 복음을 전하는 사람, 케룩스 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=1969s">32:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=2321s">38:41</a>)</h3>
+<ul>
+<li>설교자의 삶에서 일관성이 무너지면 어떤 말씀도 성도에게 들리지 않는다고 고백합니다.</li>
+<li>케리그마는 선포되는 말씀을, 케룩스는 그것을 알리는 사람을 뜻합니다. 초대교회 성도는 모두 복음을 전하는 케룩스였습니다.</li>
+<li>칼을 집에 두고 나온 검객이 강도에게 당하듯, 말씀을 알아도 살아내고 선포하지 않으면 능력이 없습니다.</li>
+<li>하나님은 교회를 관리하라고 성도를 부르신 것이 아니라, 은혜의 통로가 되어 새 생명을 낳으라고 부르셨습니다.</li>
+<li>최근 교회를 처음 찾아오는 청년과 새 가족이 있어 기쁘다고 전합니다.</li>
+</ul>
+<h3>9. 결단 찬양과 기도 (<a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=2321s">38:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=GsZya7pPs68&amp;t=2694s">44:54</a>)</h3>
+<ul>
+<li>이번 한 주 동안 거룩한 부담을 품고 살다가 성탄절에 기쁨으로 다시 모이자고 권면합니다.</li>
+<li>'아버지의 마음'을 다시 부른 뒤, 말씀을 살아내며 복음을 전하게 해 달라는 기도와 축도로 예배를 마칩니다.</li>
+</ul>
+</article></details><!--5f3f6848a104df231129dcfc219953f41d2d7548--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

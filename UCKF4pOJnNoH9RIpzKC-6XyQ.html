@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCKF4pOJnNoH9RIpzKC-6XyQ"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">The Old Seller</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="NhCGzI_Eoh8"><summary><span class="title">The Challenger Sale Explained: Why Challenging Customers Works</span><span class="core">이 영상은 『챌린저 세일(The Challenger Sale)』의 앞부분을 두 진행자가 대화 형식으로 풀어 설명한 오디오입니다. 공급업체가 가격 경쟁을 피하려고 '솔루션 판매'로 전환하면서 고객의 부담과 위험이 커졌고, 고객은 그에 맞서 구매 방식을 방어적으로 바꿨다고 말합니다. 이 복잡한 환경에서 가장 높은 성과를 내는 유형은 친밀한 관계를 쌓는 영업사원이 아니라, 고객에게 새로운 관점을 가르치고(teach), 상대에 맞춰 전달하고(tailor), 대화를 주도하는(take control) '챌린저'라고 주장합니다. 또한 챌린저의 행동은 타고나는 성격이 아니라 훈련할 수 있는 것이며, 통찰을 만드는 일은 개인이 아니라 조직이 맡아야 한다고 강조합니다.</span><span class="meta">2026-07-21 · 2시간 35분 56초</span><button type="button" class="star" data-star="NhCGzI_Eoh8" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이 영상은 『챌린저 세일(The Challenger Sale)』의 앞부분을 두 진행자가 대화 형식으로 풀어 설명한 오디오입니다. 공급업체가 가격 경쟁을 피하려고 '솔루션 판매'로 전환하면서 고객의 부담과 위험이 커졌고, 고객은 그에 맞서 구매 방식을 방어적으로 바꿨다고 말합니다. 이 복잡한 환경에서 가장 높은 성과를 내는 유형은 친밀한 관계를 쌓는 영업사원이 아니라, 고객에게 새로운 관점을 가르치고(teach), 상대에 맞춰 전달하고(tailor), 대화를 주도하는(take control) '챌린저'라고 주장합니다. 또한 챌린저의 행동은 타고나는 성격이 아니라 훈련할 수 있는 것이며, 통찰을 만드는 일은 개인이 아니라 조직이 맡아야 한다고 강조합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 2009년 불황 속의 수수께끼 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=248s">04:08</a>)</h3>
+<ul>
+<li>2009년 초에는 신용이 얼어붙고 기업 예산이 동결되어 B2B 영업이 거의 불가능한 상황이었습니다.</li>
+<li>그런데도 소수의 영업사원은 호황기에도 따기 어려운 대형 계약을 계속 성사시켰습니다.</li>
+<li>영업 임원 협의회(Sales Executive Council, SEC)가 그 이유를 밝히려고 여러 산업과 지역의 영업사원 수천 명을 조사했습니다.</li>
+<li>진행자들은 이 교훈이 영업직뿐 아니라 투자 유치나 사내 설득을 해야 하는 사람에게도 적용된다고 말합니다.</li>
+</ul>
+<h3>2. 다섯 가지 유형과 '불황은 원인이 아니었다'는 결론 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=248s">04:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=573s">09:33</a>)</h3>
+<ul>
+<li>연구진은 요인 분석을 사용해 영업사원의 행동이 다섯 가지 유형으로 묶인다는 사실을 확인했습니다.</li>
+<li>한 유형은 성과가 압도적으로 높았고, 한 유형은 크게 뒤처졌습니다. 그런데 많은 기업이 뒤처지는 유형을 채용하고 육성해 왔습니다.</li>
+<li>우수 영업사원과 나머지의 격차는 2009년 이전부터 벌어지고 있었고, 불황은 그 격차를 더 뚜렷하게 드러냈을 뿐이라고 설명합니다.</li>
+<li>따라서 계약이 지연되는 이유를 경기 탓으로만 돌려서는 안 된다고 말합니다.</li>
+</ul>
+<h3>3. 범용화와 솔루션 판매로의 전환 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=573s">09:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=790s">13:10</a>)</h3>
+<ul>
+<li>경쟁사가 비슷한 제품을 곧 더 싸게 내놓기 때문에 단일 제품은 가격 경쟁에 빠지기 쉽습니다.</li>
+<li>기업들은 제품, 소프트웨어, 구축 서비스, 컨설팅을 묶은 '솔루션'을 팔아 모방을 어렵게 하고 이익률을 지키려 했습니다.</li>
+<li>조사 대상 기업의 75%가 대다수 고객에게 솔루션 제공업체가 되는 것을 핵심 전략 목표로 삼았습니다.</li>
+</ul>
+<h3>4. 고객이 지는 부담과 '솔루션 피로' (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=790s">13:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1021s">17:01</a>)</h3>
+<ul>
+<li>문제를 해결해 주겠다고 약속하려면 고객의 업무를 깊이 알아야 하므로, 영업사원은 질문을 쏟아내게 됩니다.</li>
+<li>고객은 설명하고, 정정하고, 두꺼운 제안서를 검토하는 일을 가치가 생기기 훨씬 전에 떠맡습니다.</li>
+<li>진행자들은 이를 의사가 환자에게 스스로 진단하라고 요구하는 상황에 비유합니다.</li>
+<li>연구에서는 이 현상을 '솔루션 피로(solutions fatigue)'라고 부릅니다. 고객이 연락을 끊는 것은 경쟁사 때문이 아니라 이 피로 때문일 수 있습니다.</li>
+</ul>
+<h3>5. 고객의 첫 번째 대응: 합의 기반 구매 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1021s">17:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1223s">20:23</a>)</h3>
+<ul>
+<li>금액과 위험이 커지자 고객 쪽 임원은 혼자 결정하지 않고 여러 부서의 동의를 요구합니다.</li>
+<li>SEC 자료에 따르면 고위 의사결정자가 구매를 평가할 때 가장 먼저 보는 것은 팀 전반의 폭넓은 지지입니다.</li>
+<li>관련자 한 사람만 반대해도 계약이 무산될 수 있어 영업 주기가 길고 불안정해집니다.</li>
+</ul>
+<h3>6. 두 번째부터 네 번째까지의 대응 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1223s">20:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1555s">25:55</a>)</h3>
+<ul>
+<li><strong>위험 회피:</strong> 고객은 납품 여부가 아니라 사업 지표의 개선 여부로 성과를 판단하고, 대금 일부를 결과에 연동하려 합니다.</li>
+<li><strong>맞춤화 요구:</strong> 고객은 '솔루션'이라면 자사에 맞게 만들어야 한다고 요구하면서 추가 비용은 내지 않으려 합니다.</li>
+<li><strong>제3자 컨설턴트:</strong> 복잡한 구매를 평가하기 어려운 고객은 외부 전문가를 고용합니다. 컨설턴트는 수수료를 정당화하려고 가격 인하를 강하게 요구합니다.</li>
+</ul>
+<h3>7. 네 가지 대응이 겹치는 상황 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1555s">25:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1752s">29:12</a>)</h3>
+<ul>
+<li>예전에는 IT 책임자 한 명을 설득하면 한 달 만에 끝날 계약이, 지금은 위원회 설득, 성과 연동 조건, 무료 맞춤 개발, 감사인의 할인 요구를 모두 거쳐야 합니다.</li>
+<li>계약을 따내고도 이익이 전혀 남지 않을 수 있습니다.</li>
+<li>진행자들은 이런 구매 환경의 원인이 2009년의 경기 침체가 아니라 그 전부터 진행된 솔루션 판매 전환이라고 정리합니다.</li>
+</ul>
+<h3>8. 벌어지는 역량 격차 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1757s">29:17</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1921s">32:01</a>)</h3>
+<ul>
+<li>상위 20%의 우수 성과자(star)와 중간층의 일반 성과자(core)를 비교했습니다.</li>
+<li>단순 거래형 판매에서는 우수 성과자가 일반 성과자보다 59% 더 팔았습니다.</li>
+<li>복잡한 솔루션 판매에서는 그 차이가 거의 200%로 커졌습니다.</li>
+<li>진행자들은 격차가 네 배가 되었다고 표현하지만, 제시된 수치로 계산하면 약 3.4배입니다.</li>
+</ul>
+<h3>9. 격차가 뜻하는 세 가지 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=1921s">32:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=2306s">38:26</a>)</h3>
+<ul>
+<li><strong>핵심 인력 의존:</strong> 어느 영업 책임자의 조직에서는 두세 명이 부문 매출의 80%를 올리고 있었습니다.</li>
+<li><strong>코칭의 높은 수익:</strong> 일반 성과자를 우수 성과자와의 중간 지점까지만 끌어올려도 성과가 100% 가까이 개선됩니다.</li>
+<li><strong>방치의 대가:</strong> 일반 성과자를 그대로 두면 현상 유지에 그치지 않고 새로운 판매 방식을 아예 실행하지 못하게 됩니다.</li>
+<li>고객이 스스로 진단하는 일에 지쳤다면, 솔루션보다 고객의 생각을 바꾸는 통찰이 더 가치 있을 수 있다는 질문을 남깁니다.</li>
+</ul>
+<h3>10. 솔루션 판매의 문제를 다시 짚기 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=2308s">38:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=2989s">49:49</a>)</h3>
+<ul>
+<li>이 구간부터 새로운 회차가 시작되며, 앞에서 다룬 2009년의 수수께끼와 솔루션 판매 전환을 다시 설명합니다.</li>
+<li>&quot;밤잠을 설치게 하는 고민이 무엇입니까?&quot;라는 질문은 공감처럼 보이지만 실제로는 진단이라는 노동을 고객에게 넘기는 것이라고 비판합니다.</li>
+<li>고객이 지는 부담은 두 가지입니다. 하나는 여러 부서의 시간이 많이 든다는 점이고, 다른 하나는 그 시간을 가치를 확인하기 전에 먼저 써야 한다는 점입니다.</li>
+</ul>
+<h3>11. 고객의 네 가지 대응을 다시 설명 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=2989s">49:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=3548s">59:08</a>)</h3>
+<ul>
+<li>합의 구매, 위험 분담, 무료 맞춤화, 제3자 컨설턴트를 사례와 함께 다시 살펴봅니다.</li>
+<li>예를 들어 고객은 영업이익률이 5% 개선될 때에만 대금의 30%를 지급하겠다고 요구할 수 있습니다.</li>
+<li>컨설턴트는 절감액의 20%를 성공 보수로 받는 조건으로 가격을 항목별로 쪼개고, 과거 거래의 소급 환급까지 요구하기도 합니다.</li>
+<li>경기가 회복된 뒤에도 이런 관행은 사라지지 않았다고 말합니다.</li>
+</ul>
+<h3>12. 역량 격차와 조직의 과제 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=3548s">59:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=4034s">1:07:14</a>)</h3>
+<ul>
+<li>한 물류 기업에서는 영업사원 100명 중 단 두 명이 매출의 80%를 올리고 있었습니다.</li>
+<li>조직은 우수 인력을 지키고, 중간층을 육성하고, 방치하지 않아야 한다는 세 가지 결론을 제시합니다.</li>
+<li>고객에게 진단을 맡기는 대신, 고객이 몰랐던 문제를 알려주는 통찰을 가져가야 한다고 말합니다.</li>
+</ul>
+<h3>13. 연구 방법: 성격이 아닌 행동 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=4034s">1:07:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=4462s">1:14:22</a>)</h3>
+<ul>
+<li>90개 기업의 영업 관리자를 조사해 영업사원 6,000명의 데이터를 분석했습니다.</li>
+<li>태도, 기술, 행동, 활동, 지식에 걸친 44개 항목을 평가했습니다.</li>
+<li>카리스마처럼 가르치기 어려운 특성이 아니라, 관찰하고 코칭할 수 있는 행동을 측정했습니다.</li>
+</ul>
+<h3>14. 영업사원의 다섯 가지 유형 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=4462s">1:14:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=4978s">1:22:58</a>)</h3>
+<ul>
+<li><strong>성실한 노력가(Hard Worker):</strong> 더 많이 전화하고 더 오래 일하면 성과가 난다고 믿습니다.</li>
+<li><strong>관계 구축자(Relationship Builder):</strong> 친절하게 고객을 돕고 갈등을 피합니다.</li>
+<li><strong>외로운 늑대(Lone Wolf):</strong> 규칙을 따르지 않고 자기 직관대로 일해서 방법을 전수하기 어렵습니다.</li>
+<li><strong>문제 해결사(Reactive Problem Solver):</strong> 사후 지원에 충실하지만 신규 기회 발굴이 뒷전이 됩니다.</li>
+<li><strong>챌린저(Challenger):</strong> 고객의 사업을 깊이 이해하고, 토론하듯 고객의 생각에 도전합니다.</li>
+</ul>
+<h3>15. 성과 비교: 챌린저의 우위 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=4978s">1:22:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=5418s">1:30:18</a>)</h3>
+<ul>
+<li>일반 성과자는 다섯 유형에 약 20%씩 고르게 분포합니다.</li>
+<li>우수 성과자 중에서는 챌린저가 약 40%로 가장 많고, 관계 구축자는 7%로 가장 적습니다.</li>
+<li>관계가 중요하지 않거나 무례해도 된다는 뜻은 아닙니다. 좋은 관계는 판매의 원인이 아니라 사업 가치를 제공한 결과라는 것이 핵심입니다.</li>
+</ul>
+<h3>16. 가르치기와 맞춤 전달 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=5418s">1:30:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=5780s">1:36:20</a>)</h3>
+<ul>
+<li>가르친다는 것은 제품 기능 설명이 아니라 고객의 사업에 관한 새로운 관점을 제공한다는 뜻입니다.</li>
+<li>예를 들어 물류 임원에게 현재 운송업체를 통해 새고 있는 비용을 데이터로 보여주는 식입니다. 영상에 나오는 구체적인 금액은 설명을 위한 가상 사례입니다.</li>
+<li>맞춤 전달은 마케팅 책임자에게는 고객 확보와 브랜드의 언어로, 재무 책임자에게는 위험과 현금 흐름의 언어로 말하는 것입니다.</li>
+</ul>
+<h3>17. 대화 주도와 건설적 긴장 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=5780s">1:36:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=6080s">1:41:20</a>)</h3>
+<ul>
+<li>챌린저는 돈 이야기를 편하게 하고, 할인 요구에 바로 물러서지 않습니다.</li>
+<li>결정을 미룰 때 발생하는 손실을 근거로 가치에 관한 대화를 이어갑니다.</li>
+<li>개인에 대한 공격이 아니라 생각에 대한 '건설적 긴장'이 있어야 고객의 행동이 바뀐다고 설명합니다.</li>
+</ul>
+<h3>18. 복잡성에 따른 성과 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=6080s">1:41:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=6735s">1:52:15</a>)</h3>
+<ul>
+<li>챌린저가 불황기에만 통하는 유형인지 확인하려고 판매의 복잡성에 따라 데이터를 다시 나눴습니다.</li>
+<li>단순한 거래형 판매에서는 성실한 노력가가 1위입니다.</li>
+<li>복잡한 솔루션 판매에서는 우수 성과자의 50% 이상이 챌린저이고, 관계 구축자는 거의 없습니다.</li>
+<li>고객은 아무것도 바꾸지 않는 쪽이 안전하다고 느끼기 때문에, 현상 유지의 비용을 분명히 보여줘야 한다고 말합니다.</li>
+</ul>
+<h3>19. 세 요소의 결합 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=6735s">1:52:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=7190s">1:59:50</a>)</h3>
+<ul>
+<li>여기서부터는 챌린저 방식을 영업 조직 전체로 확산하는 방법을 다룹니다.</li>
+<li>통찰 없이 맞춤 전달만 하면 고객의 고민에 맞장구치는 데 그칩니다.</li>
+<li>맞춤 전달 없이 가르치기만 하면 고객과 상관없는 강의가 됩니다.</li>
+<li>통찰 없이 주도권만 잡으려 하면 공격적인 강요가 됩니다.</li>
+</ul>
+<h3>20. 대화 주도의 실제와 훈련 가능성 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=7190s">1:59:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=7790s">2:09:50</a>)</h3>
+<ul>
+<li>고객이 초반에 가격표부터 요구하면, 해결할 문제의 범위를 먼저 합의하자고 답합니다.</li>
+<li>도입을 미루려 하면, 지연되는 동안 발생하는 손실을 계산해 보여줍니다.</li>
+<li>연구에서는 거의 모든 영업사원에게 챌린저 행동의 흔적이 있었으므로, 챌린저는 타고나는 것이 아니라 길러진다고 말합니다.</li>
+<li>갈등을 피하는 사람도 근거가 확실한 통찰을 갖추면 긴장을 감당할 수 있습니다. 진행자들은 이를 검사 결과를 가지고 환자에게 진단을 전하는 의사에 비유합니다.</li>
+</ul>
+<h3>21. 통찰 생산은 조직의 책임 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=7790s">2:09:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=8289s">2:18:09</a>)</h3>
+<ul>
+<li>영업사원 개인에게 통찰 생산을 맡기면, 회사가 지킬 수 없는 약속을 만들거나 뻔한 업계 동향만 반복하게 됩니다.</li>
+<li>마케팅 부서는 자사 제품이 아니라 고객의 운영 방식을 분석하고, 발견한 문제를 자사의 차별화된 역량과 연결해야 합니다.</li>
+<li>이 전환에는 여러 해가 걸립니다. 마케팅의 통찰 생산 체계를 먼저 만들고, 관리자를 훈련한 다음, 현장에 적용해야 합니다.</li>
+<li>주말 교육으로 서두르면 실패하고, 조직에 거부감이 남습니다.</li>
+</ul>
+<h3>22. 니즈 파악 방식의 한계와 사무가구 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=8289s">2:18:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=8666s">2:24:26</a>)</h3>
+<ul>
+<li>고객이 말한 요구는 경쟁사에도 똑같이 전달되므로, 그대로 대응하면 가격 비교의 대상이 됩니다.</li>
+<li>한 사무가구 업체는 책상 주문을 받고서 고객의 진짜 문제가 협업 부족과 인재 이탈이라고 재정의했습니다.</li>
+<li>그 결과 고객이 제안요청서를 다시 썼고, 새 요건은 이 업체의 제품에 맞게 정리됐습니다.</li>
+<li>원칙은 강점을 앞세워 말하지 말고, 대화가 자사의 강점으로 이어지게 하라는 것입니다(lead to, not with).</li>
+</ul>
+<h3>23. 가르치는 제안의 6단계 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=8666s">2:24:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=9132s">2:32:12</a>)</h3>
+<ul>
+<li><strong>도입(Warmer):</strong> 업계에서 관찰한 문제를 가설로 제시해 신뢰를 얻습니다.</li>
+<li><strong>재구성(Reframe):</strong> 고객이 안다고 생각한 문제에서 몰랐던 측면을 드러냅니다.</li>
+<li><strong>이성적 설득(Rational Drowning):</strong> 데이터와 손실 추정으로 근거를 보여줍니다.</li>
+<li><strong>감정적 공감(Emotional Impact):</strong> 그 손실이 담당자의 일상에 미치는 영향을 연결합니다.</li>
+<li><strong>새로운 방식(A New Way):</strong> 제품 이름을 꺼내지 않고, 문제 해결에 필요한 역량에 합의합니다.</li>
+<li><strong>자사 솔루션(Your Solution):</strong> 마지막에 자사 제품을 그 역량을 갖춘 답으로 제시합니다.</li>
+</ul>
+<h3>24. 제안 자료 점검과 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=9132s">2:32:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NhCGzI_Eoh8&amp;t=9354s">2:35:54</a>)</h3>
+<ul>
+<li>회사 소개 자료의 첫 다섯 장이 연혁, 사무소 위치, 고객사 목록이라면 순서를 거꾸로 하고 있는 것입니다.</li>
+<li>자료의 앞 80%는 고객이 모르는 취약점과 필요한 변화에 써야 한다고 권합니다.</li>
+<li>자기 회사의 전제 가운데 도전하기 두려워하는 것이 무엇인지 돌아보라는 질문으로 끝납니다.</li>
+<li>영상 마지막에는 이 내용이 책 전체를 다루는 더 긴 오디오의 앞부분이며, 설명란 링크에서 나머지를 들을 수 있다고 안내합니다.</li>
+</ul>
+</article></details><!--fbe712316060eec6f1d2a3e27780b80ccb76fd19--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

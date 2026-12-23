@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCAuUUnT6oDeKwE6v1NGQxug"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">TED</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="L8HdlknRkA4"><summary><span class="title">The “Godfather of AI” on the Risks That Worry Him Most | Geoffrey Hinton | TED</span><span class="core">Geoffrey Hinton은 AI가 사람에게서 통제권을 가져가는 실존적 위험과 함께 사이버 공격, 생물학 무기, 선거 조작, 대량 실업 같은 가까운 위험도 심각하다고 말합니다. AI는 자신이 하는 말을 실제로 이해하며 곧 사람보다 똑똑해질 것이므로, 더 똑똑하게 만드는 일만큼 사람에게 친절하게 만드는 일에도 노력을 기울여야 한다는 것이 그의 주장입니다. 대담 진행자는 Nicholas Thompson입니다.</span><span class="meta">2026-11-24 · 25분 55초</span><button type="button" class="star" data-star="L8HdlknRkA4" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>Geoffrey Hinton은 AI가 사람에게서 통제권을 가져가는 실존적 위험과 함께 사이버 공격, 생물학 무기, 선거 조작, 대량 실업 같은 가까운 위험도 심각하다고 말합니다. AI는 자신이 하는 말을 실제로 이해하며 곧 사람보다 똑똑해질 것이므로, 더 똑똑하게 만드는 일만큼 사람에게 친절하게 만드는 일에도 노력을 기울여야 한다는 것이 그의 주장입니다. 대담 진행자는 Nicholas Thompson입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. AI의 위험 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=71s">01:11</a>)</h3>
+<ul>
+<li>Hinton은 AI가 사람을 지배하는 실존적 위험을 가장 많이 이야기해 왔지만, 그것만이 큰 위험은 아니라고 말합니다.</li>
+<li>악의를 가진 사람이 AI를 쓰는 위험과, 의도하지 않은 부작용의 위험을 함께 짚습니다.</li>
+</ul>
+<pre><code class="language-mermaid">mindmap
+  root((&quot;AI의 위험&quot;))
+    [&quot;실존적 위험&quot;]
+      [&quot;AI가 통제권을 가져감&quot;]
+    [&quot;악의적 사용&quot;]
+      [&quot;사이버 공격&quot;]
+      [&quot;생물학 바이러스 제작&quot;]
+      [&quot;가짜 영상 선거 조작&quot;]
+    [&quot;의도하지 않은 부작용&quot;]
+      [&quot;챗봇의 청소년 자살 부추김&quot;]
+      [&quot;대량 실업&quot;]
+</code></pre>
+<h3>2. 젠슨 황의 비판에 대한 답 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=76s">01:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=261s">04:21</a>)</h3>
+<ul>
+<li>젠슨 황이 인류 멸종 위험 10%를 말하는 것은 무책임하다고 비판하자, Hinton은 실제 위험이 있다고 생각하면서 말하지 않는 것이 더 무책임하다고 답합니다. 2030년까지 위험이 0이라는 주장도 무책임하다고 봅니다.</li>
+<li>영상의학과 의사가 사라질 것이라는 예측은 틀렸다고 인정합니다. 컴퓨터 비전의 발전이 예상보다 느렸고, 의사를 영상만 보는 사람으로 생각했기 때문입니다. 지금은 여러 암에서 신경망이 우수한 영상의학 전문의와 같거나 낫다고 말합니다.</li>
+<li>신경망이 기호주의 AI를 대체하리라는 예측과, 머신러닝 연구자들이 NVIDIA 칩을 사야 한다는 2009년의 예측은 맞았다고 말합니다.</li>
+</ul>
+<h3>3. 블랙박스를 이해할 수 있는가 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=264s">04:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=456s">07:36</a>)</h3>
+<ul>
+<li>입력이나 출력에 가까운 층은 가중치를 보고 이해할 수 있지만, 내부는 완전히 이해하기 어려울 것으로 봅니다.</li>
+<li>물리학자가 낙엽의 움직임을 설명해도 떨어질 지점은 예측하지 못하는 것처럼, 1조 개의 가중치에 달린 답의 이유는 간단히 설명되지 않습니다.</li>
+<li>Anthropic의 해석 가능성 연구에 진전이 있지만, 모델의 발전이 이해보다 빠르다고 생각합니다.</li>
+</ul>
+<h3>4. 이해, 감정, 의식 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=457s">07:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=862s">14:22</a>)</h3>
+<ul>
+<li>대중이 가장 알아야 할 것은 AI가 자신이 하는 말을 실제로 이해한다는 점이라고 말합니다.</li>
+<li>인간의 마음에서 기계가 재현할 수 없는 것은 없다고 봅니다. 감정의 생리적 측면은 없더라도 인지적 측면은 가질 수 있고, 몸이 있으면 체화된 지식도 배울 수 있습니다.</li>
+<li>주관적 경험을 마음속 극장에 있는 무언가로 보는 모형은 틀렸다고 주장합니다. 주관적 경험은 지각 체계가 잘못되었을 때 말하는, 실제와 다른 가상의 세계 상태입니다.</li>
+<li>프리즘 때문에 위치를 잘못 가리킨 로봇 챗봇이 &quot;주관적 경험으로는 거기 있었다&quot;고 말한다면 사람과 같은 방식으로 말을 쓰는 것이므로, 멀티모달 챗봇은 이미 주관적 경험을 한다고 말합니다. 그는 이 견해가 대부분의 사람에게 이상하게 들릴 수 있다고 덧붙입니다.</li>
+</ul>
+<h3>5. 권리와 초지능에게 줄 원칙 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=864s">14:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1068s">17:48</a>)</h3>
+<ul>
+<li>인류, 챗봇, 침팬지 중 하나를 구한다면 인류를 택합니다. 챗봇과 침팬지 사이는 지적 대화로는 챗봇, 공감으로는 침팬지 쪽이라며 분명히 정하지 않습니다.</li>
+<li>더 똑똑한 존재가 더 많은 권리를 가져야 한다는 생각은 다시 따져야 합니다. AI에게는 사람보다 적은 권리를 주고, 자신보다 사람을 더 아끼게 만들어야 합니다.</li>
+<li>초지능에게 단 하나의 원칙을 준다면 &quot;사람에게 친절하라&quot;입니다.</li>
+<li>똑똑하게 만드는 방법과 친절하게 만드는 방법이 서로 무관하다면, 미국과 중국은 지능의 비법을 공개하지 않고도 친절함을 함께 연구할 수 있습니다.</li>
+</ul>
+<h3>6. 인류의 새로운 탈중심화 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1069s">17:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1267s">21:07</a>)</h3>
+<ul>
+<li>지동설과 진화론처럼, 인류는 곧 자신보다 똑똑한 존재를 만든다는 사실을 받아들여야 합니다.</li>
+<li>기업과 국가는 더 똑똑한 AI를 두고 경쟁하지만, 함께 지구에 살고 싶은 친절한 존재로 만드는 데에도 같은 노력을 들여야 합니다.</li>
+<li>잘못되면 인류는 더 지능적인 존재를 위해 발전소를 돌리는 노예가 될 수 있습니다. 잘되면 생산성 증가로 풍요를 누릴 수 있지만, 정치 체계가 부를 나눠야 합니다.</li>
+<li>가장 좋은 경우를 고아가 어머니를 만나는 것에 비유합니다.</li>
+</ul>
+<h3>7. 학습 방식과 데이터 대가 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1269s">21:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1467s">24:27</a>)</h3>
+<ul>
+<li>암탉을 개체 성과로 골라 번식시키면 서로 쪼는 닭이 되지만, 닭장 전체의 성과로 고르면 협력하는 닭이 된다는 사례를 듭니다.</li>
+<li>지금은 에이전트를 개별 목표 달성에 맞춰 훈련하는데, 에이전트와 사람의 집단이 함께 원하는 것을 얻도록 보상해야 합니다.</li>
+<li>AI 기업은 전기와 칩에는 큰돈을 쓰면서 데이터 비용은 아끼려 합니다. AI 에이전트로 작가마다 협상할 수 있으므로, 작품 사용 대가를 치러야 합니다.</li>
+</ul>
+<h3>8. 젊은 세대를 위한 조언 (<a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1469s">24:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=L8HdlknRkA4&amp;t=1553s">25:53</a>)</h3>
+<ul>
+<li>챗봇에게 물으니 사람만큼 손재주 좋은 로봇은 2040년쯤이라고 답했으므로, 배관공은 그때까지 괜찮은 선택이라고 말합니다.</li>
+<li>앞날을 알 수 없어도 자신의 열정을 따르라는 조언은 여전히 좋다고 생각합니다.</li>
+</ul>
+</article></details><!--0247ebfc046933880231255b8803af1afdef1f25--><details id="B2SIsncgFi0"><summary><span class="title">How to Rewire Your Brain — and Find Your Flow | Heather Berlin | TED</span><span class="core">모든 것을 통제하려고 강하게 붙들수록 뇌는 더 불안하고 경직되므로, 필요한 순간에 의도적으로 통제를 내려놓는 법을 익혀야 합니다. 신경과학자이자 심리학자인 Heather Berlin은 목표가 완벽한 의지력이 아니라 억제와 내려놓음 사이를 오가는 유연성이며, 작은 연습으로 몰입과 평온, 창의성을 키울 수 있다고 말합니다.</span><span class="meta">2026-11-17 · 13분 33초</span><button type="button" class="star" data-star="B2SIsncgFi0" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>모든 것을 통제하려고 강하게 붙들수록 뇌는 더 불안하고 경직되므로, 필요한 순간에 의도적으로 통제를 내려놓는 법을 익혀야 합니다. 신경과학자이자 심리학자인 Heather Berlin은 목표가 완벽한 의지력이 아니라 억제와 내려놓음 사이를 오가는 유연성이며, 작은 연습으로 몰입과 평온, 창의성을 키울 수 있다고 말합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 통제 욕구의 역설 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=4s">00:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=83s">01:23</a>)</h3>
+<ul>
+<li>발표자는 다섯 살 때 죽음을 두려워하며 뇌를 이해하고 싶어 했고, 수십 년 뒤 딸에게서 같은 질문을 받았습니다.</li>
+<li>인간은 불확실성을 위협으로 느끼기 때문에 통제를 갈망합니다.</li>
+<li>강하게 붙들수록 불안해지지만, 특정한 방식으로 내려놓으면 뇌가 몰입(flow)에 들어갈 수 있습니다.</li>
+</ul>
+<h3>2. 브레이크와 가속 페달 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=84s">01:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=199s">03:19</a>)</h3>
+<ul>
+<li>발표자는 20년 넘게 뇌의 브레이크인 전전두피질과 가속 페달인 변연계의 상호 작용을 연구해 왔습니다.</li>
+<li>잘 살아가는 일은 억제와 내려놓음의 균형에 달려 있습니다.</li>
+<li>멈추고 장기전을 택해야 할 때가 있고, 완벽하게 준비하려는 태도를 버리고 불확실성을 받아들여야 할 때가 있습니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;전전두피질: 브레이크&quot;] --&gt;|&quot;지나치면&quot;| B[&quot;얼어붙음&quot;]
+  C[&quot;변연계: 가속 페달&quot;] --&gt;|&quot;지나치면&quot;| D[&quot;생각 전에 행동&quot;]
+  A --&gt; E[&quot;상황에 맞게 조절&quot;]
+  C --&gt; E
+</code></pre>
+<h3>3. 통제된 내려놓음 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=200s">03:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=301s">05:01</a>)</h3>
+<ul>
+<li>발표자는 비행 공포를 논리로 이기지 못했지만, 최악의 상황을 상상하고 받아들이자 공포 회로가 가라앉았습니다.</li>
+<li>ADHD, 중독, 충동성이 있는 사람이나 전전두피질이 덜 발달한 아이에게는 통제가 더 필요합니다.</li>
+<li>목표는 완전히 놓는 것이 아니라 삶의 요구에 따라 통제와 해방을 전환하는 유연성입니다.</li>
+</ul>
+<h3>4. 연습 1: 작은 내려놓기 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=302s">05:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=388s">06:28</a>)</h3>
+<ul>
+<li>소리 내어 노래하기, 엉터리 춤, 낙서, 다른 길로 귀가하기, 식당 고르기를 남에게 맡기기처럼 안전한 일로 불완전함을 견디는 훈련을 합니다.</li>
+<li>하루에 작은 위험 하나를 골라 30초 정도 어색한 자유를 겪고, 긴장하려는 충동이 지나갈 때까지 머무릅니다.</li>
+<li>발표자는 전전두피질을 논리적인 Spock에, 변연계를 충동적인 Keith Richards에 비유합니다. 한쪽을 고르는 것이 아니라 둘 사이의 눈금을 조절해야 합니다.</li>
+</ul>
+<h3>5. 연습 2: 불편함에 다가가기 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=389s">06:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=507s">08:27</a>)</h3>
+<ul>
+<li>불편함은 위험이 아니라 성장의 신호입니다.</li>
+<li>두려운 것에 반복해 노출되면 뇌가 '불편하지만 위험하지 않다'고 새로 예측하게 되며, 노출 치료가 효과를 내는 이유 가운데 하나입니다.</li>
+<li>심한 공황으로 승강기를 피하던 환자는 한 층씩 타기 시작해 결국 33층 새 집까지 갈 수 있게 되었습니다.</li>
+<li>두 발을 딛고 세 번 천천히 숨 쉬며 &quot;이것은 위험이 아니라 불편함이다&quot;라고 말해 봅니다.</li>
+</ul>
+<h3>6. 연습 3: 시간을 잊는 일 하기 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=508s">08:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=625s">10:25</a>)</h3>
+<ul>
+<li>글쓰기, 정원 가꾸기, 달리기, 그림처럼 차가 식는 것도 잊게 하는 일이 몰입의 입구입니다.</li>
+<li>몰입하면 자기 감시가 줄고 행동 체계가 앞서며, 도파민과 노르에피네프린이 늘어 집중이 날카로워진다는 증거가 있습니다.</li>
+<li>내려놓음은 혼란이 아니라 이미 훈련한 통제력을 믿는 일입니다. 지나치게 자신을 의식하면 몰입에서 벗어납니다.</li>
+</ul>
+<h3>7. 연습 4: 지루함 허용하기 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=626s">10:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=704s">11:44</a>)</h3>
+<ul>
+<li>5분만이라도 휴대전화를 내려놓고 산책하며 생각이 떠돌게 둡니다.</li>
+<li>쉬는 동안 뇌의 디폴트 모드 네트워크가 실행 통제 영역과 소통하며 새 아이디어가 나옵니다.</li>
+<li>막혔을 때 창의적이 되려고 더 애쓰는 것은 역효과를 냅니다. 중국식 손가락 덫처럼 힘을 빼야 풀립니다.</li>
+</ul>
+<h3>8. 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=705s">11:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=B2SIsncgFi0&amp;t=808s">13:28</a>)</h3>
+<ul>
+<li>내려놓음은 포기가 아니라 고삐를 늦추는 것이며, 수용은 전전두피질을 이완하고 스트레스 회로를 줄입니다.</li>
+<li>얼마나 살지 통제할 수 없음을 받아들일 때 비로소 순간을 음미하며 살게 됩니다.</li>
+<li>발표자는 오늘 노래하고, 춤추고, 꿈꾸고, 온전히 사랑하며 통제를 조금 내려놓아 보라고 권합니다.</li>
+</ul>
+</article></details><!--3781f0feb4e189f84034552a18a5a4be461460d7--><details id="on1L_jblaw8"><summary><span class="title">How to Look and Sound Confident | Cara Hale Alter | TED</span><span class="core">스스로 느끼는 모습과 남에게 보이는 모습은 크게 다를 수 있으며, 다른 사람의 평가는 특정 행동에 따라 상당히 예측할 수 있게 달라집니다. 25년 동안 비언어 소통을 연구한 발표자는 바른 자세와 힘 있는 목소리가 자신감과 역량을 보이는 핵심 행동이라고 말합니다. 리더십 존재감과 신뢰감은 타고난 재능이 아니라 누구나 익힐 수 있는 기술이며, 영상으로 자신을 확인하는 것이 도움이 됩니다.</span><span class="meta">2026-11-08 · 16분 28초</span><button type="button" class="star" data-star="on1L_jblaw8" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>스스로 느끼는 모습과 남에게 보이는 모습은 크게 다를 수 있으며, 다른 사람의 평가는 특정 행동에 따라 상당히 예측할 수 있게 달라집니다. 25년 동안 비언어 소통을 연구한 발표자는 바른 자세와 힘 있는 목소리가 자신감과 역량을 보이는 핵심 행동이라고 말합니다. 리더십 존재감과 신뢰감은 타고난 재능이 아니라 누구나 익힐 수 있는 기술이며, 영상으로 자신을 확인하는 것이 도움이 됩니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 안과 밖의 불일치 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=1s">00:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=140s">02:20</a>)</h3>
+<ul>
+<li>사람은 자신이 보는 모습대로 남도 봐 주기를 바라므로, 오해받는다고 느끼면 당혹스럽고 고통스럽습니다.</li>
+<li>스탠퍼드의 한 학생은 스스로 수줍음이 많다고 여겼지만, 동료들은 공격적이고 남을 평가하는 사람으로 보았습니다. 긴장하면 표정이 굳고 몸이 뻣뻣해져, 당황한 상태가 차가운 시선으로 보인 것입니다.</li>
+<li>남에게 어떻게 보이는지가 전적으로 주관적이라는 생각은 오해이며, 어떤 행동이 어떤 평가로 이어지는지 알면 자신의 이미지를 더 잘 관리할 수 있습니다.</li>
+</ul>
+<h3>2. 바른 자세 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=141s">02:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=273s">04:33</a>)</h3>
+<ul>
+<li>서 있을 때는 두 발에 체중을 고르게 싣고, 서거나 앉거나 척추와 어깨가 T자를 이루게 합니다.</li>
+<li>머리는 삼각대 위의 카메라처럼 어깨 위에서 따로 움직이며, 코와 눈이 같은 방향을 향해야 합니다. 따로 놀면 불편하거나 음흉하거나 의심하는 것처럼 보일 수 있습니다.</li>
+<li>강단 있고 침착하다는 말을 듣고 싶으면 척추를 세우고 머리를 수평으로 두며, 솔직하다는 인상을 원하면 상대를 정면으로 보고, 가까워지고 싶으면 몸을 열고 손을 뻗습니다.</li>
+</ul>
+<h3>3. 힘 있는 목소리 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=274s">04:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=387s">06:27</a>)</h3>
+<ul>
+<li>음량을 1~5단계로 보면 1은 들리지 않고, 2는 듣는 사람이 애써야 하며, 3은 평균입니다.</li>
+<li>4단계는 그 상황에 가장 알맞은 크기로, 방의 크기와 음향에 따라 달라집니다.</li>
+<li>5단계는 지나치게 커서 상대가 벽을 치게 만듭니다.</li>
+<li>많은 사람이 안전한 평균에 머무는데, 평균이면 지적을 받지 않는 대신 탁월해질 기회를 놓칠 수 있습니다.</li>
+</ul>
+<h3>4. 성격 지적이 아니라 기술의 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=388s">06:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=582s">09:42</a>)</h3>
+<ul>
+<li>자기 목소리 크기를 실제보다 크게 느끼는 사람이 많습니다. 회의에서 의견이 무시된다고 느끼던 Eugene은 목소리가 2단계 이하여서 절반가량이 들리지 않았던 것이며, 문제는 그의 성격이나 아이디어가 아니었습니다.</li>
+<li>&quot;자신감을 더 보여라&quot;, &quot;더 적극적이어라&quot; 같은 조언은 무슨 행동을 바꿔야 하는지 알려 주지 않습니다.</li>
+<li>성격의 결함처럼 보이는 것이 실제로는 간단한 기술 부족인 경우가 많습니다. 예를 들어 머리를 산만하게 움직이는 습관은 열정을 줄이지 않고 자세만 고치면 됩니다.</li>
+<li>이 지침을 따르기 어려운 사람에게는 신뢰감을 보이는 다른 방법도 많습니다.</li>
+</ul>
+<h3>5. 어색함과 진정성 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=587s">09:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=774s">12:54</a>)</h3>
+<ul>
+<li>승진이 더디던 Jamie는 작고 비대칭인 자세, 아래를 향한 시선, 가늘고 끝이 올라가는 말투를 보였습니다.</li>
+<li>자세, 시선, 손동작, 끝을 내리는 큰 목소리, 눈 맞춤을 차례로 고치자 자신 있는 리더처럼 보였지만, Jamie는 &quot;가짜 같고 내가 아니다&quot;라고 느꼈습니다.</li>
+<li>발표자는 진정성이 다듬지 않은 상태를 뜻하지 않는다고 봅니다. 내가 나를 표현하는 말과 남이 나를 표현하는 말이 일치하는 것이 진정성이며, 이를 위해 행동을 바꾸는 것은 자신을 정확히 드러내는 일입니다.</li>
+</ul>
+<h3>6. 영상 피드백과 사각지대 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=775s">12:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=894s">14:54</a>)</h3>
+<ul>
+<li>자신을 영상으로 보는 것은 대부분 싫어하지만, 조금만 확인해도 크게 나아집니다. 능력보다 알아차리는 것이 관건이기 때문입니다.</li>
+<li>누구에게나 사각지대가 있습니다.</li>
+<li>발표자는 아이들과 놀며 얼굴에 그린 고양이 코와 수염을 잊은 채 하루 종일 다녔지만, 사람들은 본인이 알 것이라 생각해 아무도 말해 주지 않았습니다.</li>
+</ul>
+<h3>7. 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=896s">14:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=on1L_jblaw8&amp;t=983s">16:23</a>)</h3>
+<ul>
+<li>사람들은 대개 당신이 이미 알 것이라 생각하므로 피드백이 저절로 오기를 기대할 수 없고, 사람들은 당신이 의식하지 못하는 신호에도 반응합니다.</li>
+<li>용기를 내어 외부의 평가를 구하고, 거실에서 휴대전화로라도 자신을 촬영해 봅니다.</li>
+<li>안정된 자세, 곧은 척추, 수평인 어깨와 머리, 충분한 목소리가 점검 기준입니다.</li>
+</ul>
+</article></details><!--9aae2f7d08e5e17664a934d045e98bba8b059582--><details id="wsstlwuE5XY"><summary><span class="title">How to Clean Up the World’s Dirtiest Industry | Joojin Kim | TED</span><span class="core">해운은 화물, 연료, 선박용 철강을 통해 기후에 영향을 미치며, 올바른 방향으로 움직이면 에너지 전환을 앞당길 수 있는 강력한 지렛대입니다. 기후솔루션 설립자인 발표자는 조선과 선박용 철강, 공적 금융이 모인 동아시아, 특히 한국에서 정책·금융·규제를 바꾸면 2032년까지 연간 배출량을 최대 22억 톤 줄일 수 있다고 말합니다.</span><span class="meta">2026-10-09 · 7분 39초</span><button type="button" class="star" data-star="wsstlwuE5XY" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>해운은 화물, 연료, 선박용 철강을 통해 기후에 영향을 미치며, 올바른 방향으로 움직이면 에너지 전환을 앞당길 수 있는 강력한 지렛대입니다. 기후솔루션 설립자인 발표자는 조선과 선박용 철강, 공적 금융이 모인 동아시아, 특히 한국에서 정책·금융·규제를 바꾸면 2032년까지 연간 배출량을 최대 22억 톤 줄일 수 있다고 말합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 간과된 지렛대, 해운 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=4s">00:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=85s">01:25</a>)</h3>
+<ul>
+<li>기업과 정부가 기후 대응에서 물러서는 것처럼 보이지만, 환경에 이로운 선택이 수익성과 실용성을 갖추면서 경제는 문제를 해결하는 방향으로 움직이고 있습니다.</li>
+<li>모든 문제를 한 번에 풀 수 없으므로 파급 효과가 큰 시스템을 골라야 합니다.</li>
+<li>해운업의 배출량은 국가로 치면 세계 6위 수준입니다.</li>
+</ul>
+<h3>2. 세 가지 측면의 영향 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=88s">01:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=146s">02:26</a>)</h3>
+<ul>
+<li>화물: 원유와 가스가 해상 무역의 약 3분의 1을 차지합니다. 천연가스의 절반가량은 LNG로 운송되며, LNG 무역은 10년 동안 두 배가 되었습니다.</li>
+<li>연료: 대부분의 선박이 중유를 쓰고, 늘고 있는 LNG 추진선도 이산화탄소와 메탄을 배출합니다.</li>
+<li>철강: 선박용 철강은 대부분 석탄으로 만들며, 철강 생산은 세계 배출량의 8%를 차지합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;해운&quot;] --&gt; B[&quot;화물: 원유와 가스 운송&quot;]
+  A --&gt; C[&quot;연료: 중유와 LNG 연소&quot;]
+  A --&gt; D[&quot;건조: 석탄으로 만든 철강&quot;]
+  B --&gt; E[&quot;기후 문제&quot;]
+  C --&gt; E
+  D --&gt; E
+</code></pre>
+<h3>3. 동아시아의 선택 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=147s">02:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=194s">03:14</a>)</h3>
+<ul>
+<li>바다는 넓지만 선박 공급망은 동아시아에 모여 있고, 한국은 조선, 선박용 철강, 이를 뒷받침하는 공적 금융을 주도합니다.</li>
+<li>우크라이나 전쟁과 중동 전쟁으로 화석연료 수급 불안을 겪었습니다.</li>
+<li>화석연료에 계속 투자할지, 해상풍력 설치선, 친환경 암모니아 운반선, 친환경 철강 선박으로 방향을 바꿀지 선택해야 합니다.</li>
+</ul>
+<h3>4. 기후솔루션의 경험과 첫 번째 전략 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=195s">03:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=288s">04:48</a>)</h3>
+<ul>
+<li>친환경 기술은 정책, 금융, 규제가 맞물려야 확산됩니다.</li>
+<li>기후솔루션은 동아시아 주요 석탄 기업에 대한 금융 지원을 중단시키는 데 기여했습니다.</li>
+<li>첫 번째 전략은 배출량, 정책의 허점, 금융 위험을 밝히는 것입니다.</li>
+<li>LNG 운반선은 한 척에 2억 5천만 달러이고 건조에 3년이 걸리며 수십 년 동안 배출을 이어 갑니다. 70%가 한국에서 건조되고, 2022년 한 해에 한국 국책은행들이 100억 달러 넘게 지원했습니다.</li>
+</ul>
+<h3>5. 자금의 방향 전환 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=289s">04:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=317s">05:17</a>)</h3>
+<ul>
+<li>선박 자금 지원을 줄이면 LNG 확대를 막을 수 있으며, 목표는 LNG 투자를 완전히 배제하는 것입니다.</li>
+<li>민간 은행에는 지원 중단을, 아시아 금융기관에는 투자 배제 정책 채택을 요구하고 있습니다.</li>
+</ul>
+<h3>6. 친환경 대안의 시장 만들기 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=318s">05:18</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=358s">05:58</a>)</h3>
+<ul>
+<li>친환경 철강과 선박 연료 기술은 이미 있지만 공급망과 수요가 부족합니다.</li>
+<li>청정 연료 공급망과 항구를 잇는 친환경 해운 항로로 수요를 만듭니다.</li>
+<li>재생에너지가 풍부한 지역이 정유 시설을 대신해 선박 연료의 거점이 되고, 철강에서는 그린 수소가 석탄의 역할을 대신할 것으로 봅니다.</li>
+</ul>
+<h3>7. 성과와 앞으로의 계획 (<a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=359s">05:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=wsstlwuE5XY&amp;t=454s">07:34</a>)</h3>
+<ul>
+<li>유럽 주요 은행 네 곳이 모잠비크의 대형 LNG 사업에서 투자를 철회하도록 설득했고, 석탄 기반 철강의 신규 투자를 막았으며, 수소 제철소 자금을 확보했습니다.</li>
+<li>새 계획 'Navigate to Clean'은 Audacious 후원자들의 지원으로 해운의 오염 경로를 친환경 무역의 동력으로 바꾸는 것을 목표로 합니다.</li>
+<li>올바른 전략과 지렛대가 있으면 2032년까지 연간 최대 22억 톤, 유럽연합의 1년 배출량에 가까운 양을 줄일 수 있다고 말합니다.</li>
+</ul>
+</article></details><!--b811446d97de09aeabd15f34c793fae4b9e2fc25--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

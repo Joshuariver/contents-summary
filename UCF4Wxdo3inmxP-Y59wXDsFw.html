@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCF4Wxdo3inmxP-Y59wXDsFw"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">MBCNEWS</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="UOFjViPJKXI"><summary><span class="title">[오늘 이 뉴스] &quot;12.3 계엄은 내란·폭동&quot;..대법관 입으로 &#x27;못 박았다&#x27; (2026.12.14/MBC뉴스)</span><span class="core">12·3 비상계엄 관련 내란 중요임무 종사 사건에서, 대법원의 선고 내용을 전하는 MBC 뉴스 영상입니다(피고인 이름은 음성에 나오지 않으며, 영상의 해시태그는 이상민을 가리킵니다). 비상계엄은 요건을 갖추지 못한 채 선포되었고, 피고인이 맡은 특정 언론사 봉쇄 후 단전·단수 조치는 계엄의 위헌·위법성이 드러나지 않게 해 폭동 행위가 지속될 수 있도록 하는 것이어서 내란에서 중요한 비중을 가진다고 판단했습니다.</span><span class="meta">2026-12-14 · 2분 27초</span><button type="button" class="star" data-star="UOFjViPJKXI" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>12·3 비상계엄 관련 내란 중요임무 종사 사건에서, 대법원의 선고 내용을 전하는 MBC 뉴스 영상입니다(피고인 이름은 음성에 나오지 않으며, 영상의 해시태그는 이상민을 가리킵니다). 비상계엄은 요건을 갖추지 못한 채 선포되었고, 피고인이 맡은 특정 언론사 봉쇄 후 단전·단수 조치는 계엄의 위헌·위법성이 드러나지 않게 해 폭동 행위가 지속될 수 있도록 하는 것이어서 내란에서 중요한 비중을 가진다고 판단했습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 피고인이 수행한 역할 (<a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=30s">00:30</a>)</h3>
+<ul>
+<li>비상계엄이 선포된 직후 대통령실 대접견실에서 국무총리 한덕수와 주요 기관 봉쇄, 특정 언론사 단전·단수의 이행 방안을 협의했습니다.</li>
+<li>이후 행정안전부 장관의 지위에서, 지휘·감독을 받는 소방청장에게 특정 언론사의 단전·단수 조치를 직접 지시했습니다.</li>
+</ul>
+<h3>2. 임무의 중요성과 계엄의 위법성 (<a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=32s">00:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=50s">00:50</a>)</h3>
+<ul>
+<li>피고인이 담당한 임무는 전체 내란에서 중요한 비중과 의미를 가지며, 폭동 행위와도 밀접하게 관련되어 있다고 보았습니다.</li>
+<li>비상계엄은 실체적·절차적 요건을 갖추지 못한 채 선포되었다고 판단했습니다.</li>
+</ul>
+<h3>3. 언론을 통제하려 한 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=52s">00:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=102s">01:42</a>)</h3>
+<ul>
+<li>언론이 계엄의 적법성과 정당성에 계속 문제를 제기해 비판 여론이 생기면 계엄 상태를 유지하기 어려워진다는 점은 쉽게 예상할 수 있었습니다.</li>
+<li>윤석열 등은 모든 언론과 출판이 계엄사의 통제를 받는다는 포고령을 발령하고, 경찰청장과 피고인 등에게 특정 언론사를 봉쇄·장악하도록 지시했습니다.</li>
+<li>그 목적은 비판 여론 때문에 폭동 행위를 지속하기 어려워지는 상황을 미리 막는 것이었습니다.</li>
+</ul>
+<h3>4. 단전·단수 조치의 의미 (<a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=105s">01:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=UOFjViPJKXI&amp;t=137s">02:17</a>)</h3>
+<ul>
+<li>단전·단수는 언론 기관을 통제해 계엄의 위헌·위법성이 외부에 드러나지 않게 하려는 조치였습니다.</li>
+<li>그렇게 계엄을 정당하게 보이게 함으로써 계엄에 따른 폭동 행위가 지속될 수 있게 하는 것이었다고 판단했습니다.</li>
+</ul>
+</article></details><!--28747f32df78ffe63fcb45913d5619f4211907ef--><details id="WIj6dYGH2tc"><summary><span class="title">[MBC 탐사기획 스트레이트 365회] 방송사에서 크루즈까지‥어느 경영학자의 &#x27;대학 왕국&#x27; | 스트레이트 365회 (26.12.13)</span><span class="core">MBC 「스트레이트」는 서울과학종합대학원대학교(어시스트)에서 뚜렷한 권한 규정이 없는 발전자문위원장 조동성 씨가 이사회를 가족과 지인으로 채우고, 학교 돈을 가족 회사와 방송사 인수, 크루즈 사업에 활용하며, 가족과 관련된 채용과 사택 매입에도 관여했다는 학교 직원들의 의혹을 보도합니다. 조 씨는 의혹이 근거 없으며 거래는 대학에도 이익이었고 해임된 전직 총장 측이 음해하는 것이라고 반박합니다. 교육부는 종합감사에 착수했으며, 보도에 담긴 내용은 아직 감사나 수사로 확정되지 않은 의혹입니다.</span><span class="meta">2026-12-13 · 16분 29초</span><button type="button" class="star" data-star="WIj6dYGH2tc" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>MBC 「스트레이트」는 서울과학종합대학원대학교(어시스트)에서 뚜렷한 권한 규정이 없는 발전자문위원장 조동성 씨가 이사회를 가족과 지인으로 채우고, 학교 돈을 가족 회사와 방송사 인수, 크루즈 사업에 활용하며, 가족과 관련된 채용과 사택 매입에도 관여했다는 학교 직원들의 의혹을 보도합니다. 조 씨는 의혹이 근거 없으며 거래는 대학에도 이익이었고 해임된 전직 총장 측이 음해하는 것이라고 반박합니다. 교육부는 종합감사에 착수했으며, 보도에 담긴 내용은 아직 감사나 수사로 확정되지 않은 의혹입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 조동성 씨와 직원들의 호소문 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=1s">00:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=100s">01:40</a>)</h3>
+<ul>
+<li>도입부에서는 입학 전형이 끝난 뒤 지인을 박사 과정에 추가로 입학시키라고 요구하는 음성이 나옵니다.</li>
+<li>목소리의 주인은 하버드대 박사 출신으로 20대에 서울대 경영대 교수가 되었고 국립 인천대 총장을 지낸 조동성 씨입니다.</li>
+<li>그의 학교 직함은 발전자문위원장인데, 정관과 규정 어디에도 명확한 권한이 적혀 있지 않습니다.</li>
+<li>지난 6월 교직원 62명(전체의 80%)이 조 씨의 전횡이 도를 넘었다는 호소문을 냈고, 학교를 '조동성 왕국'이라고 표현했습니다.</li>
+</ul>
+<h3>2. 경인방송 인수 자금 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=102s">01:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=219s">03:39</a>)</h3>
+<ul>
+<li>조 씨는 2021년 8월 45억 원으로 주식을 사들여 경인방송 회장이 되었습니다.</li>
+<li>방송통신위원회에 신고한 자금은 가족 회사의 부동산 매각 대금과 예금이었습니다.</li>
+<li>2020년 9월 가족 회사 빌딩을 약 45억 원에 사들인 곳이 대학이었고, 다른 가족 회사의 오피스텔 다섯 개실에 전세로 들어온 곳도 대학이었다고 보도합니다.</li>
+<li>당시 연간 등록금 수입이 약 120억 원이었으므로, 빌딩 매입액은 그 3분의 1이 넘는 규모였습니다.</li>
+</ul>
+<h3>3. 빌딩 가격 결정과 전세 거래 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=223s">03:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=323s">05:23</a>)</h3>
+<ul>
+<li>입수한 대화방 내역에 따르면 2020년 7월 조 씨는 직원에게 빌딩 매각을 지시하고, 학교 교비로 넘기자며 가격을 내부적으로 45억 원으로 정했습니다.</li>
+<li>학교가 받은 감정 평가액은 43억 원대였는데, 이후 조사 기간과 작성 일자는 그대로인 채 금액만 약 2억 원 올랐고 학교는 45억 2천만 원에 샀습니다.</li>
+<li>조 씨 아들이 경인방송 잔금 납부를 위해 전세금 입금이 중요하다고 하자 조 씨가 승인했고 실제 전세 거래로 이어졌습니다.</li>
+<li>직원은 당시 교사(校舍) 기준을 충족하고 있어 그 건물을 살 필요가 없었다고 말합니다.</li>
+</ul>
+<h3>4. 학교 설립 구조와 이사회 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=325s">05:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=430s">07:10</a>)</h3>
+<ul>
+<li>2004년 문을 연 이 학교의 설립 자금은 조 씨가 1993년 세우고 지금도 이사장인 산업정책연구원이 전액 냈습니다.</li>
+<li>대화 내역에 따르면 조 씨는 2020년 6월 아들의 이사 취임을 검토하라고 하면서 기존 이사를 감사로 옮기고 비밀에 부치라고 지시했고, 아들은 그해 11월 이사가 되었습니다.</li>
+<li>2023년에는 막내며느리를 일반 이사, 부총장 매형을 교육이사로 지정했습니다.</li>
+<li>직원들은 현직 이사 10명 중 9명이 조 씨의 가족과 지인이며, 조 씨가 지목하면 반대 없이 선임되었다고 주장합니다.</li>
+</ul>
+<h3>5. 개방이사 선임 의혹 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=433s">07:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=461s">07:41</a>)</h3>
+<ul>
+<li>사립학교법은 개방이사를 추천위원회를 거쳐 뽑도록 정하고 있습니다.</li>
+<li>직원들은 개방이사도 대부분 조 씨가 지목한 인물이라고 주장합니다.</li>
+<li>방송에 나온 인터뷰에서는 추천위원회를 열지 않았다면 선임이 무효이고 업무방해나 문서 위조 문제가 될 수 있다는 의견이 제시됩니다.</li>
+</ul>
+<h3>6. 사위의 교수 채용 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=463s">07:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=518s">08:38</a>)</h3>
+<ul>
+<li>2024년 12월 교수 채용 최종 후보 세 명 가운데 조 씨의 사위가 있었습니다.</li>
+<li>조 씨는 최종 면접 직전 심사위원인 총장단을 만나 엄지를 치켜세웠습니다.</li>
+<li>그보다 앞선 강의 면접도 화상으로 지켜보았고, 사위 차례에는 대화명을 바꾸었다고 보도합니다.</li>
+<li>직원은 사위라는 사실을 알았기 때문에 평가에 영향을 주었을 것 같다고 말합니다.</li>
+</ul>
+<h3>7. 주식 기부와 사택 매입 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=521s">08:41</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=591s">09:51</a>)</h3>
+<ul>
+<li>조 씨는 사위의 합격 뒤 40억 원대 비상장 주식을 사택 구입용이라는 조건을 달아 대학에 기부했습니다.</li>
+<li>올해 3월 대학은 조 씨 자택에서 약 1km 떨어진 이촌동의 60평대 빌라를 27억 원에 샀습니다.</li>
+<li>직접 사지 않고 기부한 것은 세금 회피가 아니냐는 의혹이 제기되며, 방송에서는 약 4억 6천만 원을 절감할 수 있다고 설명합니다.</li>
+<li>조 씨 가족이 매물을 직접 알아보고 가구와 가전, 관리비, 리모델링까지 챙겼으며, 이사회는 8분 만에 만장일치로 안건을 통과시켰습니다.</li>
+</ul>
+<h3>8. 빈 사택과 사위의 해명 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=603s">10:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=665s">11:05</a>)</h3>
+<ul>
+<li>직원들은 딸 부부가 입주할 것으로 예상했으나 지난 6월 입주를 신청하지 않겠다고 밝혔고, 직원들은 호소문 때문이라고 주장합니다.</li>
+<li>사위는 줌 면접에 누가 들어와 있었는지 모르며, 사택에 들어갈 생각도 없었다고 말합니다.</li>
+</ul>
+<h3>9. 크루즈 사업과 학교 자금 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=670s">11:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=750s">12:30</a>)</h3>
+<ul>
+<li>조 씨는 2022년 크루즈선 구매를 위한 자금 증명에 학교 교비 계좌 잔고를 쓰려 했으나 총장의 반대로 무산되었습니다.</li>
+<li>대신 자신이 사주인 경인방송의 잔고 증명을 보냈다고 조 씨 본인이 말합니다.</li>
+<li>2023년 3월 크루즈 법인을 세웠고, 대학이 조 씨 가족 회사 빌딩의 지분 일부를 약 53억 원에 사들인 돈이 출자금으로 쓰였다고 보도합니다.</li>
+</ul>
+<h3>10. 직원 채용을 이용한 급여 지급 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=753s">12:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=784s">13:04</a>)</h3>
+<ul>
+<li>직원들은 조 씨의 아들과 조 씨 개인 회사 직원을 대학 구성원으로 채용해 학교에서 월급을 받게 했다고 증언합니다.</li>
+<li>이들이 실제로는 조 씨의 다른 회사와 법인 일을 전담했다고 합니다.</li>
+<li>방송 인터뷰에서는 지위를 이용한 지시였다면 업무상 배임이 되며 수사 기관의 의지에 달려 있다고 말합니다.</li>
+</ul>
+<h3>11. 조 씨의 반박 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=787s">13:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=902s">15:02</a>)</h3>
+<ul>
+<li>조 씨는 권한 없이 학교를 운영한다는 주장이 근거 없다고 말합니다.</li>
+<li>사위 채용은 완벽하게 공정했고, 사택은 절세 목적이었지만 직접 살게 하려 했다고 해명합니다.</li>
+<li>출근 기록이 없는 아들의 급여는 학교 밖에서 일했기 때문이고, 부동산 거래는 학교에 필요했고 이익이었으며, 학교에 기증한 자산의 가치도 오르고 있다고 말합니다.</li>
+<li>이사는 추천만 했고 결정은 이사회가 했다고 주장합니다.</li>
+<li>의혹은 성과급 부당 수령 혐의로 해임된 전 총장과 간부들의 음해이며, 소수가 다수를 선동한다고 말합니다.</li>
+</ul>
+<h3>12. 국정감사와 교육부 감사 (<a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=905s">15:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=WIj6dYGH2tc&amp;t=976s">16:16</a>)</h3>
+<ul>
+<li>직원들은 소수 의견이 아니라 다수의 집단 행동이라고 반박합니다.</li>
+<li>문제 제기는 지난 10월 국회 국정감사로 이어졌고, 직원들은 거리로 나섰습니다.</li>
+<li>교육부는 지난 7일부터 종합감사를 시작했습니다.</li>
+<li>직원들은 이번이 바로잡을 마지막 기회라고 말합니다.</li>
+</ul>
+</article></details><!--1f1dcb73a701550815bbf1e33f888b23d7a5e2ee--><details id="6ZUyG1bBdp0"><summary><span class="title">남미 4개국·EU도 임박.. 기술 강국 한국의 역주행 [뉴스.zip/MBC뉴스]</span><span class="core">유럽연합과 중국, 일본, 대만 등 주요국이 자율주행 규제를 완화하며 테슬라 FSD 도입에 속도를 내는 사이, 한국은 특례 승인이 지연되고 실증 평가에서도 고전하며 기술·제도 격차가 벌어지고 있습니다. 볼보·폭스바겐·포드·현대차 등 기존 완성차 업체들이 소프트웨어 중심 차량(SDV) 전환 과정에서 외부 의존과 파편화, 레거시 조직 문화라는 '역량의 함정'에 갇혀 막대한 손실과 출시 지연을 겪는 동안, 테슬라는 소프트웨어부터 반도체 설계·제조('테라랩')까지 아우르는 수직 통합과 기가 캐스팅·사이버캡 등 제조 혁신으로 격차를 넓히고 있습니다. 특히 최근 공개된 FSD 버전 15의 '리얼리티 뷰'와 주행 성능은 국내 완성차 업계 내부에서도 10년 이상의 기술 격차를 우려할 만큼 큰 충격을 주고 있습니다.</span><span class="meta">2026-12-13 · 13분 8초</span><button type="button" class="star" data-star="6ZUyG1bBdp0" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>유럽연합과 중국, 일본, 대만 등 주요국이 자율주행 규제를 완화하며 테슬라 FSD 도입에 속도를 내는 사이, 한국은 특례 승인이 지연되고 실증 평가에서도 고전하며 기술·제도 격차가 벌어지고 있습니다. 볼보·폭스바겐·포드·현대차 등 기존 완성차 업체들이 소프트웨어 중심 차량(SDV) 전환 과정에서 외부 의존과 파편화, 레거시 조직 문화라는 '역량의 함정'에 갇혀 막대한 손실과 출시 지연을 겪는 동안, 테슬라는 소프트웨어부터 반도체 설계·제조('테라랩')까지 아우르는 수직 통합과 기가 캐스팅·사이버캡 등 제조 혁신으로 격차를 넓히고 있습니다. 특히 최근 공개된 FSD 버전 15의 '리얼리티 뷰'와 주행 성능은 국내 완성차 업계 내부에서도 10년 이상의 기술 격차를 우려할 만큼 큰 충격을 주고 있습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 유럽·아시아로 확산되는 테슬라 FSD 도입과 한국의 규제 지연 (<a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=234s">03:54</a>)</h3>
+<ul>
+<li>유럽연합 27개국 중 네덜란드, 덴마크, 벨기에, 이탈리아 등 12개국이 이미 테슬라 FSD를 도입한 가운데, 자동차 강국 프랑스와 독일마저 자국 산업 보호보다 경쟁을 통한 신기술 도입 가속화를 택하며 오는 15일 EU 전체 승인(TAD, 테슬라 어시스티드 드라이빙) 표결에서 찬성 쪽으로 기울었습니다.</li>
+<li>테슬라는 유럽 누적 주행 2억 2,600만 km 데이터를 근거로 인간 운전 대비 사고율이 3분의 1 수준으로 낮고, 자동 긴급 제동은 13.3배, 급가속과 급제동은 각각 9.2배, 8.8배 줄었다고 발표했습니다.</li>
+<li>아시아에서도 중국이 4일부터 핸즈온 조건의 현지화 FSD 배포를 시작해 가드레일 없는 산길 주행 영상이 화제를 모았고, 일본은 규제 개혁 회의를 열었으며, 대만은 도로 주행 시험 기술 심의를 통과해 정부 허가를 앞두고 있습니다.</li>
+<li>반면 한국은 지난 10월 기술 특례를 신청한 테슬라 코리아가 자료 보완을 요구받아 유럽 당국에 냈던 200쪽 분량 보고서를 한국교통안전공단에 추가 제출한 상태이며, 정부가 국비 610억 원을 투입해 전남 광주 통합 특례시에서 시작한 자율주행 실증 사업에서도 현대차가 최근 주행 평가 일부 항목을 통과하지 못해 임시 운행 허가를 받지 못한 것으로 알려졌습니다.</li>
+</ul>
+<h3>2. 기존 완성차 업계의 SDV 실패와 테슬라의 수직 통합·제조 혁신 (<a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=235s">03:55</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=519s">08:39</a>)</h3>
+<ul>
+<li>내년 창립 100주년을 앞둔 볼보는 최초의 SDV 모델 EX90의 소프트웨어 난조 속에 올해 3분기 4,800억 원의 손실을 냈습니다. 폭스바겐은 7조 원 이상을 투자해 리비안과 합작사를 세웠으나 리비안이 소스 코드 접근을 통제해 신차 출시가 줄줄이 연기되며 9월까지 약 4조 원의 순손실을 기록했고, 포드 역시 150개 부품과 제어 장치를 하청업체에 맡겼다가 소프트웨어가 제각각 파편화되어 부품사의 허가 없이는 제어 수정조차 못 하는 처지에 놓였습니다.</li>
+<li>반대로 테슬라는 소프트웨어, 배터리 팩, 모터, 자율주행 반도체까지 직접 설계하는 수직 통합 전략을 구축해 2021년 차량용 반도체 대란 때도 대체 칩에 맞춰 소프트웨어를 즉각 재작성하며 생산을 이어 갔습니다. 전 테슬라 엔지니어 맹성준 씨는 AI 시대가 열리면서 수직 통합의 속도와 파급력이 한층 더 커질 것이라고 분석했습니다.</li>
+<li>제조 공정 역시 차체 하부를 통째로 찍어내는 기가 캐스팅과 함께, 도장 공정을 없애고 색을 입힌 플라스틱 패널을 레고처럼 조립해 5초당 1대 생산을 목표로 하는 무인 로보택시 '사이버캡'(예상 가격 3만 달러 미만, 마일당 30~40센트)을 통해 생산 단가를 극단적으로 낮추고 있습니다.</li>
+</ul>
+<h3>3. 현대차의 '역량의 함정'과 테슬라의 자체 반도체 시설 도전 (<a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=520s">08:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=663s">11:03</a>)</h3>
+<ul>
+<li>세계 3위 수준의 제조 역량을 갖춘 현대차도 네이버 CTO 출신 송창현 사장이 세운 포티투닷을 인수해 6년간 2조 원 넘게 투자했으나 성과를 거두지 못했고, 송 사장은 테크 스타트업과 레거시 산업 조직 간의 잦은 충돌을 토로하며 물러났습니다.</li>
+<li>리포트는 과거의 성공 공식에 매달리다 변화에 실패한 코닥·노키아의 사례처럼 '역량의 함정'에 빠질 위험을 경고합니다. 현대차그룹 미래경영연구센터 박형근 실장 역시 기존 공급망을 전면 해체할 수는 없더라도 완성차 조립에만 머물지 않고 부품·소재와 소프트웨어 연구개발을 더 깊이 파고들어야 한다고 강조했습니다.</li>
+<li>테슬라는 TSMC나 삼성전자에만 위탁하지 않고 직접 반도체를 생산하는 초대형 시설 '테라랩' 구축까지 선언해, AI가 주도하는 칩 설계 시대와 결합해 기존 제조 분업 질서 전체를 흔들고 있습니다.</li>
+</ul>
+<h3>4. FSD 버전 15 공개와 국내 자동차 업계 내부의 위기감 (<a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=664s">11:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=6ZUyG1bBdp0&amp;t=775s">12:55</a>)</h3>
+<ul>
+<li>지난 21일 출시된 테슬라 FSD 버전 15는 차량 주변을 상공에서 내려다보듯 사실적으로 구현하는 '리얼리티 뷰' 기능과 크게 향상된 도로 환경 인식 및 장애물 회피 성능을 공개하며 주목받았습니다.</li>
+<li>이에 직장인 익명 커뮤니티 블라인드에서는 현대차 직원들이 &quot;GTA 게임 화면 같다&quot;, &quot;기술력 격차가 10년 이상 난다&quot;, &quot;진짜 큰일이 난 느낌이다&quot;라며 충격을 드러냈고, 임직원 할인 대신 테슬라 구매를 추천하는 자조 섞인 글까지 올라왔습니다.</li>
+<li>한편 정부가 현대차를 보호하려 FSD 도입을 막는다는 일각의 비판에 대해, 일부 직원은 이미 테슬라 판매량이 많아 FSD 도입이 현대차에 줄 타격은 크지 않을 것이라며, 미숙한 상태에서 사고가 발생했을 때 책임 추궁에 직면할 국토부가 안전성 보완 자료를 요구하며 보수적으로 접근하는 것이라고 반박했습니다.</li>
+</ul>
+</article></details><!--c9ac514bb00602e466c8702d60cd74bb466cc762--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

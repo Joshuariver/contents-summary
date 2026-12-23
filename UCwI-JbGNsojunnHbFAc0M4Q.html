@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCwI-JbGNsojunnHbFAc0M4Q"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">ARTE</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="IcQKrSWu9Ok"><summary><span class="title">Est-il vrai que la lumière artificielle est un progrès ? | ARTE</span><span class="core">인공 조명은 인류에게 지식, 안전, 자유, 근대성이라는 약속을 가져다주었지만, 조명의 확대는 언제나 권력과 통제, 생태계 교란, 그리고 에너지 불평등이라는 그림자를 함께 동반해 왔습니다. 파리의 공공 가로등 설치와 계몽주의, 가스등과 에디슨의 전력망, 청색 LED의 등장으로 이어진 빛의 역사는 기술 효율이 높아질수록 소비가 오히려 증가하는 '반등 효과'를 낳으며 밤의 어둠을 지워 왔습니다. 오늘날 야간 생태계와 인간의 생체 시계가 과도한 인공 빛으로 위협받고, 전력 생산의 이익과 공해 비용이 지역과 국가 사이에 불공평하게 배분되는 현실 속에서, 이 영상은 진정한 진보란 어둠을 무조건 몰아내는 것이 아니라 누가 혜택을 누리고 누가 대가를 치르는지 살피며 빛과 어둠의 조화를 분별하는 데 있다고 말합니다.</span><span class="meta">2026-12-13 · 22분 45초</span><button type="button" class="star" data-star="IcQKrSWu9Ok" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>인공 조명은 인류에게 지식, 안전, 자유, 근대성이라는 약속을 가져다주었지만, 조명의 확대는 언제나 권력과 통제, 생태계 교란, 그리고 에너지 불평등이라는 그림자를 함께 동반해 왔습니다. 파리의 공공 가로등 설치와 계몽주의, 가스등과 에디슨의 전력망, 청색 LED의 등장으로 이어진 빛의 역사는 기술 효율이 높아질수록 소비가 오히려 증가하는 '반등 효과'를 낳으며 밤의 어둠을 지워 왔습니다. 오늘날 야간 생태계와 인간의 생체 시계가 과도한 인공 빛으로 위협받고, 전력 생산의 이익과 공해 비용이 지역과 국가 사이에 불공평하게 배분되는 현실 속에서, 이 영상은 진정한 진보란 어둠을 무조건 몰아내는 것이 아니라 누가 혜택을 누리고 누가 대가를 치르는지 살피며 빛과 어둠의 조화를 분별하는 데 있다고 말합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 불꽃의 시대에서 절대 권력의 상징이 된 빛 (<a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=1s">00:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=246s">04:06</a>)</h3>
+<ul>
+<li>오늘날 인공 조명은 문명과 성장, 안전, 지식의 당연한 상징으로 여겨지지만, 영상은 빛이 많을수록 무조건 좋은 것인지 질문을 던지며 시작합니다.</li>
+<li>약 100만 년 전 자연의 불을 이용하고 최소 40만 년 전부터 직접 불을 피우기 시작한 인류는 횃불과 기름 램프, 양초로 도구를 발전시켰으나 연료를 태워 빛을 내는 기본 원리는 수천 년간 동일했습니다. 역사가 크레이그 코스롭스키(Craig Koslovsky)에 따르면 인공 빛은 낮을 연장해 중부 유럽 농촌의 야간 공동 작업 모임처럼 사람들이 모여 일하고 교류하게 만드는 핵심적 사회적 역할을 담당했습니다.</li>
+<li>당시 가정에서는 냄새와 그을음이 심한 수지 양초조차 사치였고 값비싼 밀랍 초는 소수 엘리트의 몫이었습니다. 스스로를 '태양왕'이라 부른 루이 14세는 베르사유 궁전에서 분수와 화려한 불꽃놀이를 펼쳐 빛을 절대 권력의 상징으로 과시했으나, 그 빛이 돋보이기 위해서는 밤의 어둠이라는 대비가 반드시 필요했습니다.</li>
+</ul>
+<h3>2. 도시 공공 조명의 확산과 '밤의 식민화' (<a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=246s">04:06</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=412s">06:52</a>)</h3>
+<ul>
+<li>1667년 파리에서 왕명으로 대규모 공공 가로등이 체계적으로 설치되자, 파리 경찰총감이 내세운 '명확함, 밝음, 안전'이라는 구호를 따라 유럽의 여러 도시가 경쟁적으로 야간 조명을 도입했습니다.</li>
+<li>중세와 16세기 유럽에서는 밤에 거리를 돌아다니면 신분을 막론하고 야간 부랑죄로 처벌받았으나, 실제로는 도제와 하인, 선술집 단골 등 젊은이와 종속 계층이 어둠을 이용해 감시를 피해 모이고 교류하던 공간이었습니다.</li>
+<li>18~19세기에 공공 조명이 확대되자 '가로등 파괴자(briseurs de lanternes)'로 불린 저항 세력이 권력에 맞서 가로등을 휘고 기름을 쏟으며 유리창을 부쉈고, 당국은 경찰을 동원해 가로등을 감시했습니다. 영상은 이 과정을 기존 야간 이용자들을 밀어내고 밤을 상업적으로 통제·활용하려 한 '밤의 식민화'로 규정하며, 이후 극장과 오페라 공연, 식사와 취침 등 일상생활 전체가 밤 시간대로 이동했다고 설명합니다.</li>
+</ul>
+<h3>3. 카페 문화와 계몽주의의 빛, 그리고 식민주의적 이면 (<a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=412s">06:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=577s">09:37</a>)</h3>
+<ul>
+<li>해가 진 뒤에도 문을 연 17~18세기 런던·파리·빈의 카페와 살롱에서는 저렴한 커피 한 잔 값으로 상인과 문인, 장인이 어울려 군주와 교회의 권위에 의문을 제기하는 글을 쓰고 유통했습니다.</li>
+<li>과학자들이 빛의 본질과 속도, 색채를 연구하는 가운데, 자유·진보·평등과 이성을 강조한 지식인들은 '지식의 빛'이라는 비유를 채택해 자신들의 사조를 계몽주의(프랑스어로 '빛'을 뜻하는 Lumières)라 부르며 밤의 미신과 유령을 몰아내려 했습니다.</li>
+<li>그러나 빛이 진보의 상징으로 빛나려면 대비되는 어둠의 시대가 필요했기에, 계몽주의 저술가들은 과거 유럽을 암흑시대로, 유럽 밖의 세계를 어둠에 갇힌 공간으로 묘사했습니다. 영상은 이 빛의 비유가 결과적으로 타 지역 지배를 정당화하는 식민주의의 지적 토대가 되었다며 계몽주의 이성이 지닌 양면성을 짚습니다.</li>
+</ul>
+<h3>4. 가스등에서 에디슨의 전력망, 청색 LED로 이어진 반등 효과 (<a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=577s">09:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=964s">16:04</a>)</h3>
+<ul>
+<li>1806년 맨체스터 면방적 공장에 처음 설치된 가스 조명은 양초나 향유고래 기름보다 훨씬 밝고 장기적으로 저렴해 도시 전역으로 퍼지며 향유고래를 멸종 위기에서 구했습니다. 반면 가스 누출 사고와 유럽 극장가에서 발생한 수백 건의 치명적 화재는 더 안전한 대안을 요구하는 계기가 되었고, 역사가 데이비드 나이(David Nye)는 이 화재들이 새로운 발명을 재촉했다고 분석합니다.</li>
+<li>1800년 무렵 전지 발명 이후 여러 나라에서 전구 개발 경쟁이 벌어졌으며, 토마스 에디슨은 1879년 장시간 작동하는 백열전구 구현에 성공한 데 이어 가스 배관 사업 모델을 연구해 전구·발전기·배전망을 하나의 시스템으로 구축했습니다. 1881년 파리 국제 전기 박람회에서 27톤짜리 점보 발전기로 1,200개의 전구를 동시에 켜 대중을 사로잡았고, 1882년부터 기존 가스관을 따라 전선을 깔아 가정에 전기를 보급했습니다.</li>
+<li>전기 조명은 주거 환경, 건축, 노동 시간, 영화·무도회장 같은 야간 문화를 근본적으로 바꿨으나 곧 평범한 일상이 되었습니다. 학술서 『엄마를 위한 더 많은 일』이 보여 주듯 기술이 효율화되면 오히려 처리해야 할 일감이 늘어나는 '반등 효과(effet rebond)'가 작동했고, 훗날 청색 LED 발명으로 저렴하고 열이 없는 백색 조명이 가능해지면서 인류의 인공 빛 사용량은 다시 폭발적으로 증가했습니다.</li>
+</ul>
+<h3>5. 마푸체족의 세계관과 야간 조명이 초래하는 생태·인체 교란 (<a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=964s">16:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=1202s">20:02</a>)</h3>
+<ul>
+<li>칠레 산티아고 도심에 있는 마푸체(Mapuche)족의 전통 가옥 '루카(ruka)'에서 활동하는 재생에너지 엔지니어 콘스탄사 사아베드라는, 국가가 루카에 빛이 적은 것을 낙후의 징표로 여겨 협의 없이 많은 전등을 달아 준 사례를 들며 무엇이 진정한 진보인지 문제를 제기합니다.</li>
+<li>마푸체족의 우주관에서 낮이 인간의 활동 시간이라면 밤은 휴식과 성찰, 별과 달을 관측해 농사와 방향을 가늠하는 시간이며 다른 생명체와 생태계가 번성하는 고유한 공간입니다.</li>
+<li>이러한 원주민의 시선은 인공 야간 조명이 기후변화나 서식지 파괴만큼 생태계에 큰 타격을 준다는 서구 과학자들의 연구와 일치합니다. 과도한 빛은 곤충의 수분 활동을 방해하고 바다거북과 철새의 이동 경로를 교란하며 산란·개화 시기와 먹이사슬을 무너뜨립니다. 인간 또한 빛에 민감한 뇌의 생체 시계가 교란되어 수면과 호르몬 조절에 이상을 겪으며, 칠레 아타카마 사막의 대형 천문대들도 원주민의 전통 지식을 보존하고 협력하고 있습니다.</li>
+</ul>
+<h3>6. 에너지 불평등과 '희생 구역', 진보가 남기는 물음 (<a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=1202s">20:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IcQKrSWu9Ok&amp;t=1335s">22:15</a>)</h3>
+<ul>
+<li>사아베드라가 외딴 마을에서 태양광 패널 보급 효과를 연구하며 확인했듯이, 적절한 조명은 아이들이 밤에도 안전하게 숙제하고 어머니들이 양초 화재 걱정 없이 집안일을 하게 해 불평등을 완화하는 역할을 합니다.</li>
+<li>그러나 칠레에서는 통계상 전력 보급률이 거의 100%에 달함에도 비싼 요금 탓에 국민 약 5명 중 1명이 에너지 빈곤 상태에 놓여 있습니다. 더 나아가 영국·프랑스·독일 자본의 다국적 에너지 기업이 이익을 가져가는 동안 칠레 내 '희생 구역(zones de sacrifice)' 주민들이 산업 공해와 부정적 결과를 고스란히 떠안는 식민주의적 구조가 지속되고 있습니다.</li>
+<li>영상은 인공 조명이 약속했던 자유와 근대성의 성취를 인정하면서도, 모든 진보는 누가 혜택을 누리고 누가 비용을 부담하는지 물어야 한다고 강조합니다. 결국 앞으로 나아가고 이해한다는 것은 어둠을 완전히 지워 버리는 일이 아니라, 빛과 어둠의 대비 속에서 그림자의 섬세한 결을 읽어 내는 일이라는 메시지로 끝을 맺습니다.</li>
+</ul>
+</article></details><!--baf8ae32d00467ff2a559f43d11a112a17fef44d--><details id="9WekS_hATGY"><summary><span class="title">Le caviar, l&#x27;or noir de l&#x27;Italie | GEO Reportage | ARTE</span><span class="core">이탈리아 북부 포강 유역은 한때 산업 오염과 남획, 댐 건설로 토종 철갑상어가 멸종 위기에 몰렸으나, 양식업자와 미슐랭 셰프, 생물학자, 환경 운동가들의 노력을 통해 세계 2위의 캐비아 생산지로 부활하는 동시에 야생 생태계 복원을 이어 가고 있습니다. 지오바니니 가문은 성숙까지 10~20년이 걸리는 토종 철갑상어를 자연에 가까운 환경에서 길러 최고급 '말로솔' 캐비아를 생산하는 한편, 수정란과 치어를 포강 지류에 기증하며 자연에서 얻은 만큼 되돌려 주는 순환을 실천하고 있습니다. 1450년과 16세기의 역사적 조리법부터 이솔라 세라피니 댐의 대형 어도 건설까지 다룬 이 다큐멘터리는, 이탈리아 캐비아가 단순한 사치 식재료를 넘어 지역의 역사와 생태적 책임이 어우러진 문화유산임을 보여 줍니다.</span><span class="meta">2026-12-12 · 52분 37초</span><button type="button" class="star" data-star="9WekS_hATGY" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>이탈리아 북부 포강 유역은 한때 산업 오염과 남획, 댐 건설로 토종 철갑상어가 멸종 위기에 몰렸으나, 양식업자와 미슐랭 셰프, 생물학자, 환경 운동가들의 노력을 통해 세계 2위의 캐비아 생산지로 부활하는 동시에 야생 생태계 복원을 이어 가고 있습니다. 지오바니니 가문은 성숙까지 10~20년이 걸리는 토종 철갑상어를 자연에 가까운 환경에서 길러 최고급 '말로솔' 캐비아를 생산하는 한편, 수정란과 치어를 포강 지류에 기증하며 자연에서 얻은 만큼 되돌려 주는 순환을 실천하고 있습니다. 1450년과 16세기의 역사적 조리법부터 이솔라 세라피니 댐의 대형 어도 건설까지 다룬 이 다큐멘터리는, 이탈리아 캐비아가 단순한 사치 식재료를 넘어 지역의 역사와 생태적 책임이 어우러진 문화유산임을 보여 줍니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 이탈리아 캐비아 산업과 지오바니니 양식장 개요 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1s">00:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=228s">03:48</a>)</h3>
+<ul>
+<li>철갑상어가 보호종으로 지정된 이후 양식이 확대되면서, 이탈리아는 중국에 이어 세계 2위의 캐비아 생산국으로 자리 잡았습니다. 포강 유역 주민들에게 토종 철갑상어와 이탈리아산 캐비아의 부활은 큰 자부심입니다.</li>
+<li>밀라노 서쪽 약 30km 지점의 카솔노보(Cassolnovo)에 자리한 존(John)과 세르조(Sergio) 지오바니니 형제의 양식장은 35헥타르 부지에 약 30만 마리의 철갑상어를 연령, 성별, 품종(아드리아 철갑상어, 다뉴브 철갑상어, 세브루가)별로 나누어 기르고 있습니다.</li>
+<li>1980년대부터 이탈리아 캐비아 양식을 개척한 아버지 자친토(Giacinto)가 치어 관리를 맡고 있으며, 암컷은 성적으로 성숙해 알을 품기까지 품종에 따라 평균 10~20년이 걸리고 체중의 최대 30%까지 알이 차오릅니다. 양식장에서는 암컷의 행동과 얇아진 복부 피부를 살펴 15~20년 만에 알을 수확할 시점을 가늠합니다.</li>
+</ul>
+<h3>2. 연 1회 인공 수정과 부화 수조 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=228s">03:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=522s">08:42</a>)</h3>
+<ul>
+<li>형제는 1년에 단 한 번뿐인 인공 수정 작업을 진행합니다. 모든 개체는 전자칩(마이크로칩)으로 관리되며, 수의사가 암컷마다 최적의 수컷 짝을 지정해 줍니다.</li>
+<li>암컷을 물 밖으로 꺼내 알을 짜내는 과정은 물고기에게 큰 부담을 주기 때문에 작업자들은 행동을 세심히 살피며 조심스럽게 다룹니다. 세르조가 수컷의 정액이 섞인 물을 알에 붓고 부드럽게 섞어 한 번에 1만 개 이상의 알을 수정시킵니다.</li>
+<li>수정된 알은 유생으로 부화할 때까지 약 일주일간 물이 순환하는 수조에서 관리되며, 40년 경력의 아버지 자친토가 수조당 적정 밀도를 가늠합니다. 양식장 물은 천연 샘물과 포강의 지류인 테신(Tessin)강에서 끌어오며, 6~16년 된 암컷 전용 야외 수조는 계절의 기온 변화까지 반영해 자연 하천과 유사한 환경을 유지합니다.</li>
+</ul>
+<h3>3. 밀라노 셰프 엔리코 바르톨리니와 1450년 캐비아 조리법 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=522s">08:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=828s">13:48</a>)</h3>
+<ul>
+<li>존은 미슐랭 별 네 개를 보유한 스타 셰프 엔리코 바르톨리니(밀라노 무덱 레스토랑 2스타 포함)를 찾아가 시즌 첫 아드리아 철갑상어 알을 전달하고, 1450년에 기록된 이탈리아 전통 캐비아 조리법을 재현합니다.</li>
+<li>생애 처음으로 철갑상어 복부를 직접 갈라 알집을 꺼낸 바르톨리니는 약 10kg 남짓한 물고기에서 2.5~2.8kg에 달하는 선명한 캐비아 그레이 색상의 알을 확인합니다. 흙내 없이 은은한 개암(헤이즐넛) 향과 단맛이 남는 알을 주방 직원들과 함께 맛봅니다.</li>
+<li>이어 알집을 썰어 체로 걸러 알을 분리한 뒤, 정제된 요오드 소금을 그람 단위로 정확히 계량해 버무려 캐비아를 완성합니다. 소금을 넣자 생밤과 햇개암 같은 풍미가 한층 살아나며, 바르톨리니는 숙성을 거치면 소금기와 아로마가 더욱 깊어진다고 설명합니다.</li>
+</ul>
+<h3>4. 포강의 역사와 델타 어부 나탈레 만토반의 증언 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=828s">13:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1111s">18:31</a>)</h3>
+<ul>
+<li>이탈리아에서 철갑상어와 캐비아는 15세기 말 교황의 요리사 바르톨로메오 스카피의 요리서 『오페라(Opera)』에 수록되고 롬바르디아 화가 빈첸초 캄피의 그림에 등장할 만큼 오랜 미식·예술 역사를 지니고 있습니다. 과거 포강에서는 몸길이 3m, 무게 800kg에 이르는 대형 철갑상어도 잡혔습니다.</li>
+<li>알프스에서 발원해 아드리아해까지 652km를 흐르는 포강은 바다에서 자란 철갑상어가 산란을 위해 거슬러 오르는 회유 하천입니다.</li>
+<li>포강 삼각주 습지 마을에서 3대째 40년간 어업으로 살아온 어부 나탈레 만토반은 1950~60년대 산업 폐수 오염으로 철갑상어가 사라질 뻔한 역사를 회상합니다. 오늘날 어부들은 주로 숭어나 농어류(산드르)를 잡으며, 날카로운 등뼈 돌기(인판) 때문에 위험하지만 철갑상어를 끌어올리던 순간의 가슴 벅찬 기억을 전합니다(평생 단 두 마리만 잡아 보았다고 말합니다).</li>
+</ul>
+<h3>5. 페라라 대학 마티아 란조니 교수의 연구와 복원 사업 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1111s">18:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1411s">23:31</a>)</h3>
+<ul>
+<li>삼각주에서 약 70km 거리에 있는 유네스코 세계유산 도시 페라라는 르네상스 시대 에스테 가문이 번성시킨 철갑상어 어업의 역사적 중심지입니다.</li>
+<li>페라라 대학의 생물학자 마티아 란조니 교수는 과거 포강에 살던 3종의 철갑상어 중 아드리아 철갑상어(<em>Acipenser naccarii</em>)가 북부 아드리아해와 유입 하천에만 서식하는 고유종임을 강조합니다. 연구실에서는 포획된 어린 개체 '주니어'를 최대 두 달간 보호 관찰하며 순수 고유종인지 교잡종인지 유전자 분석을 진행한 뒤 방류합니다.</li>
+<li>2억 5,000만 년 전 공룡 시대 이전부터 살아남은 철갑상어는 포강 먹이사슬 피라미드의 최상위 포식자로, 이 종이 사라지면 생태계 전체의 균형이 무너집니다. 이를 막기 위해 2012년 시작된 유럽 프로젝트 'LIFE CON FLU PO'는 전자칩을 심은 2~4년생 철갑상어 4,300마리 이상을 방류했으며, 페라라의 음향 수신기 관측 결과 약 절반이 생존한 것으로 추정됩니다.</li>
+</ul>
+<h3>6. 크리스티나 마레시 셰프의 전통 '구운 캐비아'와 시식 비교 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1411s">23:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1847s">30:47</a>)</h3>
+<ul>
+<li>페라라에서 약 30km 떨어진 작은 미식 식당의 크리스티나 마레시 셰프는 세계에서 유일하게 캐비아를 구워 만드는 향토 요리 '페라라식 캐비아(caviale alla ferrarese)'를 잇고 있습니다. 16세기 요리사 크리스토포로의 문헌에 따라 알이 톡 터질 정도로 적당한 온도의 오븐에서 구워 내는 방식입니다.</li>
+<li>이 요리는 1930~60년대 페라라의 작은 유대인 식료품점에서 인기를 끌었으나 철갑상어 어획 감소로 1972년 가게가 문을 닫으면서 잊힐 뻔했습니다. 다행히 페라라 출신 공증인이 뉴욕 유대인 사회에서 조리법을 되찾아 자신의 전속 요리사에게 전했고, 그 제자였던 마레시 셰프가 맥을 이었습니다.</li>
+<li>오븐을 끄는 찰나의 타이밍이 핵심인 구운 캐비아와 생캐비아를 전문 생산자와 함께 비교 시식한 결과, 생캐비아는 한 알 한 알의 탱글한 식감이 살아 있는 반면 구운 캐비아는 알이 버터처럼 입안에서 부드럽고 균일하게 녹아내리며 여운이 길게 남는다는 평가를 받았습니다. 마레시 셰프는 이를 스파게티에 얹은 이탈리아식 요리도 선보입니다.</li>
+</ul>
+<h3>7. 보레토 유역의 불법 전기 어획과 환경 단체의 순찰 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=1847s">30:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2015s">33:35</a>)</h3>
+<ul>
+<li>복원 사업으로 개체가 늘어나면서 페라라 상류의 보레토 구간에는 불법 어획꾼들도 몰려들고 있습니다. 환경 단체 레감비엔테(Legambiente)의 마시모 베키와 파우스토는 강변을 순찰하며 감시합니다.</li>
+<li>일부 밀렵꾼들은 배 두 척을 동원해 배터리와 전선을 물에 담그고 전류를 흘려 반경 10m 안의 물고기를 기절·폐사시킨 뒤 그물로 쓸어 담고 있어, 철갑상어를 비롯한 하천 어종 전체가 큰 피해를 입고 있습니다.</li>
+<li>레감비엔테 활동가들은 경범죄 딱지를 떼거나 불법 어구를 압수할 권한만 있을 뿐 중대한 위법을 처벌할 수 없어 단속에 한계가 큽니다. 마시모는 오염 때문에 사람들이 강을 등졌던 문화적 문제를 지적하며, 철갑상어의 회귀가 지난 20~25년간의 환경 운동이 헛되지 않았음을 증명하는 신호라고 말합니다.</li>
+</ul>
+<h3>8. 이솔라 세라피니 댐 대형 어도와 아드리아 철갑상어의 회귀 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2015s">33:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2159s">35:59</a>)</h3>
+<ul>
+<li>보레토에서 약 100km 상류인 크레모나 남서쪽의 이솔라 세라피니(Isola Serafini) 댐은 1950년대에 물고기 이동 경로를 고려하지 않고 건설되어, 수십 년간 철갑상어가 상류 지류의 자갈 바닥 산란장으로 올라가는 길을 가로막았습니다.</li>
+<li>이를 해결하기 위해 2017년 유럽연합의 공동 자금으로 댐의 높이를 여러 계단으로 나눈 이탈리아 최대 규모의 어도가 완공되었습니다.</li>
+<li>생물학자 안드레아 텔시니가 카메라로 통과 개체를 관찰·집계한 결과 개통 후 2년 동안 25,000마리 이상이 성공적으로 어도를 통과했으며, 2019년 4월에는 수년 만에 처음으로 야생 아드리아 철갑상어가 이 구간을 거슬러 올라가는 모습이 포착되었습니다.</li>
+</ul>
+<h3>9. 자연종 고수 전략과 아그로티카 공장의 멸균 알 채취 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2159s">35:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2485s">41:25</a>)</h3>
+<ul>
+<li>지오바니니 형제는 수익성이 높은 빠른 성장의 교잡종 대신, 위험 부담이 크고 시간이 오래 걸리더라도 전 세계 27종 중 3종의 순수 자연종 철갑상어만을 기르는 원칙을 고수합니다.</li>
+<li>존은 약 17년 자란 50kg급 아드리아 철갑상어 암컷 약 100마리를 선별해, 가족 회사와 협력해 연간 27톤의 캐비아를 생산하는 칼비사노(Calvisano) 소재 아그로티카(Agrotica) 공장으로 이송합니다.</li>
+<li>15년 이상 공들여 키운 암컷을 희생시키는 날이라 기쁨과 슬픔이 교차하는 가운데, 멸균된 작업실에서 배를 열어 약 6.2kg(지름 약 2.6mm의 선명한 검은 알)의 알집을 꺼내고 남은 철갑상어 살은 식육용 필레로 가공합니다. 알이 완전히 성숙해 막에서 떨어지면 염장 과정에서 터져 뭉개지므로 성숙 직전에 채취해야 합니다.</li>
+</ul>
+<h3>10. 전문가의 감별·'말로솔' 염장과 냉장 숙성고 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2485s">41:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2688s">44:48</a>)</h3>
+<ul>
+<li>채취한 알집은 체에 걸러 알을 분리하고 특수 수조에서 씻어 낸 뒤 작은 집게로 남은 막 찌꺼기를 일일이 제거합니다.</li>
+<li>라벨을 붙인 알은 오랜 경력을 지닌 두 명의 전문 감별사 미켈라와 리디아에게 넘겨집니다. 매일 100개 이상의 알집을 맛보는 두 사람은 알의 상태와 풍미를 가려 낸 뒤, 소금 비율을 3% 안팎으로 최소화하는 '말로솔(Malossol)' 방식으로 염장합니다. 이때 '교황의 소금'으로도 불리는 이탈리아산 체르비아 천일염(플뢰르 드 셀)을 사용해 부드럽고 순한 맛을 끌어냅니다.</li>
+<li>염장을 마친 캐비아는 밀폐 용기에 담아 대형 냉장 숙성고에서 6~8개월간 숙성시키며(이 비밀 창고에는 6종 약 25~26톤의 캐비아가 보관됨), 그램 단위로 포장되어 어획 금지로 공급이 부족한 러시아를 비롯한 세계 각지로 수출됩니다.</li>
+</ul>
+<h3>11. 현대 미식으로 이어지는 북부 이탈리아 캐비아 요리 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2688s">44:48</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2765s">46:05</a>)</h3>
+<ul>
+<li>다시 밀라노로 돌아온 엔리코 바르톨리니 셰프는 절인 멸치·굴과 캐비아를 조합한 요리, 그리고 향긋한 허브 위에 올린 왕새우 튀김과 캐비아 요리를 섬세하게 완성합니다.</li>
+<li>바르톨리니는 캐비아가 포강 평원 북부 이탈리아 요리의 오랜 유산이자 요리 전체의 완성도와 감칠맛을 끌어올리는 식재료라며, 고전 식재료를 현대 미식과 접목해 지역의 이야기를 이어 가는 보람을 전합니다.</li>
+</ul>
+<h3>12. 테신 계곡 자연공원의 방류와 지속 가능한 순환 철학 (<a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=2765s">46:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=9WekS_hATGY&amp;t=3085s">51:25</a>)</h3>
+<ul>
+<li>포강을 따라 약 400km를 거슬러 올라온 철갑상어의 최종 산란지인 테신 계곡 자연공원에서는 생물학자 안드레아 카소니가 대규모 복원 프로젝트를 이끌고 있습니다. 카소니는 야생에 남은 희귀한 '작은 공룡' 같은 철갑상어를 길초근(발레리안) 방울로 진정시킨 뒤 몸무게를 재고 전자칩을 삽입해 지난 7년간 800마리를 방류했습니다(치어는 개체 복원용, 성어는 행동·이동 경로 연구용).</li>
+<li>인공 수조에서 자란 어린 물고기가 넓은 강에서 먹이를 찾고 본능을 회복해 살아남는 일은 쉽지 않지만, 존 지오바니니 역시 양식장의 물고기를 공원 프로젝트에 기증하며 복원에 힘을 보탭니다.</li>
+<li>다큐멘터리는 인간의 무분별한 남획으로 전 세계 27종 철갑상어가 멸종 위기에 몰렸던 과거를 되짚으며, 한 손으로 자연에서 얻는 만큼 다른 손으로 반드시 되돌려 주어야 지속 가능한 미래가 열린다는 존의 다짐으로 마무리됩니다.</li>
+</ul>
+</article></details><!--c845f23f53963e8850a32553e44de8105dd3803e--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

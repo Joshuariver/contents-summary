@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC9HNi_aAXBgpI2zhibOAfAA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">어썸코리아 Awesome Korea</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="qZfLwredaM8"><summary><span class="title">“한국은 얼마나 부유한 나라일까?” 전세계 GDP로 알아보는 한국, 유럽의 실제 경제수준 l 국경없는 클래스 EP.62 (최준영 박사 1부)</span><span class="core">최준영 박사와 영국·미국·이탈리아·스페인 출신 출연자들은 GDP 순위와 월급, 월세를 견주며 한국이 수출을 발판으로 빠르게 성장해 세전 월급이 이탈리아·스페인과 비슷한 수준이 됐다고 짚습니다. 다만 GDP는 개인의 몫과 삶의 만족까지 보여 주지는 않으며, 각 나라의 생활 방식은 저마다의 선택이어서 어디가 더 잘 산다고 하나로 답하기는 어렵다고 말합니다.</span><span class="meta">2026-12-23 · 36분 56초</span><button type="button" class="star" data-star="qZfLwredaM8" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>최준영 박사와 영국·미국·이탈리아·스페인 출신 출연자들은 GDP 순위와 월급, 월세를 견주며 한국이 수출을 발판으로 빠르게 성장해 세전 월급이 이탈리아·스페인과 비슷한 수준이 됐다고 짚습니다. 다만 GDP는 개인의 몫과 삶의 만족까지 보여 주지는 않으며, 각 나라의 생활 방식은 저마다의 선택이어서 어디가 더 잘 산다고 하나로 답하기는 어렵다고 말합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. GDP가 말해 주는 것과 말해 주지 않는 것 (<a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=564s">09:24</a>)</h3>
+<ul>
+<li>진행자 피터와 조셉, 파올로, 라라는 선진국으로 여기던 유럽이 살기 어려워졌다는 이야기를 꺼내며, 한국은 유럽과 비교해 얼마나 잘 사는지 묻습니다. 설명은 지구연구원 최준영 박사가 맡습니다.</li>
+<li>예전에는 국민이 어디서 벌든 합산하는 GNP를 많이 썼지만, 지금은 국내에서 생산한 것을 따지는 GDP를 씁니다. GDP는 총량이라 인구가 많을수록 커지기 쉽습니다.</li>
+<li>G7은 1970년대에 만들어졌고 G20은 2008년 금융위기 이후 모였으며, G20이 세계 GDP의 80%가량을 차지합니다. 스페인은 G20 회원국이 아니지만 회의에 매번 초청됩니다.</li>
+<li>한국의 1인당 GDP는 올해 4만 달러(약 5,200만 원) 정도가 될 것으로 보이지만, 이 금액이 개인의 평균 소득은 아닙니다. GDP에는 기업이 버는 몫도 들어가며, 한국은 그 몫이 큽니다.</li>
+</ul>
+<h3>2. 순위 변화로 본 1960~80년대 (<a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=565s">09:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=902s">15:02</a>)</h3>
+<ul>
+<li>현재는 미국과 중국이 압도적으로 크고, 일본은 최근 독일에 밀렸으며, 인도는 영국과 순위를 다투고 있습니다.</li>
+<li>1960년대 한국은 39위였습니다. 당시는 선진국이 전후 복구로 호황을 누리던 시기여서 유럽 국가들이 상위권을 차지했습니다.</li>
+<li>1970년대 오일쇼크 속에서 일본은 자동차와 가전을 수출하며 크게 성장했고, 한국은 가발·의류·합판을 팔아 1977년 수출 100억 달러를 처음 달성했습니다.</li>
+<li>한국은 공장을 짓느라 빌린 돈이 많은 상태에서 세계 경기가 추락해 1980년대 초 위기를 겪었지만, 1985년 무렵 경기가 풀리면서 다시 올라섰고 서울 올림픽이 열린 1988년에는 15위가 됐습니다.</li>
+</ul>
+<h3>3. 외환 위기와 2000년대 이후 (<a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=903s">15:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=1323s">22:03</a>)</h3>
+<pre><code class="language-mermaid">timeline
+    title 영상에서 본 한국의 GDP 순위 흐름
+    1960년대 : 39위
+    1979년 : 30위권 진입
+    1988년 : 15위
+    1990년대 중반 : 12위
+    1998년 : 15위까지 하락
+    2000년대 : 12위 안팎
+</code></pre>
+<ul>
+<li>최 박사는 1997년 외환 위기를 받을 돈은 있는데 당장 갚을 돈이 없는 상태에 비유했습니다. 국민은 금 모으기 운동에 나섰습니다.</li>
+<li>빠른 회복에는 운도 따랐습니다. 환율이 900원 안팎에서 1,800~1,900원대로 뛰어 수출 가격 경쟁력이 커졌고, 인터넷 붐으로 세계 경기가 좋아 반도체도 잘 팔렸습니다.</li>
+<li>2000년대 후반에는 중국이 일본을 제치고 2위가 됐고, 이후 일본은 저성장 끝에 독일에도 추월당했습니다. 독일 역시 최근 2년 연속 마이너스 성장을 했습니다.</li>
+<li>미국은 인구가 3억이 넘는 부유한 나라인데도 계속 2~3%씩 성장한다는 점이 놀랍다고 평가했습니다.</li>
+<li>인구로 나눈 1인당 GDP로 보면 중국의 순위는 크게 내려갑니다. 호주는 철광석·석탄 등에 힘입어 35년 가까이 꾸준히 성장했습니다.</li>
+</ul>
+<h3>4. 한국이 유럽을 따라잡은 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=1324s">22:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=1541s">25:41</a>)</h3>
+<ul>
+<li>팔 자원이 없던 한국은 &quot;못 사는 나라가 어떻게 수출하느냐&quot;는 통념과 달리 수출의 길을 택했습니다. 1960년대 중반 이후 성장률이 8~9%였고 1970년대에는 10%를 넘는 해가 많았습니다.</li>
+<li>조셉은 인구 대비로 보면 미국 대학에 다니는 유학생 가운데 한국인이 압도적으로 많다며 교육열을 언급했습니다.</li>
+<li>잘 살려면 필요한 소득으로 영국은 월 4,000~5,000파운드(약 900만~1,000만 원), 미국 LA·뉴욕은 연 20만 달러가 거론됐습니다.</li>
+<li>라라는 스페인 월급이 공식적으로는 약 2,700유로지만 자신이 알기로는 평균이 1,500유로에 그치며, 세금 부담도 크고 최근 물가가 많이 올랐다고 말했습니다.</li>
+</ul>
+<h3>5. 비슷한 월급, 다른 주거와 일자리 (<a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=1542s">25:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=2008s">33:28</a>)</h3>
+<ul>
+<li>최 박사에 따르면 한국 상용근로자의 연봉은 지난해 세전 약 5,000만 원으로, 세전 기준으로는 이탈리아·스페인과 상당히 비슷합니다. 다만 한국도 양극화가 심해 평균만으로 보기는 어렵습니다.</li>
+<li>한국은 소득에서 월세가 차지하는 비중이 15% 안팎인 반면 유럽은 50%에 이른다는 비교가 나왔습니다. 런던 월세는 2016년 약 210만 원에서 340만 원으로 올랐습니다.</li>
+<li>유럽에는 40대까지 부모와 함께 사는 사람도 많습니다. 영국에서는 일하지도 교육·훈련을 받지도 않는 청년(NEET)이 약 20%라는 이야기가 나왔고, 스페인은 45%라고 했습니다.</li>
+<li>스페인 청년들은 영국·독일 등으로 나가려 하고, 영국을 거쳐 미국으로 가는 것을 목표로 삼기도 한다고 합니다.</li>
+<li>출연자들은 서울 생활에 만족을 보였고, 영국의 평가 기관 QS가 서울을 대학생이 살기 좋은 도시 1위로 2년 연속 뽑았다고 언급했습니다.</li>
+</ul>
+<h3>6. 어디가 가장 살기 좋은가 (<a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=2009s">33:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qZfLwredaM8&amp;t=2216s">36:56</a>)</h3>
+<ul>
+<li>조셉은 미국이 기회의 땅이지만 다른 나라에서 배울 것이 없다는 '미국 예외주의'가 단점이라며, 자신에게는 한국이 더 좋다고 했습니다.</li>
+<li>샌프란시스코에서는 차 유리를 깨는 절도를 막으려고, 안에 아무것도 없다는 뜻으로 트렁크를 열어 두고 주차한다는 사례가 소개됐습니다.</li>
+<li>최 박사는 각 나라의 제도와 생활 방식은 스스로 선택해 길들여진 것이며, 한국은 다른 나라의 좋은 점을 적극적으로 가져오려 한다고 평가했습니다.</li>
+<li>숫자로는 한국이 유럽과 비슷해졌다고 할 수 있지만, 한 사람 한 사람이 행복하고 편안하게 사는지는 고민이 많은 문제라고 정리했습니다.</li>
+</ul>
+</article></details><!--58bec1ba4b273d22a84ddbcc2bcb03f63aaafaef--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

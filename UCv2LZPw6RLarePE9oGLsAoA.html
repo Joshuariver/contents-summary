@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCv2LZPw6RLarePE9oGLsAoA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">엥지유니버스 | 로봇 엔지니어</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="yRVsr974Q0o"><summary><span class="title">GPT와 Claude가 VLA를 대체한다고? | 8가지 핵심 연구로 보는 2026 Physical AI의 새로운 메타</span><span class="core">2026년 피지컬 AI 분야는 VLA 모델과 월드 액션 모델을 거쳐, GPT나 클로드 같은 범용 AI 모델의 추론 능력과 코딩 능력을 로봇 제어에 직접 활용하는 에이전틱 로보틱스(Agentic Robotics)로 빠르게 확장되고 있습니다. 엔비디아와 애플 등의 최신 연구에서는 별도의 로봇 행동 학습 없이도 범용 AI가 기존 특화 모델보다 높은 작업 성공률을 달성하고 새로운 상황에서도 문제 해결 전략을 스스로 도출할 수 있음을 보여주었습니다. 다만 추론 지연과 높은 비용, 그리고 물체와 접촉하면서 힘을 세밀하게 조절해야 하는 저수준 제어 영역에는 여전히 한계가 남아 있기 때문에, 앞으로의 피지컬 AI 시스템은 범용 추론 에이전트와 키포즈 기반 플래너 또는 저수준 행동 모델이 역할을 분담하여 결합하는 방향으로 발전할 전망입니다.</span><span class="meta">2026-12-12 · 21분 11초</span><button type="button" class="star" data-star="yRVsr974Q0o" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>2026년 피지컬 AI 분야는 VLA 모델과 월드 액션 모델을 거쳐, GPT나 클로드 같은 범용 AI 모델의 추론 능력과 코딩 능력을 로봇 제어에 직접 활용하는 에이전틱 로보틱스(Agentic Robotics)로 빠르게 확장되고 있습니다. 엔비디아와 애플 등의 최신 연구에서는 별도의 로봇 행동 학습 없이도 범용 AI가 기존 특화 모델보다 높은 작업 성공률을 달성하고 새로운 상황에서도 문제 해결 전략을 스스로 도출할 수 있음을 보여주었습니다. 다만 추론 지연과 높은 비용, 그리고 물체와 접촉하면서 힘을 세밀하게 조절해야 하는 저수준 제어 영역에는 여전히 한계가 남아 있기 때문에, 앞으로의 피지컬 AI 시스템은 범용 추론 에이전트와 키포즈 기반 플래너 또는 저수준 행동 모델이 역할을 분담하여 결합하는 방향으로 발전할 전망입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 피지컬 AI의 기술 변화와 에이전틱 로보틱스의 등장 (<a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=131s">02:11</a>)</h3>
+<ul>
+<li>2026년 초에는 VLA(Vision-Language-Action) 모델의 구조 개선과 대규모 로봇 행동 데이터 확보 연구가 주류를 이루었으며, 중반 이후에는 대규모 영상 데이터로 물리적 세계의 변화와 상호작용을 학습하는 월드 액션 모델(예: 엔비디아의 그루트 2)이 주목받았습니다.</li>
+<li>최근에는 별도의 로봇 제어용 파인튜닝을 거치지 않은 GPT나 클로드 같은 범용 AI 모델이 로봇을 직접 제어하는 연구가 활발하게 진행되고 있습니다.</li>
+<li>이전 로보 콜로세움(RoboColosseum) 연구에서는 124개 현장에서 진행한 5,699회의 비교 실험 중, 범용 AI가 새로운 작업에서 기존 VLA 모델보다 더 높은 작업 진척률을 보이는 경우가 다수 확인되었습니다.</li>
+<li>로봇 학습 분야의 주요 학회인 코랄(CoRL)에서도 11월에 에이전틱 로보틱스를 주제로 별도의 워크숍이 열렸으며, 범용 AI가 로봇 행동을 직접 생성한다면 로봇 개발의 가장 큰 병목이었던 행동 데이터 수집과 모델 학습 부담을 크게 줄일 수 있을 것으로 기대됩니다.</li>
+</ul>
+<h3>2. 엔비디아 아스트라노미 연구의 세 가지 로봇 제어 구조 (<a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=131s">02:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=384s">06:24</a>)</h3>
+<ul>
+<li>기존 VLA는 이미지와 언어를 학습한 VLM에 액션 헤드를 결합하고 실제 로봇 행동 데이터를 학습하는 방식이었으나, 최근 범용 멀티모달 AI는 공간 추론, 수학적 계산, 프로그램 작성 및 실행 능력을 조합하여 직접 액션을 만들어냅니다.</li>
+<li>엔비디아가 공개한 아스트라노미 연구에서는 GPT 6 아스트라 모델을 로봇 행동 결정에 적용하는 세 가지 구조를 비교했습니다.</li>
+<li>다이렉트 폴리시(Direct Policy) 구조는 여러 카메라 영상과 로봇 상태, 사용자 명령에 더해 좌표계 정의와 그리퍼 형상, 제어 명령 형식(로봇 기준 좌표계에서의 위치와 쿼터니언 회전 자세, 그리퍼 개폐 명령)을 프롬프트로 전달하여 별도의 액션 헤드 없이 GPT가 여러 액션을 순차적으로 생성하도록 합니다.</li>
+<li>에이전틱 폴리시(Agentic Policy) 구조는 코덱스(Codex) 실행 환경처럼 하나의 세션 안에 이전 관측 정보와 생성한 액션, 실행 오차 및 오류 기록을 유지하면서, 로봇 팔 끝단의 목표 자세를 하나씩 생성하고 실행 결과를 점검해 다음 행동을 수정해 나갑니다.</li>
+<li>오케스트레이티드 폴리시(Orchestrated Policy) 구조는 코스모스(Cosmos) 기반 월드 액션 모델이 먼저 액션을 생성하면 GPT가 진행 상황과 액션을 검토하여 그대로 실행하거나 수정하고, 필요시 새로운 목표 자세를 직접 생성하는 결합 방식을 취합니다.</li>
+</ul>
+<h3>3. 애플 AMP 1과 하네스 기반 코드 생성을 통한 로봇 제어 (<a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=384s">06:24</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=574s">09:34</a>)</h3>
+<ul>
+<li>애플이 11월에 공개한 논문(<em>On Agentic Manipulation Policies</em>)에서 제안한 AMP 1 시스템은 범용 AI가 로봇을 제어하는 파이썬 코드를 직접 작성하고 실행합니다.</li>
+<li>연구진은 AI가 로봇 기능에 접근할 수 있도록 세 가지 영역으로 구성된 하네스(Harness) SDK 환경을 제공했습니다: 센서와 상태 정보를 가져오는 센싱(Sensing), 물체를 구분하고 3차원 형상과 위치를 파악하는 퍼셉션(Perception), 팔 이동과 그리퍼 제어 및 관절 범위와 충돌 가능성을 확인하는 모션(Motion)입니다.</li>
+<li>하네스에는 물체를 집거나 미는 완성된 개별 스킬이 미리 구현되어 있지 않으며, AI가 상황에 맞춰 기능을 조합하고 제어 프로그램을 직접 작성합니다.</li>
+<li>클로드 오퍼스 5.5(Claude Opus 5.5)를 사용한 바나나 집기 시뮬레이션에서, AI는 휘어진 바나나의 3차원 점 평균 위치에 실제 물체가 없을 수 있다는 점을 고려하여 바운딩 박스와 표면 점들을 계산해 파지 위치를 스스로 결정하고 역기구학과 충돌 검사를 호출해 작업을 완수했습니다.</li>
+<li>이 방식은 기존에 개발자가 직접 설계해야 했던 도구 호출 순서와 예외 상황 대응까지 범용 AI의 추론과 코딩 능력으로 대체할 수 있음을 보여줍니다.</li>
+</ul>
+<h3>4. 시뮬레이션과 실제 로봇 환경에서의 성능 비교 (<a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=574s">09:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=852s">14:12</a>)</h3>
+<ul>
+<li>엔비디아 아스트라노미의 로보랩 120 시뮬레이션 벤치마크(120개 작업)에서 다이렉트 폴리시는 66.3%, 에이전틱 폴리시는 74.8%, 오케스트레이티드 폴리시는 66.5%의 성공률을 기록하여, 기존 피지컬 인텔리전스의 파이 0.5(28%)와 코스모스 3 기반 월드 액션 모델(36.8%)을 크게 앞섰습니다.</li>
+<li>애플 AMP 1의 실제 로봇 실험(세 대의 로봇, 12개 작업, 모델별 총 108회)에서는 파이 0.5가 30회, 플럭스 3 액션이 49회 성공한 반면, 클로드 오퍼스 5.5 기반 AMP 1은 104회 성공하여 96.3%의 높은 성공률을 달성했습니다.</li>
+<li>AMP 1은 망치를 제외한 모든 공구를 상자에 넣는 조건부 명령을 아홉 번 모두 정확히 수행했으며, 그리퍼로 잡기에는 너무 크고 아래로 집어넣을 공간도 없는 뒤집힌 그릇을 접시 위에 올려야 하는 상황에서는 접시를 상자 옆으로 먼저 옮긴 뒤 그릇을 밀어 떨어뜨리는 해결책을 스스로 고안했습니다.</li>
+<li>한편 로보 콜로세움에서 범용 AI 에이전트와 VLA를 직접 비교한 901건의 실험에서는 범용 에이전트가 394건, VLA가 265건에서 더 높은 진척률을 보였고 242건은 동일했으며, 작업당 100개의 시연 데이터로 VLA를 파인튜닝했을 때 일부 로봇에서 90% 성공률을 기록하는 등 작업 특성과 제어 인터페이스에 따라 성능 차이가 크게 나타났습니다.</li>
+</ul>
+<h3>5. 추론 지연과 비용 문제, 그리고 키포즈 기반 솔브의 해결책 (<a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=852s">14:12</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=1040s">17:20</a>)</h3>
+<ul>
+<li>에이전틱 로보틱스를 실제 환경에 적용할 때 가장 큰 장애물은 느린 추론 속도와 높은 비용입니다. 아스트라노미 실험에서 파이 0.5는 1회 추론에 평균 약 47밀리초가 걸렸으나 다이렉트 폴리시는 평균 18.56초가 소요되었고(추론 중 시뮬레이션 시간 정지), 에이전틱 폴리시는 성공한 작업당 평균 약 36.4달러의 비용이 발생했습니다.</li>
+<li>최근 공개된 솔브(Solve) 연구는 원격 조작으로 수집한 약 57,000건의 데이터를 분석하여, 물체를 집고 놓는 동작당 평균 96개였던 연속 액션을 접근 자세, 파지 자세, 들어 올린 자세 등 평균 여섯 개의 핵심 자세인 키포즈(Keypose)로 압축할 수 있음을 발견했습니다.</li>
+<li>솔브 시스템에서는 멀티모달 AI가 3차원 위치 계산 도구를 호출해 필요한 키포즈를 생성하고, 하위의 모션 플래너가 키포즈 사이를 잇는 연속 움직임을 생성해 실행한 뒤 AI가 결과를 다시 관측합니다. 정교한 접근이 필요한 구간에서는 키포즈를 세분화하고 넓은 이동 구간에서는 수를 줄여 AI 호출 횟수와 대기 시간을 대폭 절감했습니다.</li>
+<li>그 결과 솔브는 로보랩 120에서 사전 경험 없이 79.8%의 성공률을 기록했고, 다른 환경에서 얻은 경험을 규칙으로 정리해 프롬프트에 제공했을 때는 재학습 없이 성공률을 84.5%까지 높였습니다. 작업당 평균 추론 비용도 기존 21.1달러에서 1.7달러로 낮췄으며, 실제 로봇에서도 16개 작업 85회 실험 중 75회에 성공했습니다.</li>
+</ul>
+<h3>6. 남은 기술적 한계와 피지컬 AI 시스템의 향후 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=1040s">17:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yRVsr974Q0o&amp;t=1269s">21:09</a>)</h3>
+<ul>
+<li>솔브 역시 물체와의 물리적 접촉이 중요한 작업에서는 한계를 보였습니다. GPT 6 아스트라를 사용한 실험에서 발생한 총 82건의 실패 중 45건은 파지 실패나 미끄러짐, 24건은 배치 및 정렬 실패로 전체 실패의 약 84%를 차지했으며, 실제 로봇에서도 삽입 전 그리퍼를 미리 열거나 천을 접을 때 천이 밀려나는 문제가 나타났습니다.</li>
+<li>또한 추론 비용을 크게 낮춘 솔브도 실제 로봇에서 작업 하나를 완료하는 데 평균 6.6분이 소요되었기 때문에, 연구진은 접촉이 빈번한 구간에서는 저수준 행동 모델을 함께 활용하는 방향을 후속 연구로 제안하고 있습니다.</li>
+<li>종합하면 범용 AI는 복잡한 명령 이해와 새로운 상황에서의 작업 전략 수립, 동작 생성에는 이미 높은 수준을 보여주지만, 접촉 시 힘 조절이나 빠르게 변하는 환경에 대한 연속적인 움직임 수정 능력은 추가적인 발전이 필요합니다.</li>
+<li>향후 행동 데이터 수집과 모델 학습이라는 병목이 완화되면 개인 개발자와 소규모 기업도 하드웨어 개발과 문제 해결에 집중할 수 있게 될 것이며, VLA와 월드 액션 모델, 추론 에이전트가 각자의 강점에 맞추어 역할을 나누고 결합하는 형태로 피지컬 AI 시스템의 구조가 점차 구체화될 것입니다.</li>
+</ul>
+</article></details><!--25671e8e98471108fd844c10b5d7a8b99b8d90da--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

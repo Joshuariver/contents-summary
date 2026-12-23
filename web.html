@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="web"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">웹 아티클</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="web-5efae629e9d"><summary><span class="title">TwinWise AI</span><span class="core">TwinWise는 사용자가 생각하고 추론하고 결정하는 방식을 바탕으로 개인별 'Cognitive Twin'(인지적 쌍둥이)을 만드는 AI 서비스입니다. 이 회사는 모두를 대상으로 만든 AI 도구가 사람들의 결과물을 평균적인 방향으로 끌어당긴다고 주장합니다. 그 대안으로, 결과물은 사용자답게 만들고 들어오는 정보는 사용자가 이해하는 방식으로 다시 전달하는 AI를 제시합니다. 아직 정식 출시 전이며 대기자 명단을 받고 있습니다. 아래 내용은 모두 회사가 홈페이지에서 밝힌 설명입니다.</span><span class="meta">2026-12-14 · twinwise.ai</span><button type="button" class="star" data-star="web-5efae629e9d" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://twinwise.ai">원문에서 보기</a></p><h2>핵심 메시지</h2>
+<p>TwinWise는 사용자가 생각하고 추론하고 결정하는 방식을 바탕으로 개인별 'Cognitive Twin'(인지적 쌍둥이)을 만드는 AI 서비스입니다. 이 회사는 모두를 대상으로 만든 AI 도구가 사람들의 결과물을 평균적인 방향으로 끌어당긴다고 주장합니다. 그 대안으로, 결과물은 사용자답게 만들고 들어오는 정보는 사용자가 이해하는 방식으로 다시 전달하는 AI를 제시합니다. 아직 정식 출시 전이며 대기자 명단을 받고 있습니다. 아래 내용은 모두 회사가 홈페이지에서 밝힌 설명입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 문제의식</h3>
+<ul>
+<li>AI 덕분에 누구나 더 유능해졌지만, 동시에 모두의 결과물이 비슷하게 들리게 되었다고 말합니다.</li>
+<li>어려운 판단을 평가하는 방식이나 남들이 택하지 않는 관점 같은 사고방식이 개인의 경쟁력인데, 범용 AI는 여기에 접근하지 못한다고 봅니다.</li>
+<li>범용 AI에 오래 의존하면 가장 날카로운 생각마저 남들과 비슷한 형태로 돌아온다고 지적합니다.</li>
+</ul>
+<h3>2. Cognitive Twin의 차별점</h3>
+<ul>
+<li>대부분의 AI는 파일이나 이메일처럼 사용자가 이미 만들어 놓은 것에서 학습합니다.</li>
+<li>TwinWise는 인지과학에 기반한 구조화된 온보딩을 통해 사용자의 추론 방식을 직접 파악하고, 생각의 변화에 맞춰 갱신되는 '사고 지도'를 만듭니다.</li>
+<li>양방향으로 작동한다고 설명합니다. 사용자처럼 추론하여 결과물을 만들고, 긴 보고서나 어려운 판단 사안도 사용자가 생각하는 방식에 맞춰 전달합니다.</li>
+</ul>
+<h3>3. 이용 절차</h3>
+<ul>
+<li><strong>온보딩:</strong> 약 45분짜리 안내 세션을 네 차례, 원하는 속도로 진행합니다. 인터뷰와 사고 과제를 활용합니다.</li>
+<li><strong>구축:</strong> 세션에서 파악한 내용으로 개인별 Cognitive Twin을 만듭니다.</li>
+<li><strong>활용:</strong> Twin이 실시간으로 사용자와 함께 일하며, 사용과 피드백이 쌓일수록 정확해진다고 합니다.</li>
+<li><strong>발전:</strong> 주기적인 세션으로 사용자의 생각과 전문성이 달라지는 것을 반영합니다.</li>
+</ul>
+<h3>4. 회사가 내세우는 비전</h3>
+<ul>
+<li>대부분의 AI는 도구에 최적화되어 있지만, TwinWise는 사람에게 최적화되어 있다고 말합니다.</li>
+<li>Twin은 사용자의 추론을 증폭하고, 결정은 사용자가 내립니다. 이를 &quot;인간이 곧 루프다(The human is the loop)&quot;라는 문구로 표현합니다.</li>
+<li>Twin이 사용자에 관해 만들어낸 것은 사용자의 소유라고 밝힙니다.</li>
+</ul>
+<h3>5. 대상 사용자</h3>
+<ul>
+<li><strong>컨설턴트·강연자·자문가:</strong> 자신의 판단 방식을 더 많은 고객 업무에 반영하고, 방대한 브리프와 고객 자료를 자기 방식대로 파악합니다.</li>
+<li><strong>창업자·1인 사업가:</strong> 의사결정의 근거를 Twin에 담아, 일이 늘어나도 자신의 방식대로 사업을 운영합니다.</li>
+<li><strong>크리에이터·혁신가:</strong> 결과물이 평균에 가까워지지 않고 고유성을 유지하도록 돕습니다.</li>
+<li><strong>팀·조직:</strong> 조직의 사고 자산을 팀 전체에 전달하고, 사람이 떠나도 유지되도록 합니다.</li>
+</ul>
+<h3>6. 개인정보, 가격, 가입</h3>
+<ul>
+<li>대화, 선호, 생활 정보, 이력 등 사용자가 공유한 개인정보를 수집하고 처리하여 Twin을 만듭니다.</li>
+<li>Cognitive Twin 데이터는 사용자의 것이며, 언제든지 열람, 수정, 내보내기, 삭제를 할 수 있다고 설명합니다.</li>
+<li>가격은 아직 공개하지 않았고, 개인 전문직을 위한 등급별 구독제를 제공할 예정입니다. 대기자에게 먼저 안내합니다.</li>
+<li>접근 권한은 순차적으로 열리며, 조직은 별도로 엔터프라이즈 이용을 신청할 수 있습니다.</li>
+<li>운영사는 Synaptic Spike GenAI, LLC이고 TwinWise는 이 회사의 대표 제품입니다.</li>
+</ul>
+</article></details><!--46e8e237cc71aa770775a03a0c4afaf2c074d811--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

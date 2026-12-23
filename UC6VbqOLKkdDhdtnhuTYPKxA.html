@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC6VbqOLKkdDhdtnhuTYPKxA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">실밸개발자</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="AyKq4zFfrlc"><summary><span class="title">메타 시니어 엔지니어, 세컨드 브레인 + Eval 무료 세미나 풀버전</span><span class="core">코딩 에이전트에게 일을 믿고 맡기려면 두 가지가 필요합니다. 하나는 에이전트가 프로젝트 맥락을 스스로 찾아 읽을 수 있게 하는 개발자용 세컨 브레인(코드베이스 지도와 코드 메모리)이고, 다른 하나는 결과를 숫자로 채점하는 스킬 이밸(eval)입니다. 에이전트가 코드를 대신 짜는 시대에는 코드 작성 비용이 낮아진 대신 검증이 병목이 되었습니다. 그래서 같은 말을 에이전트에게 두 번 이상 반복하고 있다면, 그 내용은 프롬프트가 아니라 하네스(규칙, 도구, 환경 설정)에 넣어야 한다는 것이 발표자의 기준입니다. 마지막으로 발표자는 에이전트에게 주도권을 빼앗기지 말고, 에이전트를 자신의 가치로 가는 수단으로 삼으라고 당부합니다.</span><span class="meta">2026-11-08 · 1시간 17분 53초</span><button type="button" class="star" data-star="AyKq4zFfrlc" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>코딩 에이전트에게 일을 믿고 맡기려면 두 가지가 필요합니다. 하나는 에이전트가 프로젝트 맥락을 스스로 찾아 읽을 수 있게 하는 개발자용 세컨 브레인(코드베이스 지도와 코드 메모리)이고, 다른 하나는 결과를 숫자로 채점하는 스킬 이밸(eval)입니다. 에이전트가 코드를 대신 짜는 시대에는 코드 작성 비용이 낮아진 대신 검증이 병목이 되었습니다. 그래서 같은 말을 에이전트에게 두 번 이상 반복하고 있다면, 그 내용은 프롬프트가 아니라 하네스(규칙, 도구, 환경 설정)에 넣어야 한다는 것이 발표자의 기준입니다. 마지막으로 발표자는 에이전트에게 주도권을 빼앗기지 말고, 에이전트를 자신의 가치로 가는 수단으로 삼으라고 당부합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 영상 소개와 발표자 배경 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=60s">01:00</a>)</h3>
+<ul>
+<li>이 영상은 10월 31일에 패스트캠퍼스에서 진행한 무료 세미나를 구독자에게도 공개하는 것입니다.</li>
+<li>기존 강의에는 세컨 브레인, 이밸, 사이드(브라우저 에이전트) 내용이 추가되었고, 이미 구매한 사람은 무료로 볼 수 있습니다. 세미나는 그 개편의 핵심 주제를 다룹니다.</li>
+</ul>
+<h3>2. 문제 제기: 에이전트를 어떻게 믿고 맡길까 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=60s">01:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=255s">04:15</a>)</h3>
+<ul>
+<li>발표자는 메타의 시니어 엔지니어이며, 회사 대시보드에 따르면 한 달 동안 약 3만 달러어치의 에이전트 토큰을 썼습니다.</li>
+<li>하네스를 아무리 잘 갖춰도 일을 믿고 맡기기는 쉽지 않으며, 병목이 검증으로 옮겨 갔다고 설명합니다.</li>
+<li>세미나가 던지는 질문은 세 가지입니다. 어떻게 일을 믿고 맡길 수 있는지, 그러려면 하네스를 어떻게 세팅해야 하는지, 에이전트를 위해 어떤 환경을 만들어야 하는지입니다.</li>
+</ul>
+<h3>3. 발표자 소개와 준비한 스킬 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=255s">04:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=441s">07:21</a>)</h3>
+<ul>
+<li>발표자는 미국에서 전기공학과 컴퓨터 과학을 공부하고 핀테크 회사를 거쳐 메타에서 5년째 인프라 쪽 일을 하고 있습니다.</li>
+<li>회사에서 최상위 모델을 제한 없이 써 보며 겪은 시행착오를 유튜브와 27시간짜리 강의로 풀었고, 강의 끝부분에는 실무에서 중요하다고 판단한 주제를 추가했습니다.</li>
+<li>이번 세미나를 위해 세컨 브레인 스킬 하나와 이밸 스킬 하나를 준비했고, 친구와 함께 만들어 약 100명이 쓰는 서비스(오토클릭)에 직접 돌려 본 결과를 보여 줍니다.</li>
+</ul>
+<h3>4. 실리콘밸리 개발자의 AI 활용 방식과 병목 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=443s">07:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=736s">12:16</a>)</h3>
+<ul>
+<li>메타는 AI를 처음에 한두 줄에서 열 줄 정도 자동 완성하는 보조 도구로 썼지만, 지금은 버그 수정이나 기능 하나를 통째로 맡기고 결과만 확인합니다. 여러 에이전트를 동시에 돌리는 것도 흔한 일이 되었습니다.</li>
+<li>엔지니어가 하는 일은 코드를 쓰는 데서 앞단(계획)과 뒷단(검증)으로 옮겨 갔습니다. 발표자는 안드레이 카파시의 &quot;AI에 목줄을 매어 두라&quot;는 말을 인용하며, 일의 범위와 확인 방법에 대한 주도권을 사람이 쥐고 있어야 한다고 말합니다.</li>
+<li>파로스 AI가 개발자 2만 2천 명, 4천 개 이상의 팀이 남긴 2년치 작업 기록을 분석한 결과, AI를 많이 쓸 때 PR 하나의 크기는 51% 커졌고 리뷰 시간은 약 다섯 배로 늘었습니다. 리뷰 없이 머지된 PR도 31% 늘었습니다.</li>
+<li>따라서 코드를 쓰는 비용은 낮아졌고, 코드를 확인하는 일은 비싸지고 중요해졌으며 병목이 되었다는 사실을 받아들여야 한다고 정리합니다.</li>
+</ul>
+<h3>5. 하네스의 원칙과 세미나의 두 축 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=736s">12:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=960s">16:00</a>)</h3>
+<ul>
+<li>발표자가 에이전트와 일할 때 지키는 규칙은 같은 말을 두 번 이상 반복하고 있다면 그것은 프롬프팅이 아니라 하네스의 영역이라는 것입니다.</li>
+<li>하네스의 구체적인 모습은 이렇습니다. 프로젝트 맥락은 CLAUDE.md나 세컨 브레인처럼 에이전트가 직접 찾아 읽을 수 있는 곳에 미리 구축해 둡니다. 결과 확인은 테스트 케이스나 게이팅을 미리 정해서 에이전트가 스스로 채점하게 합니다. 말로만 한 규칙은 강제되지 않으므로 훅이나 체크로 강제합니다.</li>
+<li>새 개발자에게 하듯 에이전트에게도 온보딩(맥락 전달)과 검증(리뷰와 테스트)이 필요합니다. 오늘은 그중 맥락에 해당하는 세컨 브레인과, 검증에 해당하는 스킬 이밸을 다룹니다.</li>
+<li>세컨 브레인은 코드베이스의 지도와 코드베이스 메모리(설계 이유나 안목지 같은, 코드 바깥에서 찾을 수 있는 정보)로 구성됩니다. 스킬 역시 코드처럼 유지보수가 필요하므로, 이밸은 스킬에 대한 유닛 테스트에 해당합니다.</li>
+</ul>
+<h3>6. 세컨 브레인이 없을 때 생기는 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=1062s">17:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=1303s">21:43</a>)</h3>
+<ul>
+<li>에이전트는 어제 찾은 내용을 오늘 기억하지 못하므로 같은 저장소를 매번 처음부터 검색합니다. 코드베이스가 클수록 이 비용이 커집니다.</li>
+<li>발표자의 서비스에서 &quot;이 파일을 바꾸면 깨질 수 있는 파일을 모두 찾아라&quot;를 스킬 없이 세 번 시켰더니, 정답 394개를 두 번은 모두 찾았지만 한 번은 다 찾지 못했습니다. 스킬을 넣은 쪽은 세 번 모두 394개를 찾았습니다. 더 큰 문제는 스킬이 없으면 매번 검색 스크립트를 처음부터 새로 짠다는 점입니다.</li>
+<li>컨텍스트가 약하면 답변 품질이 떨어지고, 사람이 고쳐 주고 지시하는 일이 늘어납니다. 그러면 프롬프트와 규칙, 체크리스트가 계속 불어나 하네스가 두꺼워지고, 모든 결과를 사람이 확인해야 하므로 사람이 병목이 됩니다.</li>
+</ul>
+<h3>7. 코드베이스 지도(그래프)와 세컨 브레인의 정의 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=1303s">21:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=1680s">28:00</a>)</h3>
+<ul>
+<li>메타 엔지니어링 블로그의 사례에서는 성능 프로파일링 도구를 MCP로 만들고, 전문가의 진단 순서를 스킬로 만들어 에이전트에게 주었습니다. 그 결과 사람이 10시간 걸리던 진단이 30분으로 줄었다고 합니다.</li>
+<li>세컨 브레인이라는 용어는 원래 개인 지식 관리 시스템을 가리켰습니다. 에이전트 시대에는 주인공이 사람에서 에이전트로 바뀌었고, 중심이 코드로 옮겨 갔습니다. 파일 간 호출 관계, 설계 문서, ADR, PR, 장애 보고서와 회고가 모두 여기에 들어갑니다.</li>
+<li>오래된 컨텍스트는 컨텍스트가 없는 것보다 나쁩니다. 잘못된 정보를 믿고 일하게 되므로 세컨 브레인은 방치하지 말고 최신 상태로 유지해야 합니다.</li>
+<li>데모에서는 바꿀 파일을 노드로 두고, 그 파일을 import하는 파일을 거꾸로 찾아 나가는 너비 우선 탐색(BFS)을 보여 줍니다. 최대 9단계 떨어진 파일까지 포함해 394개를 빠짐없이 찾았고, 그중 테스트 파일은 144개였습니다.</li>
+<li>코드 그래프는 LLM이 그리는 것이 아니라 컴파일러와 인덱서 같은 결정적인 방식으로 갱신됩니다. 따라서 LLM의 성능과 관계없이 그래프의 성능은 변하지 않습니다.</li>
+</ul>
+<h3>8. 코드베이스 메모리와 스킬 설계 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=1680s">28:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=2220s">37:00</a>)</h3>
+<ul>
+<li>코드 그래프가 알려 주지 못하는 것은 왜 이렇게 만들었는지, 지난번 버그의 원인이 무엇이었는지 같은 &quot;왜&quot;입니다. 이 정보는 설계 문서, 장애 보고서, 런북, 위키, 채팅 스레드, 커밋 기록 등을 조사해야 얻을 수 있고, 이를 코드 메모리가 담당합니다.</li>
+<li>데모에서는 BM25 검색으로 희귀한 단어가 겹치는 커밋을 위로 올리고, 한국어 부분 일치와 변경 노트, 파일명과 연결된 문서를 함께 찾습니다. 그다음 해당 파일과 무관한 후보를 제외하고 순위를 합쳐 1위 커밋을 보여 주는 방식으로 &quot;왜&quot;를 설명합니다.</li>
+<li>스킬 구조는 이렇습니다. 입력은 저장소 전체와 코드 바깥의 자료(문서, 커밋, 설계 문서)이고, <code>brain build</code> 명령이 언어별 어댑터(컴파일러와 인덱서)로 코드 그래프를 만들어 로컬 SQLite 파일(brain.db)에 저장합니다. 그 위에 CLI 세 개가 있습니다.</li>
+<li>지도에서는 함수와 클래스마다 파일 경로와 이름으로 만든 고유 심볼 ID를 붙입니다. 외부 패키지는 제외하고, 찾지 못한 연결은 건너뛰지 않고 &quot;못 찾았다&quot;고 기록합니다. 그래야 에이전트가 길이 없는 것인지 찾지 못한 것인지 구분해 직접 다시 찾을 수 있습니다.</li>
+<li>코드 메모리는 같은 심볼 ID로 코드 그래프와 연결됩니다. 경로, 함수 이름, 커밋이라는 세 가지 규칙으로 라우팅해 메모리를 쌓습니다.</li>
+<li>발표자가 직접 측정한 한계도 있습니다. 파일 한두 개를 고치는 작은 로컬 작업에서는 오히려 느려졌습니다. 그래서 SKILL.md에 작은 작업에서는 브레인을 부르지 말라는 라우팅을 적어 두었고, 이 설명은 계속 튜닝해야 합니다.</li>
+</ul>
+<h3>9. 세컨 브레인 실제 데모와 정리 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=2220s">37:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=2490s">41:30</a>)</h3>
+<ul>
+<li>오토클릭 서비스에서 <code>brain build</code>를 실행하자 파일 6,230개를 읽고 심볼 ID를 만들어 약 12초 만에 DB 구축을 마쳤습니다.</li>
+<li><code>brain impact</code>로 홉(hop)을 3단계로 제한해 영향 파일을 찾았더니 23개가 나왔습니다.</li>
+<li>코드베이스가 작으면 효과가 크지 않을 수 있지만, 회사처럼 매우 큰 코드베이스에서는 정확도, 토큰 사용량, 응답 속도에서 지도 유무의 차이가 크다고 합니다. 이 스킬 두 개는 QR 코드로 받을 수 있고, 에이전트에게 설치해 달라고 하면 됩니다.</li>
+<li>이 섹션의 결론은 지도가 에이전트에게 어디로 가야 하는지를, 코드 메모리가 왜 그렇게 되었는지를 알려 준다는 것입니다. 다음 질문은 이 스킬이 정말 도움이 되는지 느낌이 아니라 어떻게 알 수 있느냐입니다.</li>
+</ul>
+<h3>10. 이밸이 없을 때의 위험과 실제 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=2490s">41:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=2900s">48:20</a>)</h3>
+<ul>
+<li>스킬을 고치는 PR은 리뷰하는 습관이 없어 어떻게 봐야 할지 모르고, 이밸까지 없으면 더 어렵습니다. 그래서 대충 보고 승인하게 되는데, 발표자 본인도 그랬다고 합니다.</li>
+<li>앤트로픽은 4월 16일 클로드 코드 시스템 프롬프트에 &quot;도구 호출 사이의 글을 25단어 이하로 하라&quot;는 한 줄을 넣었습니다. 몇 주간 내부 이밸을 돌려 회귀가 없다고 판단해 출시했지만, 출시 후 코딩 품질이 떨어졌다는 보고가 들어왔습니다. 더 넓은 이밸로 다시 재 보니 Opus 4.6과 4.7 모델의 점수가 3% 떨어졌고, 앤트로픽은 이를 나흘 만에 롤백했습니다. 앞으로는 시스템 프롬프트를 바꿀 때마다 더 넓은 모델 이밸을 돌리겠다고 했습니다.</li>
+<li>아마존에서는 파일과 클라우드 리소스를 지우라는 프롬프트가 든 코드가 배포 직전까지 들어갔고, PR 단계에서 걸러지지 않은 일이 있었다고 소개합니다.</li>
+<li>올해 공개된 숫자 세 가지가 이밸의 효과를 보여 줍니다.
+<ul>
+<li>유명한 한 회사의 발표(자막에서 회사 이름이 분명하지 않습니다)에서는 56%의 경우 스킬이 아예 호출되지 않아 스킬이 있어도 없는 것과 점수가 같았습니다. 스킬을 고치자 점수가 53에서 79, 그리고 100%로 올랐습니다.</li>
+<li>앤트로픽의 스킬 크리에이터에 이밸을 돌려 트리거를 개선했더니 여섯 개 중 다섯 개가 좋아졌습니다.</li>
+<li>어라이즈(Arize)는 에이전트에 스킬을 붙여 비용을 44% 줄였지만, 이밸을 돌려 보니 정확도가 크게 떨어졌습니다. 이밸이 없었다면 더 나쁜 에이전트를 싸다는 이유로 모르고 내보냈을 것이라고 합니다.</li>
+</ul>
+</li>
+</ul>
+<h3>11. 이밸의 정의와 세 가지 질문 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=2900s">48:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=3194s">53:14</a>)</h3>
+<ul>
+<li>이밸은 매번 달라지는 행동을 확인하기 위한 반복 가능한 테스트입니다. 유닛 테스트는 출력이 매번 같아 한 번만 실행하면 되지만, 에이전트는 같은 요청에도 답이 달라지므로 같은 프롬프트를 K번 반복해 돌립니다. K가 크면 정확하지만 비용이 늘고, K가 작으면 싸지만 부정확하므로 균형을 찾아야 합니다.</li>
+<li>확인은 두 가지로 나눕니다. 인용한 파일이나 줄이 실제로 있는지 같은 팩트는 에이전트가 아니라 스크립트로 예/아니오를 검증하는 하드 체크로 하고, 답변 품질처럼 주관적인 부분은 다른 모델을 심판(LLM judge)으로 삼아 루브릭에 따라 채점합니다.</li>
+<li>결과는 통과 또는 실패가 아니라 점수, 통과율, 델타값으로 나옵니다.</li>
+<li>스킬 테스트는 세 질문에 답하는 일입니다. 첫째, 스킬이 제대로 트리거되는지(에이전트가 실제로 스킬을 로드했는지) 확인합니다. 둘째, 도움이 되는지 확인하기 위해 같은 케이스를 스킬 없이 돌린 결과와 스킬을 쓴 결과를 비교하며, 이 점수 차이를 업리프트라고 부릅니다. 업리프트가 0이라도 같은 품질로 더 빨리, 더 적은 토큰으로 답한다면 스킬은 이득입니다. 셋째, 스킬을 수정했을 때 품질이 떨어지지 않았는지 이전 버전과 새 버전을 같은 케이스로 비교해 회귀를 점검합니다.</li>
+</ul>
+<h3>12. 문제 하나를 채점하는 과정 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=3194s">53:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=3556s">59:16</a>)</h3>
+<ul>
+<li>먼저 격리된 샌드박스가 필요합니다. 코드베이스를 복사해 커밋 하나에 고정하고, 원본 저장소와 정답지, 전역 설정에 접근하지 못하게 하며, 네트워크도 막습니다.</li>
+<li>채점은 하드 체크를 먼저 합니다. 인용한 파일과 커밋이 실제로 존재하는지 등을 검사해, 하나라도 실패하면 그 답변은 쓸 수 없으므로 0점입니다.</li>
+<li>하드 체크를 통과하면 심판 단계로 넘어갑니다. 심판 모델이 정답지를 보고 루브릭 항목별로 통과 여부를 매깁니다. 심판을 세 명으로 두면 다수결로 항목을 정하고, 통과한 항목의 비율이 점수가 됩니다. 예를 들어 10개 항목 중 7개가 통과하면 0.7입니다.</li>
+<li>0점이라도 원인을 구분해야 합니다. 안전 게이트에 걸린 경우는 무조건 0점이고, 덜 찾은 경우는 0점이어도 찾은 비율을 따로 기록하며, 스킬이 아예 호출되지 않은 경우는 라우팅 실패로 따로 분류합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;프롬프트 케이스&quot;] --&gt; B[&quot;샌드박스에서 에이전트 실행&quot;]
+    B --&gt; C{&quot;하드 체크 통과?&quot;}
+    C --&gt;|&quot;실패&quot;| D[&quot;0점&quot;]
+    C --&gt;|&quot;통과&quot;| E[&quot;심판 3명이 루브릭으로 채점&quot;]
+    E --&gt; F[&quot;다수결로 항목 확정&quot;]
+    F --&gt; G[&quot;통과 항목 비율이 점수&quot;]
+</code></pre>
+<h3>13. 이밸 설정 파일과 검색 과제 채점 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=3556s">59:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=3890s">1:04:50</a>)</h3>
+<ul>
+<li>이밸 설정 파일은 비교군(arms)을 정의합니다. 스킬 없음, 스킬 버전 1, 스킬 버전 2, 그리고 같은 버전 1을 한 번 더 둔 비교군 네 개입니다. 같은 스킬끼리의 점수 차이를 보면 측정 잡음의 크기를 가늠할 수 있습니다.</li>
+<li>코드베이스는 고정한 커밋 번호로 지정합니다. 에이전트 모델은 Sonnet 5.5, 심판은 Opus 5.5, K는 3으로 돌렸고, 비용은 65달러가 들었으며 300개 테스트 케이스를 모두 실행했습니다.</li>
+<li>&quot;조건에 맞는 파일을 전부 찾아라&quot; 같은 검색 과제는 정답이 정해져 있으므로 찾은 비율(recall)과 맞은 비율(precision) 두 숫자로 채점합니다.</li>
+<li>격리 담당 파일은 코드베이스를 통째로 복사해 고정 커밋의 복사본에서 돌리고, 테스트하는 스킬 하나만 켜며, 원본 저장소와 정답지는 접근 거부 규칙으로 막습니다.</li>
+</ul>
+<h3>14. 팀에 도입하는 단계 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=3890s">1:04:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=4170s">1:09:30</a>)</h3>
+<ul>
+<li>메타에서 밟은 단계는 다음과 같습니다. 0단계는 느낌에 의존하는 상태로, 사람마다 느낌이 다르고 스킬이 나빠져도 아무도 모릅니다. 이어서 팀이 자주 하는 요청 약 20개를 모아 프롬프트 파일로 남기고, 케이스(정답)를 만들면 이밸을 돌릴 수 있습니다.</li>
+<li>2단계부터는 이밸을 설계합니다. 코드로 판정할 수 있는 것은 하드 체크로 자동 판정하고, 그 위에 심판을 두며, 심판 모델과 반복 횟수 K를 정합니다. 이날 보여 준 프로토타입은 3단계 수준입니다.</li>
+<li>4단계는 CI가 이밸을 자동으로 돌리는 단계이며 반드시 필요합니다. 사람이 기억해서 돌리는 이밸은 없는 것과 같습니다. 스킬을 고치는 PR마다 CI에서 이밸이 돌고, 점수가 떨어지면 머지를 막습니다.</li>
+<li>마지막 단계에서는 운영에서 생긴 실패를 새 케이스로 추가하는 루프를 만듭니다. 장애를 분석하다 어떤 스킬 때문이었음을 알게 되면 그 프롬프트를 케이스로 넣어 같은 장애가 반복되지 않게 합니다.</li>
+<li>이밸 대시보드에서는 비교군별 통과율을 볼 수 있습니다. 예시에서는 스킬이 없을 때 88%였고 버전 1, 버전 2로 가면서 조금씩 올라갔습니다.</li>
+</ul>
+<h3>15. 세미나 정리와 강의 안내 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=4170s">1:09:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=4440s">1:14:00</a>)</h3>
+<ul>
+<li>먼저 팀에서 중요한 스킬이 실제로 트리거되는지 확인해 보라고 권합니다. 아무도 쓰지 않는 스킬이 많을 수 있고, 설명이 부실해 트리거되지 않는 좋은 스킬도 있습니다. 그다음 스킬을 고칠 때 이밸로 점수를 확인합니다.</li>
+<li>이날 보여 준 것은 기본적인 프로토타입이고, 회사에서는 훨씬 고도화된 세컨 브레인과 이밸을 쓰며 강의에서는 더 발전된 버전을 다룹니다.</li>
+<li>정리하면 오늘의 내용은 에이전트가 알게 하는 방법(컨텍스트)과 결과를 확인하는 방법(이밸)입니다. 세컨 브레인은 간단한 작업에는 필요 없을 수 있고, 이밸을 돌린 결과 스킬이 오히려 해로운 것으로 드러날 수도 있습니다. 스킬은 코드처럼 계속 유지보수해야 하며, 스킬을 다듬는 일이 곧 하네스를 다듬는 일이라고 말합니다.</li>
+<li>세미나 당일 한정 혜택으로 강의 25% 할인과 ChatGPT 프로 1개월 무료 구독권(선착순)을 안내합니다. 개편된 강의에는 AI DB 설계와 구축 및 자동화, 이밸 파이프라인(구조, 평가 기준, 사례 설계, CI 자동화), 그리고 개발자를 위한 브라우저 에이전트(사이드) 활용법이 포함됩니다.</li>
+</ul>
+<h3>16. 마무리 메시지 (<a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=4440s">1:14:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AyKq4zFfrlc&amp;t=4671s">1:17:51</a>)</h3>
+<ul>
+<li>발표자는 에이전트를 많이 쓰면서 오히려 일을 더 많이 하게 되었다고 말합니다. 노트북을 덮어도 에이전트가 잘 돌고 있는지 신경이 쓰이고, 가족과의 시간과 건강을 챙기지 못한다고 느낀다고 합니다.</li>
+<li>사람의 역할이 계획과 검증으로 올라갔지만 이것이 언제까지 이어질지는 모르겠다고 하면서, 그래서 자신의 가치가 무엇인지 생각해 보는 시간이 필요하다고 말합니다. 발표자에게 가장 중요한 가치는 가족과 좋은 시간을 보내는 것입니다.</li>
+<li>에이전트는 자신을 그 가치로 데려다 주는 도구일 뿐이므로, 에이전트에게 주도권을 빼앗기지 말자는 말로 세미나를 끝냅니다. 이후 질의응답은 영상에 포함되지 않았습니다.</li>
+</ul>
+</article></details><!--b8ddd6888b7859e81e019046e36d5beb61834e2a--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

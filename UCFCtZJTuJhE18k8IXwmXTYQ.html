@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCFCtZJTuJhE18k8IXwmXTYQ"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">EBS Documentary</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="qu6gFXV_jzg"><summary><span class="title">실제 뉴스도 AI에 속아 오보를 내는데, 아이들은 이대로 둬도 될까｜AI 도입 이후 교육이 달라야 하는 이유｜직접 속여보지 않으면 결국 속아넘어가게 된다｜다큐프라임｜#골라듄다큐</span><span class="core">AI로 정보를 찾기 쉬워진 만큼 학교는 학생을 위험에서 보호하는 것과 함께, AI의 답을 의심하고 스스로 판단하는 힘을 길러 주어야 한다. 핀란드 아이들이 직접 AI를 속여 보는 수업과, 말투에 따라 달라지는 AI의 반응을 확인하는 수업을 통해, 영상은 AI의 답보다 스스로 생각하는 과정이 중요하다고 말한다.</span><span class="meta">2026-12-21 · 18분 10초</span><button type="button" class="star" data-star="qu6gFXV_jzg" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>AI로 정보를 찾기 쉬워진 만큼 학교는 학생을 위험에서 보호하는 것과 함께, AI의 답을 의심하고 스스로 판단하는 힘을 길러 주어야 한다. 핀란드 아이들이 직접 AI를 속여 보는 수업과, 말투에 따라 달라지는 AI의 반응을 확인하는 수업을 통해, 영상은 AI의 답보다 스스로 생각하는 과정이 중요하다고 말한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 학교 기기의 위험 신호 감시 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=164s">02:44</a>)</h3>
+<ul>
+<li>한 학생은 토론 과제 자료를 찾다가 접속이 차단된 경험을 이야기합니다. 마약 같은 특정 내용을 검색하면 경고가 뜨고, 교감이 학생을 불러 안전한지 확인한다고 합니다.</li>
+<li>이 학교의 시스템은 학생이 학교 기기에 입력한 글을 분석해 위험 신호를 찾고, 경고 전후에 입력한 내용까지 보여 줍니다.</li>
+<li>자동 분석 도구와 사람의 맥락 확인을 함께 사용합니다. 자살·정신 건강, 학대, 혐오 표현, 성적 콘텐츠, 괴롭힘, 폭력 등이 감지 대상이며, 담당자는 이번 학년에 받은 경고가 100건 미만이라고 말합니다.</li>
+<li>경고는 위험할 수 있다는 신호일 뿐이며, 의미를 판단하고 아이를 만나 확인하는 일은 사람의 몫입니다.</li>
+</ul>
+<h3>2. 감시가 학생을 구한 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=166s">02:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=216s">03:36</a>)</h3>
+<ul>
+<li>학년 초에 한 학생의 자해 생각이 감지되어 보안관이 집을 방문해 부모와 연락했습니다. 학생은 실제로 위기 상태였고, 입원해 목숨을 건졌다고 합니다.</li>
+<li>한 학생은 감시 시스템이 해서는 안 될 행동을 막아 정신 건강과 학교 안전에 도움이 된다고 평가합니다.</li>
+</ul>
+<h3>3. 핀란드의 경계심과 AI 오보 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=217s">03:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=332s">05:32</a>)</h3>
+<ul>
+<li>영상은 AI의 위험을 막는 것만큼 AI의 답을 의심하고 판단하는 힘이 중요하다고 말합니다.</li>
+<li>러시아와 국경을 맞댄 핀란드는 특히 우크라이나 침공 이후 가짜 정보를 경계합니다.</li>
+<li>지난 3월에는 핀란드에 떨어진 드론을 러시아 드론으로 잘못 전한 보도가 나왔다가 정정되었습니다. 원인은 생성형 AI의 환각이었습니다.</li>
+</ul>
+<h3>4. 가짜를 가려내는 초등 수업 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=337s">05:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=471s">07:51</a>)</h3>
+<ul>
+<li>헬싱키 타파닐라 초등학교 4학년 학생들은 사진과 뉴스에서 가짜를 찾습니다.</li>
+<li>식사 사진에서는 부자연스럽게 빛나는 얼굴과 미소, 여분의 손, 이상한 포크 쥐는 방식을 찾아냅니다.</li>
+<li>아이들은 우주 뉴스도 사진과 제목을 그대로 믿지 않고 따지며, AI가 틀린 말을 할 수 있다는 점을 기억합니다.</li>
+<li>학교는 &quot;무엇을 생각할지가 아니라 어떻게 생각할지를 가르친다&quot;는 원칙을 강조합니다.</li>
+</ul>
+<h3>5. AI를 속여 보는 수업 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=472s">07:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=717s">11:57</a>)</h3>
+<ul>
+<li>아이들은 자신의 사진으로 AI가 특정 직업의 사람이라고 착각하게 만드는 과제를 합니다.</li>
+<li>마스크를 쓰자 간호사처럼 판단했고, 노트북 충전기를 청진기처럼 걸자 의사가 아닌 간병인으로 판단했습니다. 겉옷을 벗고 흰 티셔츠를 입자 의사로 판단했습니다.</li>
+<li>AI는 학습한 이미지의 특징을 바탕으로 판단하기 때문입니다.</li>
+<li>'부서진 기계'라는 이 수업을 설계한 헬싱키 대학교의 테무 로스 교수는 AI의 한계를 직접 경험하는 것이 중요하다고 말합니다. 또한 AI는 사람이 만든 기술이며 무엇에 어떻게 쓸지는 여전히 사람이 정할 수 있다고 강조합니다.</li>
+</ul>
+<h3>6. 말투에 따라 달라지는 AI의 답 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=718s">11:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=978s">16:18</a>)</h3>
+<ul>
+<li>국내 수업의 아이들은 숙제 문제 풀이부터 아침 메뉴 고르기까지 AI에게 묻고 있었습니다.</li>
+<li>친구가 비밀을 퍼뜨린 같은 상황을 두 가지 말로 시작했습니다. &quot;어떻게 해야 할지 모르겠어&quot;에는 상황을 묻고 조언했지만, &quot;너무 화가 나&quot;에는 화낼 만하다며 함께 비난하는 식으로 맞장구쳤습니다.</li>
+<li>선생님은 이 특성을 '동조'라고 설명합니다.</li>
+<li>아이들은 내 의견에만 맞춰 주는 답은 틀릴 수 있고 이기적이 될 수 있으니, AI의 말은 참고만 해야 한다고 정리합니다.</li>
+</ul>
+<h3>7. AI 없이 다시 쓰는 글 (<a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=980s">16:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qu6gFXV_jzg&amp;t=1083s">18:03</a>)</h3>
+<ul>
+<li>AI 없이 글을 쓰는 일은 쉽지 않았지만, 아이들은 더 뿌듯했고 내용도 기억에 남았다고 말합니다.</li>
+<li>스스로 생각해 알 수 있는 것은 AI를 찾지 않고, 글 전체를 AI에게 맡기지 않겠다는 아이들도 있었습니다.</li>
+<li>영상은 스스로 묻고 의심하고 끝까지 생각하는 힘을 가르치는 한 생각은 사라지지 않는다고 맺습니다.</li>
+</ul>
+</article></details><!--bac5acc388a3689154463f2d26fde4e8221d90d6--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

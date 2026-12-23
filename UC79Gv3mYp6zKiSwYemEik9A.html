@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC79Gv3mYp6zKiSwYemEik9A"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">DataCamp</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="4QaqjebNFQk"><summary><span class="title">Create Your Digital Twin</span><span class="core">LLM의 기본 출력은 평범하기 때문에 원하는 결과를 얻으려면 맥락(context)을 제공해야 한다. 그러나 '내가 누구인지'를 적은 맥락 파일만으로는 '내가 어떻게 판단하는지'까지 담을 수 없다. DataCamp 웨비나에서 Twinwise AI의 인지 시스템 연구자 헤일리(Haley Forest)는 AI가 관찰한 내 정보를 뽑아 직접 고치고 시험해 가며 '디지털 트윈' 프롬프트를 만드는 방법을 시연하고, 설명(맥락)과 판단 모델(인지)의 차이를 강조한다.</span><span class="meta">2026-12-11 · 1시간 6분 44초</span><button type="button" class="star" data-star="4QaqjebNFQk" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>LLM의 기본 출력은 평범하기 때문에 원하는 결과를 얻으려면 맥락(context)을 제공해야 한다. 그러나 '내가 누구인지'를 적은 맥락 파일만으로는 '내가 어떻게 판단하는지'까지 담을 수 없다. DataCamp 웨비나에서 Twinwise AI의 인지 시스템 연구자 헤일리(Haley Forest)는 AI가 관찰한 내 정보를 뽑아 직접 고치고 시험해 가며 '디지털 트윈' 프롬프트를 만드는 방법을 시연하고, 설명(맥락)과 판단 모델(인지)의 차이를 강조한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 소개 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=267s">04:27</a>)</h3>
+<ul>
+<li>DataCamp의 'Wild Card' 주간 세션이며, 진행은 리치(Richie)가 맡는다.</li>
+<li>맥락을 주면 문체와 주제를 맞출 수 있고, 그보다 한 단계 더 들어가면 AI가 특정 방식으로 생각하도록 인지를 조정할 수 있다.</li>
+<li>헤일리는 리더십 심리학 박사로, 뇌가 아이디어를 만드는 과정을 연구했다. 혁신 MBA와 마케팅(소비자 행동) 석사 학위도 있다.</li>
+</ul>
+<h3>2. AI에게 맥락이란 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=268s">04:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=417s">06:57</a>)</h3>
+<ul>
+<li>맥락은 모델이 실제로 보는 것이다. 시스템 프롬프트, 메시지, 대화 기록, 저장된 메모리, 첨부 문서, 도구가 여기에 해당한다.</li>
+<li>모델은 사용자를 기억하는 것이 아니라 적혀 있는 정보를 매번 처음부터 다시 읽는다.</li>
+<li>모델은 들은 내용을 알 뿐이며, 그것만으로 사용자가 어떤 사람인지 추론해 내지는 못한다.</li>
+</ul>
+<h3>3. 인지와 맥락의 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=418s">06:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=768s">12:48</a>)</h3>
+<ul>
+<li>인지는 정보를 받아들이고, 의미를 부여하고, 저장하고, 행동으로 옮기는 전 과정이다. 의사결정, 선호, 주의, 기억이 모두 포함되며 사람마다 다르다.</li>
+<li>사람은 결정을 먼저 내리고 이유를 나중에 지어내는 경우가 많다. 따라서 맥락에 자신의 모든 것을 적을 수는 없다.</li>
+<li>맥락은 '명사'(알려진 사실)이고, 인지는 '동사'(결론에 이르는 과정)이다.</li>
+<li>&quot;정직을 중시한다, 직설적으로 말한다&quot;와 같은 설명은 표면만 알려 준다. 판단 모델은 설명에 없는 상황에서 그 사람이 무엇을 할지 예측한다.</li>
+</ul>
+<h3>4. 일관성의 한계와 실습 목표 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=769s">12:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=1041s">17:21</a>)</h3>
+<ul>
+<li>같은 사람도 시점에 따라 답이 조금씩 달라지는 '인지적 편차'가 약 20% 있다. 7점 척도에서 1점 안팎의 차이는 정상 범위다.</li>
+<li>날씨나 손에 든 음료의 온도 같은 요인도 답에 영향을 준다.</li>
+<li>헤일리에 따르면 스탠퍼드의 연구에서 인간 인지를 바탕으로 만든 에이전트의 성능은 73%에 조금 못 미쳤다. 100%는 불가능하다.</li>
+<li>맥락 파일은 그 사람이 누구인지를 말해 주고, 모델은 다음에 무엇을 할지를 말해 준다.</li>
+</ul>
+<h3>5. 트윈 빌더 설정 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=1042s">17:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=1389s">23:09</a>)</h3>
+<ul>
+<li>세션 자료에 있는 'twin builder' 웹 도구를 사용한다. 입력 내용은 브라우저에만 저장되고 외부로 전송되지 않는다.</li>
+<li>순서는 트윈의 이름과 용도 정하기, 상황에 답하기, 빈 채팅에서 비교하기, AI에서 정보 수집하기, 수정과 조립, 시험이다.</li>
+<li>비교용 시험은 메모리가 없는 임시(시크릿) 채팅에서 해야 결과가 오염되지 않는다.</li>
+<li>AI가 아는 정보도 결국 사용자가 직접 말한 것이어서 편향이 많다. 사람은 자신을 실제보다 낫게 생각하는 경향이 있다.</li>
+</ul>
+<h3>6. 다섯 가지 상황에 직접 답하기 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=1390s">23:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=1899s">31:39</a>)</h3>
+<ul>
+<li>평소 보내는 그대로 답을 쓴다. 예를 들면 &quot;다시 하라&quot;는 동료의 지적, 잘 모르는 사람의 사업 계획서 검토 부탁, 저축 없이 창업하려는 친구 등이다.</li>
+<li>앞의 세 답은 트윈 프롬프트에 예시로 들어간다.</li>
+<li>나머지 두 답(실수를 알리는 메시지, 임대 계약을 고민하는 친구에 대한 답장)은 시험용으로 남겨 트윈에게 보여 주지 않는다.</li>
+<li>답은 AI를 쓰지 말고 바로 떠오르는 대로 적는다.</li>
+</ul>
+<h3>7. 빈 채팅의 답변 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=1900s">31:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=2219s">36:59</a>)</h3>
+<ul>
+<li>시험용 상황을 임시 채팅에 붙여 넣고, 답이 내 답과 얼마나 비슷한지 점수를 매긴다.</li>
+<li>실수를 알리는 답장은 지나치게 길어 &quot;대부분 틀림&quot;으로 평가했다.</li>
+<li>임대 문자 답장은 비교적 비슷했지만 실제 본인의 답보다 길었다.</li>
+<li>시연 도중 입력 칸이 잠기는 오류가 있었고, 잠금을 풀었다가 다시 잠가 해결했다.</li>
+</ul>
+<h3>8. AI에서 정보 수집하고 고치기 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=2220s">37:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=2772s">46:12</a>)</h3>
+<ul>
+<li>메모리가 켜진, 가장 오래 써 온 AI에 도구가 제공하는 긴 프롬프트를 붙여 넣으면 AI가 아는 내용을 정해진 형식으로 정리한다.</li>
+<li>결과를 7개 구역으로 나눠 검토한다. 말투, 가치와 우선순위, 결정 방식(&quot;이럴 때는 보통 이렇게, 단 이런 경우는 예외&quot;), 싫어하는 것, 전문성, 하지 말아야 할 일 등이 담긴다.</li>
+<li>AI의 추측은 직접 확인하고, 맞지 않는 내용은 빼거나 고친다.</li>
+<li>AI와 대화할 때의 말투는 사람을 대할 때와 다를 수 있으므로 주의한다.</li>
+<li>AI가 아직 모르는 점을 묻는 질문에 솔직하게 답할수록 트윈이 좋아진다.</li>
+</ul>
+<h3>9. 트윈 시험과 수정 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=2773s">46:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=3275s">54:35</a>)</h3>
+<ul>
+<li>완성한 프롬프트를 새 채팅에 넣고, 트윈에게 보여 주지 않았던 두 상황을 시험한다.</li>
+<li>첫 번째 답은 그대로 보낼 수 있을 만큼 비슷했다. 두 번째 답은 조금 길었지만, 본인도 확인했을 &quot;중도 해지 조항 확인&quot;을 먼저 짚었다.</li>
+<li>어긋난 점(길이, 말투, 입장, 지어낸 내용 등)을 기록해 교정 사항으로 추가하고 새 채팅에서 다시 시험한다. 예로 &quot;짧은 질문에는 짧게 먼저 답하기&quot;, 친구에게 &quot;Greetings&quot;로 인사하기를 추가했다.</li>
+<li>시연에서 평균 점수는 빈 채팅이 2.5점, 트윈이 4.5점이었다.</li>
+</ul>
+<h3>10. 인지 계층 사례: 할 일 목록 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=3276s">54:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=3538s">58:58</a>)</h3>
+<ul>
+<li>Claude가 메모와 이메일에서 뽑은 할 일 19건과 대기 항목 5건은 우선순위 중심이라 오히려 부담스러웠다.</li>
+<li>Twinwise의 인지 계층을 적용한 트윈은 '이번 주, 다음 주, 뒤로 미룸'처럼 시간 기준으로 다시 묶고, 그렇게 판단한 이유와 가정도 함께 보여 주었다.</li>
+<li>이유가 드러나면 잘못된 가정을 찾아 고칠 수 있다.</li>
+<li>정리하면, 맥락은 모델에게 내가 누구인지 알려 주고, 인지는 내가 어떻게 결정하는지를 다룬다.</li>
+</ul>
+<h3>11. 질의응답 (<a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=3539s">58:59</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=4QaqjebNFQk&amp;t=4002s">1:06:42</a>)</h3>
+<ul>
+<li>트윈은 평소 그 AI를 쓰는 방식에 좌우된다. 업무용으로만 쓰면 업무 중심의 트윈이 나온다.</li>
+<li>인지 모델은 미묘한 판단이 필요할 때 유용하다. 팀에서는 시간대가 다른 동료의 관점을 미리 구하거나, 서로의 표현이 뜻하는 바를 이해하는 데 쓸 수 있다.</li>
+<li>Twinwise에서는 인지 데이터의 소유권이 본인에게 있으며, 퇴사해도 본인이 가져간다. 입력된 데이터는 학습에 쓰지 않는다고 설명한다.</li>
+<li>외부 AI 모델에는 인터넷에 공개되어도 괜찮은 정보만 넣으라고 조언한다.</li>
+</ul>
+</article></details><!--fee5fec6f81b11e6ac40c523df04d045c02e921f--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

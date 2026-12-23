@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCsJ6RuBiTVWRX156FVbeaGg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">슈카월드</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="qP4qddEBSBg"><summary><span class="title">AI 안경은 돌파구가 될 수 있을까?</span><span class="core">12월 산타 랠리는 연준의 금리 인상 기조와 AI 투자 자금에 대한 우려 때문에 어려워 보인다는 것이 영상의 진단입니다. 진행자는 AI의 성능은 이미 확인되었으므로, 앞으로 주가를 움직일 조건은 대중화를 통해 투자에 걸맞은 수익을 숫자로 보여 주는 것이라고 말합니다. 후반부에는 구글의 유료 광고가 포함되어 있습니다.</span><span class="meta">2026-12-17 · 34분 23초</span><button type="button" class="star" data-star="qP4qddEBSBg" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>12월 산타 랠리는 연준의 금리 인상 기조와 AI 투자 자금에 대한 우려 때문에 어려워 보인다는 것이 영상의 진단입니다. 진행자는 AI의 성능은 이미 확인되었으므로, 앞으로 주가를 움직일 조건은 대중화를 통해 투자에 걸맞은 수익을 숫자로 보여 주는 것이라고 말합니다. 후반부에는 구글의 유료 광고가 포함되어 있습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 도입: AI 안경과 산타 랠리 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=192s">03:12</a>)</h3>
+<ul>
+<li>진행자는 직접 산 AI 안경을 소개하며, 영상 뒷부분에 구글 제미나이 유료 광고가 있다고 밝힙니다. 안경 구매는 광고가 아니라고 말합니다.</li>
+<li>외신이 꼽은 산타 랠리의 조건은 연준이 시장을 불안하게 하지 않아 금리가 안정되는 것과, AI 투자 지출에 대한 우려가 줄어 AI 주가가 오르는 것입니다.</li>
+</ul>
+<h3>2. 연준의 금리 인상 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=193s">03:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=368s">06:08</a>)</h3>
+<ul>
+<li>12월 FOMC는 트럼프 대통령의 강한 인하 요구에도 만장일치로 기준 금리를 25bp 인상했습니다. 인플레이션이 여전히 높다는 이유였습니다.</li>
+<li>대통령이 회의 직전 연준 이사들에게 이메일로 요구를 전달했다고 알려졌으나, 케빈 워시 의장은 보지 못했다고 답했고 다른 이사들도 심각하게 받아들이지 않았습니다.</li>
+</ul>
+<h3>3. 매파적 점도표와 시장 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=368s">06:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=470s">07:50</a>)</h3>
+<ul>
+<li>2027년 점도표는 9월보다 높아졌습니다. 진행자는 동결 전망 없이 1~3회의 추가 인상이 찍혔고, 인하 의견은 소수였다고 설명합니다.</li>
+<li>워시 의장은 금융 여건을 판단할 때 주식 시장에 큰 비중을 두지 않는다고 말했습니다.</li>
+<li>시장은 내년 1월 추가 인상 가능성을 80%로 보고 있다고 전합니다.</li>
+</ul>
+<h3>4. AI 투자 자금에 대한 우려 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=470s">07:50</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=619s">10:19</a>)</h3>
+<ul>
+<li>데이터 센터 건설 업체 엔스케일이 자금 조달이 끝나지 않았다며, Anthropic과 450억 달러 규모 계약을 맺고 추진하던 건설을 중단했습니다.</li>
+<li>엔스케일이 NVIDIA의 지원을 받는 만큼 우려가 NVIDIA까지 번졌고 나스닥이 약세를 보였습니다.</li>
+<li>젠슨 황은 기본급을 1달러로 낮추고 인센티브와 주식 보상도 받지 않겠다고 밝혔습니다.</li>
+<li>일론 머스크는 투자 등급이 없거나 다른 주요 수입원이 없는 기업은 희망이 거의 없다는 취지로 말해 우려를 키웠습니다.</li>
+<li>AI 기업에 들어간 투자는 약 3조 달러로 언급됩니다.</li>
+</ul>
+<h3>5. 모델 성능에서 경제성으로 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=619s">10:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=870s">14:30</a>)</h3>
+<ul>
+<li>진행자는 2026년이 모델 성능에 관심이 쏠린 해였다면, 2027년에는 그 성능으로 어떻게 돈을 벌지가 과제라고 봅니다.</li>
+<li>4대 빅테크의 AI 설비 투자는 올해 약 1,000조 원이고, 2027년에는 6개 주요 빅테크 기준으로 약 2,000조 원이 예정되어 있어 수백조 원 단위의 수익이 필요하다고 말합니다.</li>
+<li>이미지, 영상, 음성, 글은 사람이 AI 결과물인지 구별하기 어려운 수준이 되었고, AI가 만든 노래가 차트 1위에 올랐습니다.</li>
+<li>수능과 어려운 수학 문제에서도 성능이 크게 올랐고, 최근 몇 달의 변화가 지난 100년보다 크다는 수학 교수의 말을 소개합니다.</li>
+</ul>
+<h3>6. 게임 사례로 본 인간의 고정관념 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=870s">14:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1088s">18:08</a>)</h3>
+<ul>
+<li>덱 빌딩 게임 「슬레이 더 스파이어 2」를 학습한 AI가 최고 난이도에서 90%가 넘는 승률을 냈다는 커뮤니티 글을 소개합니다.</li>
+<li>진행자의 경험으로 사람의 승률은 10% 정도이며, AI는 화려해 보이는 카드 대신 사람들이 외면하던 수수한 선택지를 골랐습니다.</li>
+<li>같은 조건에서도 인간이 몰랐던 최적의 길이 있었다는 점에서, 진행자는 여러 분야에서 비슷한 일이 생길 것으로 예상합니다.</li>
+</ul>
+<h3>7. 유료 구독과 대중화 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1088s">18:08</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1198s">19:58</a>)</h3>
+<ul>
+<li>놀라운 성능과 별개로 AI 유료 구독자는 생각보다 적으므로, 이제는 매출이라는 숫자가 필요합니다.</li>
+<li>진행자는 한국의 AI 유료 구독 비중이 높아 시험 무대가 될 수 있다고 보며, 한국에서 대중화에 성공하면 세계에서도 성공할 것이라고 말합니다.</li>
+</ul>
+<h3>8. AI 안경 시연 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1198s">19:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1530s">25:30</a>)</h3>
+<ul>
+<li>12월 10일에 출시된 삼성·구글·젠틀몬스터 협업 AI 안경은 제미나이를 탑재했고 카메라, 마이크, 스피커를 갖췄습니다. 가격은 약 65만~70만 원입니다.</li>
+<li>길 안내, 회의 자료 요약, 실시간 번역을 지원합니다. 번역은 휴대전화의 구글 번역기와 연동되며 약 0.39초로 소개됩니다.</li>
+<li>촬영할 때 불빛이 깜빡이고 답변 소리가 주변에 들려, 몰래 촬영이나 부정행위에 쓰기 어렵다고 설명합니다.</li>
+<li>눈앞의 수학 문제를 풀어 주는 모습을 시연하며, 화면이 눈앞에 표시되는 기능까지 생기면 널리 쓰일 것이라고 말합니다.</li>
+</ul>
+<h3>9. 유료 광고: 제미나이와 나노 바나나 3 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1530s">25:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1825s">30:25</a>)</h3>
+<ul>
+<li>구글 AI 울트라 구독자가 두 배 이상 늘었고 제미나이 앱 사용량이 최고치를 기록했다고 소개합니다.</li>
+<li>나노 바나나는 출시 30일이 되기 전에 50억 장이 넘는 이미지를 생성했다고 말합니다.</li>
+<li>새 버전은 사진의 배경, 사물, 글자를 별도 레이어로 분리해 옮기거나 바꿀 수 있고, Adobe 같은 도구와 연동됩니다.</li>
+<li>대략 그린 아이디어를 완성된 그림이나 3D 형태로 만들고, 제품 모델 사진과 도트 캐릭터도 만들 수 있습니다.</li>
+</ul>
+<h3>10. 스타일 팩과 2027년 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=1825s">30:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=qP4qddEBSBg&amp;t=2057s">34:17</a>)</h3>
+<ul>
+<li>스타일 팩은 글꼴이나 미감 같은 고유한 스타일을 저장해 다른 결과물에 적용하고 공유하는 기능입니다.</li>
+<li>뷰티 크리에이터 이사배와 협업한 메이크업 스타일을 진행자와 직원 사진에 적용해 보여 줍니다.</li>
+<li>진행자는 1,000조~2,000조 원의 투자가 들어가는 만큼, 많은 사람이 실제로 쓸 수 있는 도구를 통한 대중화가 2027년의 승부처가 될 것이라고 전망합니다.</li>
+</ul>
+</article></details><!--bd0a2d5e5a3594dab5773170359815b51c7a0d91--><details id="eWecZQo_Hsw"><summary><span class="title">19년 권력에서 내려간 네타냐후 전 총리</span><span class="core">영상은 이스라엘에서 네타냐후가 총리직에서 물러나고 전 참모총장 가디 아이젠코트가 새 총리가 된 과정을 설명합니다. 진행자에 따르면 아이젠코트 측은 총선에서 리쿠드보다 적은 의석을 얻었지만, 성향이 서로 크게 다른 정당들이 반 네타냐후로 결집하고 일부가 기권하면서 정권을 잡았습니다. 새 총리도 안보 문제에서는 초강경 성향이어서 전쟁이 곧 끝난다고 보기는 어렵지만, 사법 개혁 문제에서는 네타냐후와 정반대의 입장을 취하고 있습니다.</span><span class="meta">2026-12-15 · 26분 42초</span><button type="button" class="star" data-star="eWecZQo_Hsw" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>영상은 이스라엘에서 네타냐후가 총리직에서 물러나고 전 참모총장 가디 아이젠코트가 새 총리가 된 과정을 설명합니다. 진행자에 따르면 아이젠코트 측은 총선에서 리쿠드보다 적은 의석을 얻었지만, 성향이 서로 크게 다른 정당들이 반 네타냐후로 결집하고 일부가 기권하면서 정권을 잡았습니다. 새 총리도 안보 문제에서는 초강경 성향이어서 전쟁이 곧 끝난다고 보기는 어렵지만, 사법 개혁 문제에서는 네타냐후와 정반대의 입장을 취하고 있습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 새 정부 출범과 아이젠코트의 배경 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=120s">02:00</a>)</h3>
+<ul>
+<li>12월 10일에 새 정부가 공식 출범했고, 아이젠코트가 이스라엘의 15번째 총리로 선출되어 제38대 정부를 구성했습니다.</li>
+<li>네타냐후는 은퇴하지 않고 야당 지도자로 남아 다음 총리에 도전하겠다고 밝혔습니다.</li>
+<li>아이젠코트는 1960년생으로, 북아프리카 모로코계 유대인이며 노동자 가정에서 자랐습니다. 유럽계가 주류였던 이스라엘 총리들과는 출신이 다릅니다.</li>
+</ul>
+<h3>2. 네타냐후와의 대비, 그리고 강경한 군 경력 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=120s">02:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=285s">04:45</a>)</h3>
+<ul>
+<li>네타냐후는 학자 집안 출신으로 MIT에 진학하고 보스턴 컨설팅 그룹에서 일한 엘리트입니다. 반면 아이젠코트는 병사로 입대해 40년 넘게 복무하며 참모총장까지 올랐습니다.</li>
+<li>아이젠코트는 이스라엘을 공격하는 지역은 완전히 파괴해야 하며, 민간인 거주지라도 군사 기지로 간주해야 한다는 강성 발언으로 알려져 있습니다.</li>
+<li>그를 참모총장으로 발탁한 사람이 네타냐후였고, 2023년 10월 전쟁 이후에는 장관급으로 네타냐후 내각에 참여하기도 했습니다.</li>
+<li>이후 그는 네타냐후의 비상내각이 지나치게 우유부단하다고 비판하며 멀어지기 시작했습니다.</li>
+<li>참고로 자막에는 04:45부터 06:02까지의 내용이 없어, 이 구간은 요약에서 빠져 있습니다.</li>
+</ul>
+<h3>3. 총선 결과와 반 네타냐후 연합 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=362s">06:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=570s">09:30</a>)</h3>
+<ul>
+<li>진행자는 이스라엘에는 좌파가 없고 우파의 농도만 다르며, 아이젠코트는 스스로를 중도 우파라고 말한다고 설명합니다.</li>
+<li>10월 27일 총선(120석)에서 리쿠드는 27석, 아이젠코트의 야샤르당은 21석을 얻었고, 친 네타냐후 진영(53석)이 반 네타냐후 진영보다 많았습니다.</li>
+<li>그러나 친 네타냐후 진영에서 이탈자가 나오고 아랍계 정당이 가세하면서, 아랍계부터 우파와 초정통파까지 참여하는 이례적인 연합이 만들어졌습니다.</li>
+<li>12월 10일 신임 투표 결과는 찬성 58표, 반대 50표, 기권 11표였습니다. 과반에 미달해도 찬성이 반대보다 많으면 선출되기 때문에 총리가 되었습니다.</li>
+<li>네타냐후 쪽에 서야 할 세력이 기권한 것이 결정적이었습니다.</li>
+</ul>
+<h3>4. 초정통파 병역 면제 합의와 반발 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=571s">09:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=807s">13:27</a>)</h3>
+<ul>
+<li>아이젠코트 측은 초정통파(하레디)의 병역 면제를 유지하는 절충안을 약속하고 통합 토라 유대교 정당과 연립 정부 구성에 합의했습니다.</li>
+<li>그는 과거에 병역 면제 폐지를 약속했기 때문에 큰 비판을 받았고, 이에 반발한 의원 5명이 이탈표를 던졌습니다.</li>
+<li>아이젠코트는 정치에서는 하나를 주고 하나를 받는 유연한 타협이 필요하며, 총선에서 압도적으로 밀어주었다면 말을 바꾸지 않았을 것이라고 답했습니다.</li>
+<li>또한 군 훈련 중에 기관총 탄환을 머리에 맞은 뒤로 열린 사고를 갖게 되었다는 농담도 했습니다.</li>
+<li>초정통파 의원들은 주택부, 교육부, 내무부 장관 등의 자리를 받았습니다.</li>
+</ul>
+<h3>5. 강경한 대외 정책과 트럼프의 반응 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=808s">13:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=920s">15:20</a>)</h3>
+<ul>
+<li>아이젠코트는 전쟁이 아직 끝나지 않았다며, 가자 지구에서 하마스의 통치와 군사력을 해체하고 테러에 타협 없이 대응하겠다고 선언했습니다.</li>
+<li>그는 이란도 여전히 심각한 위협이라고 말했고, 트럼프 대통령을 강하게 지지하며 기존의 안보 합의를 존중하겠다고 밝혔습니다.</li>
+<li>트럼프는 아이젠코트가 훌륭한 지도자가 될 것 같다고 평가하며, 직접 전화해 축하하고 조만간 미국에서 만나자고 했습니다.</li>
+</ul>
+<h3>6. 야당 지도자가 된 네타냐후 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=922s">15:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1018s">16:58</a>)</h3>
+<ul>
+<li>네타냐후는 SNS에서 자신을 '차기 총리'로 소개하고, 토요일 밤 텔아비브 카플란 광장에서 열리는 집회에 참여해 달라고 호소했습니다.</li>
+<li>그는 아이젠코트가 총리가 되려고 아랍인들과 손을 잡아 나라를 배신했다고 비난했습니다.</li>
+<li>네타냐후는 이전에도 두 차례 총리직에 복귀한 적이 있습니다. 진행자는 4기 재임이 어려워 보이지만 알 수 없다고 말합니다.</li>
+</ul>
+<h3>7. 강경해지는 여론 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1021s">17:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1126s">18:46</a>)</h3>
+<ul>
+<li>진행자가 소개한 조사에 따르면 가자 지구 주민 추방에는 70~80%가 찬성하며, 이스라엘 국적 아랍계 시민의 추방에도 유대인의 50% 이상이 찬성합니다.</li>
+<li>종교성은 소폭 강해지고 있고, 젊은 세대일수록 더 강경하며 팔레스타인 국가 수립에 대한 지지가 낮습니다.</li>
+<li>아이젠코트 역시 두 국가 해법은 망상일 뿐이라며 반대합니다.</li>
+</ul>
+<h3>8. 최대 쟁점이었던 사법 개혁 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1126s">18:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1380s">23:00</a>)</h3>
+<ul>
+<li>네타냐후 정부는 대법원의 권한을 제한하고 법관 임명에 대한 선출직의 영향력을 키우는 개혁을 추진했으며, 실제로 여러 개혁안이 통과되었습니다.</li>
+<li>네타냐후는 성문 헌법이 없는 상황에서 대법원의 권한이 지나치게 크며, 선출된 권력을 억제해서는 안 된다고 주장했습니다.</li>
+<li>반대 측은 행정부와 입법부를 장악한 네타냐후가 사법부까지 통제하면 견제와 균형이 무너진다고 비판했습니다.</li>
+<li>네타냐후는 세 건의 부패 혐의로 재판을 받고 있어 '방탄' 입법이라는 비판도 받았고, 대규모 반정부 시위가 일어났습니다.</li>
+<li>여론 조사에서 사법 개혁 자체에는 84%가 동의했지만, 네타냐후의 개혁안에 대한 지지율은 낮았습니다.</li>
+<li>사법 개혁은 이번 총선에서 치안이나 생활비만큼, 혹은 그 이상으로 중요한 의제가 되었습니다.</li>
+</ul>
+<h3>9. 사법 개혁 철회와 네타냐후를 겨냥한 조치 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1380s">23:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1536s">25:36</a>)</h3>
+<ul>
+<li>아이젠코트는 사법 개혁 폐지를 핵심 공약으로 내세웠고, 총선 직후 관련 법안을 철회해 원상 복구했다고 진행자는 설명합니다.</li>
+<li>그는 이것이 정치적 보복이 아니라 위험한 내용을 바로잡는 상식적인 조치라고 주장합니다.</li>
+<li>총리 임기를 8년으로 제한하는 방안과 형사 기소된 사람의 총리 취임을 막는 방안이 거론되고 있습니다.</li>
+<li>2023년 10월 7일 사태를 조사하자는 목소리도 있습니다. 네타냐후가 관련 첩보를 무시했다는 소문이 있기 때문인데, 진행자는 이를 확인되지 않은 소문으로 다룹니다.</li>
+</ul>
+<h3>10. 재판 전망과 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1538s">25:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=eWecZQo_Hsw&amp;t=1590s">26:30</a>)</h3>
+<ul>
+<li>네타냐후는 모든 혐의를 부인하고 있고, 사면을 요청했지만 아직 승인되지 않았습니다.</li>
+<li>아이젠코트는 민주주의와 사법부 독립, 언론 자유를 지키고 갈등을 치유하겠다고 말했습니다.</li>
+<li>진행자는 총리 교체를 계기로 전쟁이 빨리 끝날 수 있을지 지켜보겠다며 영상을 마칩니다.</li>
+</ul>
+</article></details><!--fe78daf06526df17a26d900a73752bc69a196271--><details id="rf4jGjNm0H8"><summary><span class="title">확실하게 망한 것 같은 글로벌 조별과제</span><span class="core">12월에도 반팔 차림과 초여름 수준의 기온이 나타나는 이상 고온 현상은 1950년 이후 가장 강력한 '고질라 엘니뇨'와 가속화된 지구 온난화에서 비롯된 결과입니다. 이러한 기후 변화 속에서 유엔 기후변화협약 총회의 합의가 17년 만에 결렬되어 국제적인 공동 대응은 난항을 겪고 있으며, 태평양 수온 상승으로 페루의 멸치 어업이 마비되면서 전 세계 양식 사료와 수산물 가격이 연쇄적으로 오르고 있습니다. 동시에 한반도 주변 바다에서는 도루묵 같은 한류성 어종이 급감하는 대신 방어와 참다랑어 같은 난류성 어종의 어획량이 늘어나고 있어, 최근 타결된 태평양 참다랑어 어획량 쿼터 확대가 향후 국내 수산물 공급과 가격에 변화를 가져올지 주목되고 있습니다.</span><span class="meta">2026-12-12 · 33분 35초</span><button type="button" class="star" data-star="rf4jGjNm0H8" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>12월에도 반팔 차림과 초여름 수준의 기온이 나타나는 이상 고온 현상은 1950년 이후 가장 강력한 '고질라 엘니뇨'와 가속화된 지구 온난화에서 비롯된 결과입니다. 이러한 기후 변화 속에서 유엔 기후변화협약 총회의 합의가 17년 만에 결렬되어 국제적인 공동 대응은 난항을 겪고 있으며, 태평양 수온 상승으로 페루의 멸치 어업이 마비되면서 전 세계 양식 사료와 수산물 가격이 연쇄적으로 오르고 있습니다. 동시에 한반도 주변 바다에서는 도루묵 같은 한류성 어종이 급감하는 대신 방어와 참다랑어 같은 난류성 어종의 어획량이 늘어나고 있어, 최근 타결된 태평양 참다랑어 어획량 쿼터 확대가 향후 국내 수산물 공급과 가격에 변화를 가져올지 주목되고 있습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 12월 이상 고온과 계절을 잃은 국내 날씨 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=248s">04:08</a>)</h3>
+<ul>
+<li>12월에 반팔을 입고 다니는 사례가 등장하고, 예년보다 포근한 날씨 덕분에 짧은 하의에 롱부츠를 맞춰 입는 이른바 '서순라길 룩'(조선시대 종묘 순찰 관청인 순라청 서쪽에 위치한 종로구 길 이름인 서순라길에서 유래한 표현)이 유행할 정도로 이례적인 초겨울 날씨가 이어지고 있습니다.</li>
+<li>서울에서는 12월 1일부터 4일까지 연일 영상 10도를 넘겼고 12월 2일에는 16도까지 올랐으며, 같은 날 제주도는 25.4도로 1971년 관측 이래 12월 최고치를, 대구는 20.8도로 119년 만의 12월 최고치를 기록하는 등 전국 곳곳에서 초여름과 비슷한 기온이 나타났습니다.</li>
+<li>올해 여름 국내 동남쪽 지역 기온이 42.5도까지 치솟아 대한민국 역사상 가장 더운 날을 기록한 데 이어, 초겨울까지 더위가 가시지 않으면서 올해가 1968년 이후 가장 더운 초겨울이 될 것으로 전망되고 있습니다.</li>
+</ul>
+<h3>2. 겨울 축제·스키장 타격과 해양성 기후처럼 변한 한반도 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=249s">04:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=486s">08:06</a>)</h3>
+<ul>
+<li>12월 23일부터 대형 얼음 조형물 전시가 포함된 '겨울왕국 페스티벌'을 준비하던 충북 제천시는 영상 10도를 웃도는 기온과 16도에 달하는 낮 날씨 때문에 얼음이 녹을 위기에 처했으며, 스키장들도 눈이 내리지 않는 상황에서 인공 눈을 뿌리던 중 폭우까지 겹치면서 잇따라 임시 휴장을 공지하고 있습니다.</li>
+<li>기상청 예보에 따르면 올겨울 기온은 12월과 2월에 평년보다 높고 1월에도 대체로 높을 확률이 80~90%에 달하는 반면, 평년보다 추울 확률은 10%에 불과합니다.</li>
+<li>한반도 주변 해수면 온도 역시 12월부터 2월까지 평년보다 높게 유지될 것으로 예측되며, 겨울철 대륙성 고기압 대신 바다가 따뜻해지면서 나타나는 해양성 기후와 비슷한 포근한 날씨가 이어지고 있습니다. (중간에 화제성 사진인 카리나의 산타 복장 언급과 채팅 반응에 대한 여담이 잠시 이어진 뒤 엘니뇨 설명으로 넘어갑니다.)</li>
+</ul>
+<h3>3. 관측 범위를 벗어난 '고질라 엘니뇨'와 내년 폭염 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=487s">08:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=664s">11:04</a>)</h3>
+<ul>
+<li>올겨울이 이처럼 따뜻한 주된 이유는 태평양 해수면 온도가 상승하는 엘니뇨 현상 때문이며, 현재 발생한 엘니뇨는 1950년 이후 기록된 모든 엘니뇨 가운데 가장 강력한 수준입니다.</li>
+<li>세계기상기구는 이번 엘니뇨가 기존의 '약함', '보통', '강함', '매우 강함'이라는 분류에 들어맞지 않을 정도로 관측 차트 범위를 완전히 벗어난 이상 현상이라고 평가했고, 일부 해외 언론에서는 이를 '고질라 엘니뇨'라고 부르고 있습니다.</li>
+<li>올해 태평양 수온은 30년 평균보다 3도 이상 높고 해수면 온도 역시 산업화 이전 평균 대비 2도를 넘어섰기 때문에, 내년에도 역대 가장 더운 해가 될 가능성이 매우 높다는 전망이 나오고 있습니다.</li>
+</ul>
+<h3>4. 가속화되는 지구 온난화와 11월 북극·시베리아 이상 고온 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=665s">11:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=837s">13:57</a>)</h3>
+<ul>
+<li>한 달 평균 지구 기온이 산업화 이전보다 1.5도 상승하는 데는 26년이 걸렸지만 2도 상승까지는 10년밖에 걸리지 않았으며, 인공지능 모델들이 2034~2035년경으로 예상했던 2도 돌파 시점이 2027년에도 도달할 수 있다는 관측이 나오고 있습니다.</li>
+<li>파리 협정에서 설정한 섭씨 2도 상한선은 단기 기록이 아니라 수년에서 10년 단위의 장기 평균을 기준으로 판단하기 때문에 협정이 공식적으로 깨진 것은 아니지만, 11월 28일 전 세계 평균 기온은 산업화 이전보다 2.3도 높아 단일 기준 역대 최고치를 기록했습니다.</li>
+<li>올해 11월은 1940년 기상 관측 시작 이래 가장 비정상적으로 따뜻했던 12일이 모두 포함되었을 만큼 1960~1970년대 9월 말이나 10월 초와 비슷한 기온을 보였고, 북극 기온은 평년보다 최대 16도 이상, 러시아 시베리아 일부 지역은 11월 30일 기준 평년보다 17.7도 상승했습니다.</li>
+</ul>
+<h3>5. 제31차 유엔 기후변화협약 총회 합의 결렬과 미국의 불참 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=838s">13:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1016s">16:56</a>)</h3>
+<ul>
+<li>전 세계 198개국이 가입한 제31차 유엔 기후변화협약 총회가 지난달 터키에서 열렸으나, 17년 만에 공동 합의문을 발표하지 못하고 결렬되었습니다.</li>
+<li>합의 실패의 핵심 쟁점은 지구 온난화의 주범으로 '화석 연료'를 명시할지 여부였으며, 석유를 생산할 뿐 소비는 선진국과 산업 국가들이 하면서 왜 산유국에 책임을 돌리느냐는 반발이 부딪히며 문구 채택이 무산되었습니다.</li>
+<li>한편 미국은 이번 총회에 국가 대표단을 보내지 않았을 뿐만 아니라 상위 협약인 유엔기후변화협약(UNFCCC)에서도 탈퇴하여, 국제 사회의 기후 변화 공동 대응이 큰 난관에 부딪혀 있습니다.</li>
+</ul>
+<h3>6. 슈퍼 엘니뇨가 덮친 페루 어업 마비와 멸치·바다사자 피해 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1017s">16:57</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1257s">20:57</a>)</h3>
+<ul>
+<li>태평양 수온 급등의 직격탄을 맞은 남미 국가들 가운데 페루는 어업 및 양식업에 비상사태를 선포했으며, 봄철 멸치 조업이 75% 줄어든 데 이어 가을 시즌 멸치 조업은 아예 전면 취소되어 2027년 중반까지 어업 마비가 이어질 전망입니다.</li>
+<li>바닷물이 뜨거워지면서 멸치가 차가운 물을 찾아 그물이 닿지 않는 깊은 바다로 내려간 결과, 먹이를 구하지 못한 페루 바다사자 전체 개체 중 15%에 해당하는 약 1만 마리가 굶어 죽거나 아사 위기에 놓였습니다.</li>
+<li>페루에서는 3분기 어분 생산량이 73%, 9~11월 어유 생산량이 70% 감소했고 일자리 7만 8,000개가 사라진 데 이어 4만 개가 추가로 감소할 것으로 예상되며, 엘니뇨에 따른 물가 폭등으로 4년 만에 금리 인상을 단행했습니다.</li>
+</ul>
+<h3>7. 전 세계 어분 사료 가격 폭등과 양식 생선 물가 상승 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1258s">20:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1400s">23:20</a>)</h3>
+<ul>
+<li>페루는 우리가 소비하는 오징어의 주요 산지일 뿐만 아니라 전 세계 어분의 20%를 생산하며, 페루를 포함한 인근 3개국이 전 세계 양식 어류 주원료인 어분 생산량의 3분의 2를 담당하고 있습니다.</li>
+<li>전 세계 어업 생산량의 절반이 양식업에서 나오고 있어, 페루를 비롯한 주요 생산국의 멸치 어획량 동반 감소는 양식장 사료 가격 상승으로 직결되고 있습니다.</li>
+<li>최근 몇 달 동안 양식장 어분 가격은 최대 40% 급등했고 어유 가격은 그보다 더 빠르게 오르면서 톤당 가격이 두 배에서 세 배까지 치솟을 우려가 커졌으며, 일본에서는 이미 도미와 줄무늬전갱이가 30%, 방어가 15% 이상 인상되었습니다.</li>
+</ul>
+<h3>8. 한류성 어종 급감과 동해안 방어·참다랑어 어획량 증가 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1401s">23:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1672s">27:52</a>)</h3>
+<ul>
+<li>국내 수산업에서는 수온 상승으로 한류성 어종이 잡히지 않으면서 도루묵 가격이 지난해보다 70% 이상 올라 열 마리에 6만 원 수준까지 치솟았습니다.</li>
+<li>반대로 온대성·난류성 어종인 방어와 참다랑어의 동해안 어획량은 크게 늘어나, 과거 서해와 남해에서 주로 잡히던 방어가 동해에서 두 배가량 많이 잡히고 있으며 강원 지역 참다랑어 어획량도 2020년 31톤에서 올해 438톤으로 14배 증가했습니다.</li>
+<li>통조림용으로 원양에서 잡는 작은 가다랑어와 달리 대형 횟감용인 참다랑어의 산지 가격은 크게 떨어졌지만, 초저온 급냉·가공 유통 시설 부족과 유통 구조의 문제, 그리고 국가별 어획량 쿼터(국내 연간 총 1,200톤, 대형어 500톤 한도) 초과 시 육지 반입이 금지되어 폐기하거나 방류해야 하는 규제 때문에 소비자 가격은 쉽게 내려가지 않고 있습니다.</li>
+</ul>
+<h3>9. 태평양 참다랑어 어획 쿼터 협상과 국내 참치회 가격 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=1673s">27:53</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=rf4jGjNm0H8&amp;t=2003s">33:23</a>)</h3>
+<ul>
+<li>일본에서도 올해 4월부터 대형 참다랑어 어획량이 두 배 가까이 늘어 조기에 할당량을 소진하면서 어획량 증량을 요구했고, 이에 한국·일본·멕시코 등 주요 조업국들은 올해 8월 태평양 전체 수역의 쿼터를 18% 늘리는 데 합의했습니다.</li>
+<li>국가별 배분을 두고 기존 쿼터(일본 8,421톤, 한국 500톤)에서 일률적으로 25%씩 늘리자는 일본의 주장과, 절반은 균등 배분하고 나머지 절반은 비율대로 나누자는 한국의 절충안이 맞섰습니다.</li>
+<li>12월 5일까지 열린 중서부태평양수산위원회 회의에서 소형어 한도를 조정해 대형어 몫을 늘리는 방식으로 타협이 이루어지면서 일본은 1,500톤 늘어난 약 1만 톤, 한국은 76% 증가한 880톤으로 확대될 예정이며, 양식 생선 가격이 오르는 상황에서 공급이 늘어난 국내산 참다랑어가 기존 수산물을 대체하며 가격 안정으로 이어질지 주목됩니다.</li>
+</ul>
+</article></details><!--f86860401319fa8632607a6e0ad02c576cae9c0c--><details id="Q1WH_V74n24"><summary><span class="title">나도 65세까지 다닐 수 있을까?</span><span class="core">한국 경제는 반도체 수출 급증과 대규모 설비·건설 투자, 103조 원 규모의 제5차 국가철도망 계획 및 825조 원의 정부 예산 지출에 힘입어 4%대 GDP 성장 전망이 나올 만큼 거시 지표상 호황을 보이고 있으나, 정작 실질소득 감소와 주가 하락, 높은 주담대 금리로 인해 민간소비만 뒷걸음질치는 극심한 'K자 양극화'를 겪고 있습니다. 이러한 가운데 12월 3일 발의된 65세 정년 연장법은 2029년부터 단계적으로 정년을 늘리고 정년 이전 퇴직 희망자에게 1년씩 의무 재고용을 보장해 연금 공백을 메우려 하지만, 현행 정년제의 수혜가 일부 대기업과 정규직에 편중되어 있는 것이 현실입니다. 과거 60세 정년 의무화 이후 청년 고용이 11만 명 감소했던 사례와 세계 최고 수준의 연공서열 임금 격차를 고려할 때, 정년 연장 논의와 함께 임금체계 개편 및 청년·비정규직 보호 대책이 반드시 병행되어야 합니다.</span><span class="meta">2026-12-11 · 31분 3초</span><button type="button" class="star" data-star="Q1WH_V74n24" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>한국 경제는 반도체 수출 급증과 대규모 설비·건설 투자, 103조 원 규모의 제5차 국가철도망 계획 및 825조 원의 정부 예산 지출에 힘입어 4%대 GDP 성장 전망이 나올 만큼 거시 지표상 호황을 보이고 있으나, 정작 실질소득 감소와 주가 하락, 높은 주담대 금리로 인해 민간소비만 뒷걸음질치는 극심한 'K자 양극화'를 겪고 있습니다. 이러한 가운데 12월 3일 발의된 65세 정년 연장법은 2029년부터 단계적으로 정년을 늘리고 정년 이전 퇴직 희망자에게 1년씩 의무 재고용을 보장해 연금 공백을 메우려 하지만, 현행 정년제의 수혜가 일부 대기업과 정규직에 편중되어 있는 것이 현실입니다. 과거 60세 정년 의무화 이후 청년 고용이 11만 명 감소했던 사례와 세계 최고 수준의 연공서열 임금 격차를 고려할 때, 정년 연장 논의와 함께 임금체계 개편 및 청년·비정규직 보호 대책이 반드시 병행되어야 합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 사상 최대 수출 행진과 대규모 반도체·건설 투자 호황 (<a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=370s">06:10</a>)</h3>
+<ul>
+<li>11월 한국 수출이 전년 동월 대비 100% 증가하며 월 기준 역대 최대 실적을 다시 경신했습니다. 전체 수출의 51.8%를 차지하며 사상 처음으로 비중 50%를 넘긴 반도체 수출이 작년 대비 265% 늘었고, 반도체를 제외한 품목 수출도 35% 증가해 컴퓨터, 석유제품, 화장품(53% 증가), 선박(35% 증가), 김을 비롯한 농수산식품까지 대다수 품목이 역대 1~2위 실적을 기록했습니다.</li>
+<li>연초 4,500조 원 규모의 반도체 클러스터 투자 계획이 발표된 데 이어 삼성전자만 해도 연평균 40조 원이 넘는 건설 투자가 예정되어 있으며, 이에 따라 반도체·산업용 기계와 설비투자 지수가 급등하고 송전망, 원전, 댐 등 기반 토목 공사 수요도 크게 늘고 있습니다.</li>
+<li>정부가 연평균 24만 호(총 119만 호) 규모의 대규모 주택 공급 계획을 내놓고 LH 역시 '최단기 착공', '속도전'을 강조하면서, 2026년 토목·건설업 성장률이 26%, 건축업 성장률이 11%를 기록해 1970~80년대 고도성장기를 연상시키는 건설·투자 회복세가 나타나고 있습니다.</li>
+</ul>
+<h3>2. 103조 원 국가철도망·825조 원 예산과 4%대 성장률 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=370s">06:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=642s">10:42</a>)</h3>
+<ul>
+<li>12월 2일 발표된 제5차 국가철도망 구축 계획(2026~2035년)은 4차 계획의 2.5배인 103조 원(약 100조 원) 규모로, 국내 철도 영업거리를 4,496km에서 5,827km로 약 30% 확장하며 비수도권 53조 7천억 원, 수도권 35조 9천억 원(GTX 21조 6천억 원 포함), 물류·철도망 개선에 14조 원을 투입합니다. 지방 신공항 10여 곳 추진과 맞물려 철도 노선과 예산을 둘러싼 지역 간 경쟁도 치열해지고 있습니다.</li>
+<li>국회 본회의를 통과한 예산안 또한 정부안보다 4조 1천억 원 증액된 825조 원으로 전년 대비 약 100조 원(13.3%) 늘었으며, 2027년부터 지방 국립대 등록금 전액 무료 정책 등이 담겼습니다.</li>
+<li>국민소득 항등식(<code>민간소비 + 투자 + 정부지출 + 순수출</code>)에서 투자, 정부지출, 순수출이 동시에 급증함에 따라 한국은행은 내년 실질 GDP 성장률 전망치를 기존 2.2~2.9%에서 4.1%로 대폭 상향했고, 가격 상승 효과를 포함한 명목 GDP 성장률은 23.6%에 이릅니다.</li>
+</ul>
+<h3>3. 호황 속 홀로 역행하는 민간소비와 K자 양극화 (<a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=642s">10:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1035s">17:15</a>)</h3>
+<ul>
+<li>역대급 수출과 투자, 재정 지출에도 불구하고 민간소비만은 전망치가 오히려 하향 조정되며 올해 4%대 성장을 가로막아 성장률을 3.9% 수준으로 끌어내리고 있습니다.</li>
+<li>물가를 반영한 실질소득이 마이너스 흐름을 보이는 가운데 소매판매 증가율이 전반적으로 부진해 10월 감소폭이 6년 만에 가장 컸으며, 자동차·컴퓨터·통신기기 등 내구재(-5.9%)와 음식료품 등 비내구재 소비가 함께 줄었습니다. 한국은행 총재도 주식시장 침체와 투자 손실이 하반기 민간소비 위축의 요인이라고 진단했습니다.</li>
+<li>주가 하락과 고물가, 약 14~15년 만의 최고 수준인 4.98~5%대 주택담보대출 금리가 겹치면서 94주 연속 오르던 서울 아파트 매매가격도 약 2년 8개월 만에 하락(-0.01%)으로 돌아섰고, 대치동 은마아파트·반포자이·잠실 엘스 등 주요 단지에서 직전 거래 대비 수억 원 낮춘 매물이 나오고 있습니다.</li>
+<li>정부는 민생 프로젝트와 소상공인 지원, 공공·민간 일자리 20만 개 이상 확대 대책을 통해 '쉬었음 청년'의 취업을 돕고 소비 성향이 높은 청년층의 소비를 살리려 하고 있으나 단기간에 내수가 살아나기는 쉽지 않은 상황입니다.</li>
+</ul>
+<h3>4. 2037년 65세 정년 연장법 발의와 단계적 시행·재고용 구조 (<a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1035s">17:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1296s">21:36</a>)</h3>
+<ul>
+<li>12월 3일 국회 특위에서 생산연령인구 감소 대응과 국민연금 수급 공백 해소, 노인 빈곤 완화를 위해 2037년까지 법정 정년을 현행 60세에서 65세로 늘리는 고령자고용법 개정안이 발의되었습니다.</li>
+<li>개정안은 2028년까지 정년 60세를 유지한 뒤 2029년 61세를 시작으로 2년마다 한 살씩 상향해 2037년에 만 65세 정년을 완성하는 단계적 방식입니다.</li>
+<li>상향 과도기에 정년을 맞는 세대의 불이익을 보완하기 위해 65세 도달 전까지 퇴직 희망자에게 1년씩 의무 재고용(사업주가 정당한 사유 없이 제외 불가)을 부여했습니다. 이에 따라 1968년생이 첫 수혜자가 되고, 1972년생부터 만 65세까지 근무를 확보하며, 1973년생부터는 재고용 절차 없이 65세 정년이 적용됩니다.</li>
+<li>이 안은 10개월간 논의에도 조속한 일괄 연장을 주장한 노동계(연금 공백 5년 해소)와 일본식 퇴직 후 재고용을 요구한 경영계(인건비 부담 및 청년 채용 위축 우려)가 합의에 실패하면서 양측 입장을 절충해 만든 결과물입니다.</li>
+</ul>
+<h3>5. 현행 정년 제도의 법적 의미와 대기업·정규직 편중 논란 (<a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1296s">21:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1598s">26:38</a>)</h3>
+<ul>
+<li>현행 고령자고용법 제19조는 기업이 정년제를 둘 경우 60세 미만으로 정하지 못하게 금지하는 근로자 보호 규정이지 모든 기업에 정년제를 강제하는 것은 아니며, 실제로 정년제를 도입한 기업은 대기업 등 전체의 약 20%에 불과합니다.</li>
+<li>100인 미만 사업체 등 대다수 직장에서는 경영상 사유나 권고사직 등으로 주된 직장에서 퇴직하는 평균 연령이 약 50세 수준이며, 기간제 비정규직은 원칙적으로 정년 적용 대상에서 제외됩니다(무기계약직은 대상 포함 가능).</li>
+<li>이 때문에 정년 연장의 혜택이 일부 대기업과 정규직에게만 돌아가고 사회 약자인 비정규직과 청년층은 배제되거나 피해를 본다는 비판이 나옵니다. 정부도 법안을 존중한다면서도 청년·기업 등 이해관계자 의견 수렴과 세대 상생을 강조하며 가칭 '정년 연장 및 상생고용 추진단' 설립 계획을 밝혔습니다.</li>
+</ul>
+<h3>6. 청년 고용 위축 우려와 임금체계 개편·일본 판례의 시사점 (<a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1598s">26:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Q1WH_V74n24&amp;t=1850s">30:50</a>)</h3>
+<ul>
+<li>한국은행 분석에 따르면 2016년 60세 정년 의무화 시행 이후 2024년까지 청년층 임금근로자 고용이 약 11만 명(6.9%) 감소했으며, 정년 연장으로 고령 근로자가 1명 늘어나면 청년 근로자가 최대 1.5명 줄어드는 것으로 추정되었습니다.</li>
+<li>특히 한국은 30년 차 임금이 1년 차의 3.4배에 달해 연공성이 강하다는 일본(2.5배)보다도 임금 연공 격차가 훨씬 크기 때문에, 임금 개편 없이 정년만 늘리면 기업 부담이 급증해 청년 채용이 위축될 가능성이 높습니다.</li>
+<li>화자는 임금피크제나 임금체계 개편, 노동시장 유연화가 함께 논의되어야 한다고 강조하면서도, 일본 대법원이 '동일 노동 동일 임금'을 근거로 정년 후 재고용 근로자의 임금 삭감을 불법·위헌으로 판단해 올해 10월부터 동일 임금을 지급하게 된 사례를 들어 이해관계 조율이 매우 어렵다고 지적합니다.</li>
+<li>결국 고령화 시대에 정년 연장 자체는 필요하지만, 청년과 비정규직 등 취약계층의 고용을 지킬 수 있는 보완 대책이 먼저 마련되어야 한다는 점을 강조하며 영상을 마무리합니다.</li>
+</ul>
+</article></details><!--ebe1b7cd6164294d9c9cd603426fbcd85081170f--><details id="-2CmSWwXTGY"><summary><span class="title">가치투자의 대가 워런 버핏 96세로 별세</span><span class="core">1930년생으로 만 96세에 별세한 '오마하의 현인' 워런 버핏은 60년간 버크셔 해서웨이를 통해 연평균 19.7%의 복리 수익률을 기록하며 전 세계 투자자들의 귀감이 된 인물이었습니다. 그는 미국 경제와 대체 불가능한 소비재 기업에 대한 확고한 믿음, 위기 상황에서 가치를 헐값에 사들이는 원칙, 그리고 86세에도 애플에 50조 원을 투자할 만큼 시대의 변화를 받아들이는 유연함을 보여주었습니다. 동시에 200조 원이 넘는 재산의 99%를 2034년까지 모두 사회에 환원하도록 유언을 남겼으며, 마지막 주주 서한과 생전의 가르침을 통해 투자 기법을 넘어 타인에 대한 친절과 감사, 그리고 사랑하는 사람들에게 사랑받는 삶이야말로 진정한 성공의 기준이라는 교훈을 전했습니다.</span><span class="meta">2026-12-09 · 47분 27초</span><button type="button" class="star" data-star="-2CmSWwXTGY" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>1930년생으로 만 96세에 별세한 '오마하의 현인' 워런 버핏은 60년간 버크셔 해서웨이를 통해 연평균 19.7%의 복리 수익률을 기록하며 전 세계 투자자들의 귀감이 된 인물이었습니다. 그는 미국 경제와 대체 불가능한 소비재 기업에 대한 확고한 믿음, 위기 상황에서 가치를 헐값에 사들이는 원칙, 그리고 86세에도 애플에 50조 원을 투자할 만큼 시대의 변화를 받아들이는 유연함을 보여주었습니다. 동시에 200조 원이 넘는 재산의 99%를 2034년까지 모두 사회에 환원하도록 유언을 남겼으며, 마지막 주주 서한과 생전의 가르침을 통해 투자 기법을 넘어 타인에 대한 친절과 감사, 그리고 사랑하는 사람들에게 사랑받는 삶이야말로 진정한 성공의 기준이라는 교훈을 전했습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 워런 버핏 별세와 마지막 주주 서한이 남긴 친절의 메시지 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=450s">07:30</a>)</h3>
+<ul>
+<li>1930년생으로 만 96세였던 워런 버핏이 12월 1일 별세했습니다. 그는 지난 50~60년 동안 '오마하의 현인(Oracle of Omaha)'이라는 별명에 걸맞은 일관된 투자 인생을 살며 시가총액 1조 달러가 넘는 버크셔 해서웨이를 일구었습니다.</li>
+<li>버핏은 작년과 올해 추수감사절 주주 서한에서 투자 기법 대신 삶의 태도를 강조했습니다. &quot;수천 가지 방식 중 하나로 누군가를 돕는 일은 세상을 돕는 일이며, 친절은 비용이 들지 않지만 값을 매길 수 없다&quot;라는 문구가 널리 회자되었고, 마지막 서한에서는 찰리 멍거와 함께 벤저민 그레이엄, 조 로젠필드, 톰 머피 등 스승들에게 대가 없이 받은 혜택을 회상하며 &quot;친절은 복리로 불어나 어떤 자산보다 높은 수익률을 낼 것&quot;이라고 덧붙였습니다.</li>
+<li>그는 서한에서 자신이 누린 행운이 대가를 바라지 않고 친절을 베풀어 준 사람들 덕분이었다고 밝히며, 이타적인 사람들에게 감사의 마음을 전하고 스스로 누군가의 은인이 되어 보라고 권했습니다.</li>
+<li>화자는 '갑질'이라는 우리말이 번역되지 못한 채 해외에서도 그대로 쓰일 만큼 각박한 현실 속에서, 친절을 베푸는 것만큼이나 타인의 친절에 감사할 줄 알아야 친절의 선순환이 끊이지 않고 퍼져 나갈 수 있다고 강조합니다.</li>
+</ul>
+<h3>2. 65세 이후 완성된 부와 버크셔 해서웨이의 60년 복리 성장 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=450s">07:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=698s">11:38</a>)</h3>
+<ul>
+<li>버핏은 하원의원 겸 금융계 출신인 아버지 밑의 부유한 집안에서 자랐으나, 어린 시절 아버지가 금전적 어려움을 겪는 모습을 보며 다섯 살 무렵부터 부자가 되겠다는 야망을 품었다고 전해집니다. 10대부터 투자를 시작해 1982년 52세에 자산 2억 5천만 달러(약 3천억 원)로 포브스 선정 400대 부자에 올랐습니다.</li>
+<li>현재 약 200조 원에 달하는 버핏 재산의 95%는 65세 이후에 축적된 것으로, 장기 투자가 노년기 이후에 만들어 내는 복리의 위력을 잘 보여줍니다.</li>
+<li>버크셔 해서웨이 주가는 1980년대 초반 이후 6만 퍼센트 이상 상승해 같은 기간 4,400% 오른 S&amp;P 500 지수를 크게 앞질렀으며, 60년간 연평균 19.7%의 복리 수익률을 기록해 글로벌 10대 대기업에 자리 잡았습니다.</li>
+<li>현재 버크셔 해서웨이의 주요 포트폴리오는 애플, 아메리칸 익스프레스, 코카콜라, 알파벳, 뱅크 오브 아메리카, 셰브론, 옥시덴탈, 일본 종합상사, 크래프트 하인즈 등으로 구성되어 있으며, 소비재 비중이 가장 크고 에너지와 금융 기업이 뒤를 잇고 있습니다.</li>
+</ul>
+<h3>3. 버핏의 상징이 된 코카콜라 장기 투자 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=698s">11:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=870s">14:30</a>)</h3>
+<ul>
+<li>버핏의 대표 투자 사례로 꼽히는 코카콜라는 그가 어린 시절 개당 5센트에 음료를 팔며 항상 완판되던 경험을 통해 사업성을 확인했던 기업입니다.</li>
+<li>그는 섣불리 매수하지 않고 기다리다가 1987년 블랙먼데이로 증시가 하루에 20% 가까이 폭락한 이후 1987년부터 1988년까지 13억 달러(약 2조 원)를 투입해 코카콜라 주식을 대거 사들였습니다.</li>
+<li>버핏은 훌륭한 기업과 경영자가 있다면 가장 좋은 투자 보유 기간은 영원이라고 말하며 지금까지 단 한 주도 매도하지 않았습니다. 현재 버크셔는 코카콜라 지분 약 9.3%를 보유하고 있으며, 지분 가치는 12월 1일 기준 370억 달러(약 55조 원)로 불어났고 연간 배당금만 약 1조 원에 이릅니다.</li>
+<li>그는 코카콜라 100주년 행사에서 우쿨렐레를 연주하고, 지난 30년간 섭취한 칼로리의 4분의 1이 코카콜라에서 나왔다며 생수 대신 체리 코크를 즐겨 마시던 일화로도 유명합니다.</li>
+</ul>
+<h3>4. 기술주 회피에서 애플 50조 원 투자로의 대전환 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=870s">14:30</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1226s">20:26</a>)</h3>
+<ul>
+<li>버핏은 닷컴 버블 당시 기술주 투자를 철저히 피하며 &quot;물이 빠져야 누가 수영복을 입지 않고 수영하는지 알 수 있다&quot;라는 명언을 남겼습니다. 과거에는 블랙베리와 노키아의 몰락을 예로 들며 휴대전화를 파는 애플 역시 위험한 기업이자 공매도 대상이라고 평가하기도 했습니다.</li>
+<li>그러나 애플 위기설로 주가가 고점 대비 20~30% 하락하자 2016년 말부터 매입을 시작해 2018년까지 10억 주 이상(지분 5.2%, 360억 달러·약 50조 원 규모)을 사들였습니다. 2024년과 2025년에 대규모 차익 실현을 했음에도 여전히 포트폴리오에서 가장 큰 비중을 차지하고 있습니다.</li>
+<li>86세에 평생 유지해 온 기술주 기피 관점을 바꾼 계기는 식사 자리에서 아이폰을 택시에 놓고 내린 펀드매니저가 영혼을 잃은 사람처럼 안절부절못하던 모습과, 손녀들이 밥을 먹으면서도 스마트폰에서 눈을 떼지 못하던 모습 때문이었습니다.</li>
+<li>버핏은 이 경험을 통해 애플 제품이 단순한 IT 기기가 아니라 생활에서 대체 불가능한 필수 소비재임을 깨달았다고 설명했습니다.</li>
+</ul>
+<h3>5. 대체 불가능한 소비주와 위기 속 기회 포착 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1226s">20:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1479s">24:39</a>)</h3>
+<ul>
+<li>버크셔 포트폴리오에는 애플과 코카콜라 외에도 크래프트 하인즈(성과는 부진했으나 당시 대형 거래), 아메리칸 익스프레스, 알파벳, 뱅크 오브 아메리카처럼 소비자와 직접 연결된 대체 불가능한 소비재 및 B2C 기업이 주축을 이룹니다.</li>
+<li>금융 위기 당시에는 모든 자산이 급락한 상황에서 &quot;미국 경제의 밝은 미래에 걸겠다&quot;라고 선언하며 약 260억 달러를 들여 철도 회사를 100% 인수하고 상장 폐지했습니다. 이 기업은 영업이익률 65%에 연간 55억 달러를 벌어들이는 핵심 자산이 되었습니다.</li>
+<li>1963년 아메리칸 익스프레스가 식물성 기름 재고 허위 담보 사건(샐러드 오일 스캔들)으로 파산설에 휩싸였을 때, 버핏은 주변 사람들이 여전히 해당 카드를 결제에 사용하는 것을 확인하고 기업 본질이 훼손되지 않았다고 판단해 2천만 달러로 지분 5%를 매수했습니다. 현재 버크셔는 지분 22%(460억 달러)를 보유한 최대 주주입니다.</li>
+<li>1972년 찰리 멍거와 함께 인수한 캘리포니아 초콜릿·사탕 제조사 시즈 캔디는 대규모 추가 자본이나 연구개발 투자 없이도 수십 년간 안정적인 현금흐름을 안겨주어 버핏이 '꿈의 기업'으로 불렀던 대표 사례입니다.</li>
+</ul>
+<h3>6. 버핏의 투자 핵심 원칙과 찰리 멍거가 이끈 BYD 투자 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1479s">24:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1720s">28:40</a>)</h3>
+<ul>
+<li>화자는 버핏 투자의 핵심을 두 가지로 요약합니다. 첫째는 미국 경제의 밝은 미래와 미국인이 절대 줄이지 않는 소비 습관에 대한 확신이며, 둘째는 시장 위기나 일시적 악재로 기업 가치가 온전한데 주가만 폭락할 때 싼 가격에 매수하는 가치 투자입니다.</li>
+<li>버핏은 &quot;남들이 두려워할 때 탐욕스러워지고, 남들이 탐욕스러울 때 두려워하라&quot;라는 원칙에 따라 블랙먼데이와 금융 위기 등 시장이 공포에 빠질 때마다 대규모 투자를 단행했습니다.</li>
+<li>또한 미래를 내다본 투자로 2008년 중국 전기차 제조사 BYD 지분 10%를 2억 3천만 달러에 매입해 14년 만인 2022년에 약 20배의 수익을 거두었고, 2025년까지 전량 매각했습니다.</li>
+<li>당시 테슬라조차 초기 스타트업이던 시절에 전기차 투자를 결심한 이유에 대해 버핏은 자신의 판단이 아니라 BYD 창업자 왕촨푸의 천재성과 전기차의 미래를 확신한 찰리 멍거의 강력한 조언 덕분이었다고 밝혔습니다.</li>
+</ul>
+<h3>7. 2019년 일본 종합상사 투자와 인플레이션 시대의 선구안 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1720s">28:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1943s">32:23</a>)</h3>
+<ul>
+<li>주로 미국 기업에 투자하던 버핏은 2019년 7월 이례적으로 일본 5대 종합상사에 약 150억 달러(한화 약 20~21조 원)를 분산 투자해 외국인 보유 한도인 9.9%까지 지분을 늘렸습니다. 과거 한국 코스피 시장에 투자했다가 철수한 경험이 있을 만큼 저평가 시장의 어려움을 잘 알고 있었기에 더욱 뜻밖의 선택이었습니다.</li>
+<li>당시 세계 경제는 물가 하락과 0% 금리를 우려하던 디플레이션 국면이었으나, 투자 직후 2019년 말 코로나19 팬데믹을 기점으로 2022년 2월 러시아·우크라이나 전쟁, 2025년 2월 트럼프 2기 관세 부과, 그리고 이어진 미국과 이란 전쟁으로 유가가 급등하면서 전 세계가 인플레이션과 공급망 위기 시대로 급격히 전환되었습니다.</li>
+<li>이러한 거시경제 변화 속에서 원자재·물류·에너지·금속 사업을 영위하는 일본 종합상사들의 기업 가치가 크게 상승했고, 다섯 개 상사 모두 같은 기간 S&amp;P 500을 웃돌며 약 20조 원의 투자 원금이 약 60조 원(약 3배)으로 성장했습니다.</li>
+</ul>
+<h3>8. 200조 원 유산 기부 유언과 버핏 이후 버크셔 해서웨이의 미래 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=1943s">32:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=2246s">37:26</a>)</h3>
+<ul>
+<li>세계 7위 부호로 1,575억 달러(약 200조 원 이상)를 남긴 버핏은 생전 약속대로 재산의 99%를 기부합니다. 미국 부자들이 흔히 자녀가 이사장으로 있는 재단에 재산을 넣어 사실상 세습하는 방식과 달리, 버핏은 2006년부터 게이츠 재단에 거액을 기부한 데 이어 2034년 말까지 보유한 버크셔 해서웨이 주식을 모두 처분해 자선단체에 기부하도록 유언을 남겼습니다.</li>
+<li>현재 버크셔 해서웨이 이사회 의장은 아들 하워드 버핏(72세)이 맡아 부친의 유지를 잇는 역할을 수행하고 있으며, 재단이 보유한 약 30%의 최대 의결권이 2034년까지 모두 처분되기 전까지는 버핏 일가가 주요 경영 결정에 참여할 수 있습니다.</li>
+<li>버핏의 후계자이자 현 CEO인 그렉 아벨은 버크셔 전체 포트폴리오를 총괄하고 있습니다. 다만 60년간 연평균 20% 가까운 수익률을 올린 버핏의 뒤를 이어 3,569억 달러(400조 원 이상)의 막대한 현금(대부분 미국 국채 보유)을 운용하며 과거와 같은 성과를 재현해야 하는 자리는 매우 무거운 과제라고 평가됩니다.</li>
+</ul>
+<h3>9. 세계 각계 인사들의 추모와 버핏의 미국 증시 낙관론 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=2246s">37:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=2582s">43:02</a>)</h3>
+<ul>
+<li>애플은 공식 사이트에 버핏의 사진과 친절 문구를 올려 애도했고, 코카콜라 CEO도 신뢰와 모범에 감사를 표했습니다. 오랜 친구였던 빌 게이츠는 과거 엡스타인 스캔들로 버핏이 게이츠 재단 기부를 중단하며 관계가 악화될 뻔했으나, 마지막에는 버핏을 소중한 친구이자 멘토, 아버지 같은 존재로 기리며 &quot;사랑하는 사람들이 나를 사랑해 주는가&quot;라는 버핏의 성공 기준을 언급했습니다.</li>
+<li>20년 넘게 친분을 나누며 투자 조언을 들었던 NBA 스타 르브론 제임스는 버핏을 '워런 삼촌'이라 부르며 추모했고, 공매도 투자자 마이클 버리와 과거 버핏에게서 &quot;비트코인은 도박이자 망상&quot;이라는 혹평을 들었던 마이클 세일러도 그의 인내와 장기적 안목에 경의를 표했습니다.</li>
+<li>버락 오바마 전 대통령은 생전 마지막 점심 자리에서도 정직함과 겸손함, 유머 감각, 낙관주의가 변함없었다고 회고했으며, 케빈 워시 연준 의장과 베센트 미국 재무부 장관 역시 자유 기업 체제와 미국 자본주의에 대한 버핏의 믿음을 기리며 &quot;절대 미국에 반하는 베팅을 하지 마라&quot;라는 명언을 강조했습니다.</li>
+<li>실제로 버핏은 미국 증시가 항상 투자자의 승리로 돌아갔으며, 사 놓고 기다리면 오르는 미국에서 태어난 것 자체가 행운이라는 미국 증시 낙관론을 꾸준히 강조해 왔습니다.</li>
+</ul>
+<h3>10. 공개된 투자 철학의 교훈과 버핏이 정의한 진정한 삶의 성공 (<a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=2582s">43:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-2CmSWwXTGY&amp;t=2840s">47:20</a>)</h3>
+<ul>
+<li>현 CEO 그렉 아벨이 언급했듯이 버핏은 자신의 투자 비결을 숨기지 않고 연설, 인터뷰, 주주 서한, 포트폴리오 공개를 통해 모두 나누어 주었습니다.</li>
+<li>그는 강세장에서의 수익을 자기 실력으로 착각하지 말 것, 사람을 망가뜨리는 가장 큰 원인은 술과 레버리지라는 점, 현금은 사업에서 산소와 같아 없을 때 비로소 절실해진다는 점, 주가가 오를 때 사고 떨어질 때 회피하는 행태가 잘못되었다는 점을 강조했으며, 5월에도 시장 과열을 두고 투기와 도박에 빠진 사람들이 너무 많다고 경고했습니다.</li>
+<li>화자는 버핏이 남긴 가장 울림 있는 가르침으로 삶의 성공 기준을 재산이나 명예, 건물 이름이 아니라 &quot;내가 사랑하는 사람들이 나를 사랑해 주는가&quot;로 정의한 대목을 꼽으며, 만 96세로 영면에 든 위대한 투자자 워런 버핏을 향한 감사 인사로 영상을 마칩니다.</li>
+</ul>
+</article></details><!--8c905b486029fe69de535d74bdc9f748b149df72--><details id="glG__Zh1woE"><summary><span class="title">AI 데이터센터는 버블인가</span><span class="core">미국 중간선거에서 민주당이 상원을 56석 대 44석으로 압승하고 공화당의 텃밭이던 텍사스까지 블루 스테이트로 넘어가면서, 텍사스에 사업을 집중해 온 일론 머스크가 2년 만에 'MAGA'와의 결별을 선언하며 정치적 태세를 급선회했습니다. 현재 미국 AI 데이터센터 산업은 2,380여 건이 넘는 대규모 건설 계획에도 불구하고 전력과 부지 부족, 주민 반대에 막혀 실제 착공은 20% 수준에 머물고 있으며, 트럼프 대통령마저 미국 기업의 해외 데이터센터 건설을 금지하겠다고 나서면서 사면초가에 놓였습니다. 이에 따라 미국과 중국이 돌파구로 우주 데이터센터 경쟁에 뛰어든 가운데, 칩 담보를 둔 채권단 반발과 우주 냉각 기술의 난제가 남아 있으며, 한국 역시 2028년 누리호 7차 발사체를 시작으로 'K-우주 데이터센터' 실증을 추진하고 있습니다.</span><span class="meta">2026-11-26 · 36분 37초</span><button type="button" class="star" data-star="glG__Zh1woE" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>미국 중간선거에서 민주당이 상원을 56석 대 44석으로 압승하고 공화당의 텃밭이던 텍사스까지 블루 스테이트로 넘어가면서, 텍사스에 사업을 집중해 온 일론 머스크가 2년 만에 'MAGA'와의 결별을 선언하며 정치적 태세를 급선회했습니다. 현재 미국 AI 데이터센터 산업은 2,380여 건이 넘는 대규모 건설 계획에도 불구하고 전력과 부지 부족, 주민 반대에 막혀 실제 착공은 20% 수준에 머물고 있으며, 트럼프 대통령마저 미국 기업의 해외 데이터센터 건설을 금지하겠다고 나서면서 사면초가에 놓였습니다. 이에 따라 미국과 중국이 돌파구로 우주 데이터센터 경쟁에 뛰어든 가운데, 칩 담보를 둔 채권단 반발과 우주 냉각 기술의 난제가 남아 있으며, 한국 역시 2028년 누리호 7차 발사체를 시작으로 'K-우주 데이터센터' 실증을 추진하고 있습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 미국 중간선거 민주당 압승과 머스크의 급격한 태세 전환 (<a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=7s">00:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=645s">10:45</a>)</h3>
+<ul>
+<li>미국 중간선거 최종 개표 결과 상원은 민주당 56석 대 공화당 44석으로 60년 만의 대승으로 끝났으며, 공화당의 안방이었던 텍사스까지 상·하원, 주지사, 법원 등 주요 선출직을 모두 민주당에 내주며 블루 스테이트로 전환되었습니다.</li>
+<li>테슬라, 스페이스X, AI 사업을 모두 텍사스로 옮기고 공화당에 수천억 원을 지원했던 일론 머스크는 정반대 편에 베팅한 셈이 되었습니다. 민주당이 머스크와 트럼프의 정경유착을 조사하겠다고 나선 데다, 신임 텍사스 주지사 지나 히나호사 역시 과거 정치 자금과 세금 감면 혜택을 조사하고 미완공 및 인허가 대기 중인 텍사스 데이터센터를 중단시키겠다고 공언했습니다.</li>
+<li>위기에 몰린 머스크는 11월 19일 인터뷰에서 과거 유세장에서 '다크 MAGA'를 자처하던 모습을 2년 만에 뒤집어 &quot;나는 절대 MAGA가 아니며 온건하고 중립적인 성향&quot;이라고 선을 그었고, 맹목적 충성이 MAGA라면 자신은 아니며 중간선거에 거액을 쓴 것은 어리석었다고 밝혔습니다.</li>
+<li>나아가 자신을 강하게 비판하던 지나 히나호사 신임 주지사에 대해서도 극좌가 아닌 온건 성향이라 자신과 공통점이 있으며 텍사스를 잘 이끌어 사업에 차질이 없을 것이라고 치켜세우며 정치적 입장을 바꿨습니다.</li>
+</ul>
+<h3>2. 머스크의 과거 정치 이력과 텍사스 데이터센터 규제의 향방 (<a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=645s">10:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=923s">15:23</a>)</h3>
+<ul>
+<li>사실 머스크는 원래 2008년과 2012년 오바마, 2016년 힐러리 클린턴, 2020년 조 바이든을 지지했던 전통적인 민주당 지지자였으나, 바이든 행정부와의 갈등 이후 2024년 트럼프 총격 사건을 계기로 공화당 지지로 돌아선 바 있습니다(트럼프 역시 과거에는 민주당원이자 클린턴 부부와 가까운 사이였습니다).</li>
+<li>머스크의 유화 발언에 대해 지나 히나호사 신임 주지사도 &quot;데이터센터 자체를 싫어하는 것이 아니라 텍사스 주민들을 이용하는 방식이 싫을 뿐이며, 주민의 삶과 번영을 돕는 방향이라면 함께 일할 의향이 있다&quot;라고 응답하며 일정 부분 대화의 여지를 남겼습니다.</li>
+<li>그러나 새로 당선된 텍사스 상원의원 제임스가 데이터센터에 부정적인 입장을 보이고 있고 민주당이 장악한 하원에서도 조사가 진행 중이어서, 기존 시설은 유지되더라도 신규로 추진되는 텍사스 데이터센터 프로젝트가 중단되거나 미국 전역에서 취소·철회가 이어질 가능성이 거론되고 있습니다.</li>
+</ul>
+<h3>3. 미국 AI 데이터센터 파이프라인의 허수와 전력·부지 확보 난관 (<a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=923s">15:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=1321s">22:01</a>)</h3>
+<ul>
+<li>현재 미국에 등록된 데이터센터는 5,159개이며 추진 중인 프로젝트는 2,383건(계획 용량 255기가와트, 계획 투자액 6조 달러 이상)에 이르지만, 실제로 건설 중인 건수는 500건(20%)에 불과합니다.</li>
+<li>신규 파이프라인 전체 규모는 350~430기가와트로 현재 미국에서 가동 중인 총량(약 49기가와트)의 약 10배에 달하며, 원전 1기(약 1.2기가와트) 기준 원전 400개 분량의 전력을 요구해 현실성이 부족합니다. 이는 인허가 탈락에 대비해 기업들이 여러 지역에 중복 신청을 넣는 일종의 청약 허수 때문이며, 계약금 예치 등 신청 요건을 강화하는 규제도 논의되고 있습니다.</li>
+<li>상위 20개 프로젝트(총 65기가와트)에는 메타의 하이페리온(5기가와트), 오픈AI의 케켈리아 프로젝트, 구글, 스페이스X의 콜로서스, 코어위브의 헬리오스, 오픈AI·오라클 합작 프로젝트 등이 포함되어 절반가량이 건설 중입니다.</li>
+<li>전력과 부지가 부족해 송전선·변전소 인프라가 갖춰진 땅값이 치솟고 있습니다. 시골에서 89에이커 규모의 돼지농장을 운영하던 부부가 전력망 연결성 덕분에 농장을 3,000만 달러(약 400억 원)에 매각하고, 한 지역 주민 200명이 13억 달러 규모 데이터센터 부지를 팔아 모두 백만장자가 된 반면, 미국 지역 사회의 76%가 데이터센터 유치를 반대하면서 부지 확보와 의회 승인 문턱은 갈수록 높아지고 있습니다.</li>
+</ul>
+<h3>4. 해외 건설까지 차단한 트럼프 행정부의 리쇼어링 규제 (<a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=1321s">22:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=1482s">24:42</a>)</h3>
+<ul>
+<li>미국 내 규제와 전력난, 주민 반대가 겹치자 미국 기업들 사이에서는 땅이 넓고 규제가 적은 해외에 데이터센터를 건설하는 방안이 대안으로 떠올랐습니다.</li>
+<li>그러나 트럼프 대통령은 미국 기업이 해외에 데이터센터를 건설하는 것을 금지하고, 이를 강행하면 막대한 세금 등 강력한 제재를 부과하겠다고 발표했습니다.</li>
+<li>이는 과거 동남아시아에 지어진 데이터센터를 중국이 우회 이용하던 문제로 첨단 AI 칩 유출을 차단하려는 의도와 더불어, 데이터센터가 일자리가 적은 님비 시설이더라도 핵심 인프라가 해외로 유출되면 미국에 파괴적인 결과를 초래한다는 리쇼어링 정책이 맞물린 결과입니다.</li>
+</ul>
+<h3>5. 우주 데이터센터 구상과 냉각·채권단 담보 난제 (<a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=1482s">24:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=1949s">32:29</a>)</h3>
+<ul>
+<li>미국 내 건설도 막히고 해외 이전도 금지되자 머스크는 선거 직후인 11월 4일 우주 데이터센터 구상을 다시 강조했으며, 캐시 우드 역시 우주 데이터센터 시장 성장을 근거로 스페이스X 투자를 언급했습니다.</li>
+<li>이론적으로 우주에서는 태양광 효율이 지구의 8배이고 땅과 소음, 전력망 문제가 없지만, 물과 공기 같은 매질이 없어 기존 수랭·공랭식 냉각이 불가능하며 거대한 복사 방열판 등 완전히 새로운 냉각 방식이 필요합니다. 또한 100기가와트 규모를 만들려면 스타쉽이 최대 만 번 왕복해야 해 유지·보수와 경제성 확보에 최소 5~10년이 걸릴 것이라는 전망이 우세합니다.</li>
+<li>그럼에도 스페이스X는 2027년 우주 슈퍼컴퓨팅 센터 배치와 위성 100만 개 구축 사업계획서를 신청했고, 베조스의 블루 오리진도 위성 5만 개 계획과 함께 11월 19일 구글의 실험 프로젝트 '썬캐처(Suncatcher)' 협력사로 선정되었습니다. 구글은 위성에 탑재한 AI 모델 '젬마 4'로부터 우주에 관한 시를 받아 정상 작동을 확인했고 2030년대 중반에는 지구와 비슷한 건설 비용을 예상했습니다.</li>
+<li>한편 예상치 못한 걸림돌로 채권단의 반대가 불거졌습니다. 스페이스X가 반도체 칩과 데이터센터를 담보로 300억 달러의 채권을 발행한 상태에서 400억 달러(약 56조 원) 상당의 반도체를 우주로 발사하려 하자, 채권단은 회수가 불가능한 우주 공간으로 담보 자산을 보내지 말라며 반발하고 있습니다.</li>
+</ul>
+<h3>6. 중국의 추격과 한국의 'K-우주 데이터센터' 로드맵 (<a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=1949s">32:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=glG__Zh1woE&amp;t=2186s">36:26</a>)</h3>
+<ul>
+<li>미국이 규제와 갈등에 발목이 잡힌 사이, 현재 약 24기가와트를 운영 중인 중국은 데이터센터 용량을 3배로 늘릴 계획이며 국유 토지 제도와 지방정부의 의지 덕분에 미국보다 2배 이상 빠른 속도로 건설할 수 있습니다. 다만 중국도 반도체 수출 규제로 인한 칩 수급 및 수율 문제, 전력·용수 부족을 겪고 있어 올해 1월 5개년 계획에 기가와트급 우주 태양광·AI 컴퓨팅 데이터센터 건설을 포함했습니다.</li>
+<li>화자는 국토가 좁고 전력과 용수가 부족하지만 AI 반도체 기술력을 보유한 한국이야말로 우주 데이터센터가 가장 필요한 국가일 수 있다고 분석합니다.</li>
+<li>실제로 한국 우주항공청은 'K-우주 데이터센터' 구축을 위해 전문가 협력 체계를 가동하고 제9차 SOS 간담회를 열어 산업 현장 의견을 수렴했습니다. 'K-문샷 로드맵'에 따르면 2028년 누리호 7차 발사체에 소형 데이터센터 위성을 실어 발사하고 2031년 중형, 2034년 대형 우주 데이터센터를 보낼 예정이며, 앞서 10월 7일 발사된 누리호 5차 발사체에서도 SK하이닉스 D램과 범용 플래시 저장장치의 정상 작동을 이미 확인했습니다.</li>
+</ul>
+</article></details><!--21cfbba2b9db9cb87c7059dfa618f4d10e1eb259--><details id="cp7_u68GYLA"><summary><span class="title">대대적인 위생 단속을 실시한 인도 근황</span><span class="core">열악한 길거리 위생으로 잘 알려진 인도에서 뭄바이를 포함한 마하라슈트라 주의 문데 식품의약품안전청장이 대형 프랜차이즈와 노점상, 심지어 무허가 법원 구내식당까지 가차 없이 폐쇄하며 '인도의 암행어사'로 불리는 국민적 영웅으로 떠올랐습니다. 뇌물과 외압을 거부하는 원칙주의적 단속으로 위생 개선의 가능성을 보여 주자, 그동안 방관해 온 모디 정부와 정치권을 향한 비판 여론도 거세지고 있습니다. 그러나 인도 정치가 표와 직결되는 힌두교의 '소 보호' 및 도살 규제 문제에 더 집중하고 있으며 소똥을 신성시하는 문화적 뿌리도 깊어, 길거리까지 이어지는 근본적인 위생 개혁에는 시간이 걸릴 전망입니다.</span><span class="meta">2026-09-02 · 28분 18초</span><button type="button" class="star" data-star="cp7_u68GYLA" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>열악한 길거리 위생으로 잘 알려진 인도에서 뭄바이를 포함한 마하라슈트라 주의 문데 식품의약품안전청장이 대형 프랜차이즈와 노점상, 심지어 무허가 법원 구내식당까지 가차 없이 폐쇄하며 '인도의 암행어사'로 불리는 국민적 영웅으로 떠올랐습니다. 뇌물과 외압을 거부하는 원칙주의적 단속으로 위생 개선의 가능성을 보여 주자, 그동안 방관해 온 모디 정부와 정치권을 향한 비판 여론도 거세지고 있습니다. 그러나 인도 정치가 표와 직결되는 힌두교의 '소 보호' 및 도살 규제 문제에 더 집중하고 있으며 소똥을 신성시하는 문화적 뿌리도 깊어, 길거리까지 이어지는 근본적인 위생 개혁에는 시간이 걸릴 전망입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 인도 위생에 대한 인식과 여행 유튜버들의 단골 소재 (<a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=220s">03:40</a>)</h3>
+<ul>
+<li>한국을 비롯한 해외에서는 인도하면 많은 인구와 함께 열악한 위생 상태를 가장 먼저 떠올리며, 실제로 인도에서는 위생 문제로 질병에 걸리거나 사망하는 사례가 적지 않습니다.</li>
+<li>유튜브가 대중화되면서 많은 여행 유튜버들이 위생적인 식당 대신 길거리 노점상의 조리 과정을 촬영하는 일이 흔해졌습니다. 과거 외신 보도에서도 땀에 젖은 조리사가 손질과 서빙, 돈 계산을 한 자리에서 처리하거나 비위생적인 방식으로 반죽과 물을 다루는 모습이 자주 소개되었습니다.</li>
+<li>기안84가 갠지스강 물을 마시고도 탈이 나지 않아 큰 화제를 모은 반면, 특전사 출신인 덱스를 비롯해 수많은 유튜버들이 길거리 음식을 먹고 배탈이나 입원을 겪었습니다. 화자는 타지에서 물과 음식이 맞지 않아 겪는 '델리 밸리(Delhi Belly)'가 인도에서 특히 흔하므로, 복통이 생기면 세균성·바이러스성 질환일 수 있다고 보고 즉시 치료해야 한다고 설명합니다.</li>
+</ul>
+<h3>2. '인도의 암행어사'로 떠오른 문데 식품의약품안전청장의 대대적 단속 (<a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=220s">03:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=495s">08:15</a>)</h3>
+<ul>
+<li>최근 인도에서는 강력한 위생 단속으로 포브스 인디아(Forbes India) 모델까지 된 공무원이 화제입니다. 주인공은 뭄바이가 주도이자 인구 약 1억 3천만 명이 사는 마하라슈트라 주의 최고 위생 감독관인 문데(문드) 식품의약품안전청장입니다.</li>
+<li>그는 5월 취임 직후부터 3,000건이 넘는 단속을 실시해 클럽, 호텔, 유명 레스토랑, 대형 배송업체 물류 창고뿐만 아니라 도미노피자와 맥도날드 매장까지 적발해 즉시 영업 정지 처분을 내렸습니다. 이어 전통시장과 길거리 노점상까지 급습해 정지 처분을 부과하자, 노점상들 사이에서도 단속을 피하려고 위생에 신경 쓰는 변화가 나타나기 시작했습니다.</li>
+<li>인도 지방 공권력의 강한 집행력과 맞물려 그의 단속이 암행어사나 판관 포청천 같은 효과를 내는 가운데, 봄베이 고등법원 판사가 정부 운영 식당은 빼고 힘없는 민간 식당만 단속하는 것 아니냐고 지적하자 바로 다음 날 허가 없이 운영되던 법원 구내식당을 급습해 폐쇄해 버렸습니다.</li>
+<li>문데 청장은 공중 보건을 가지고 장난치는 행위를 절대 용납하지 않겠다는 성명과 거침없는 단속 행보로 인도 전역에서 통쾌하다는 호응을 얻었습니다.</li>
+</ul>
+<h3>3. 흙수저 엘리트 공무원의 청렴 이미지와 국민적 영웅화 (<a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=495s">08:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=765s">12:45</a>)</h3>
+<ul>
+<li>문데 청장은 TV 인터뷰에서 &quot;누구도 감히 나에게 뇌물을 줄 수 없다&quot;라고 선언해 큰 반향을 일으켰습니다. 인도 기업의 66%가 사업을 위해 뇌물을 제공했고 마하라슈트라 주가 11년 연속 부패 사건 발생 1위 지역인 현실에서 이 발언은 더욱 돋보였습니다.</li>
+<li>그는 가난한 농가에서 자라 학원도 다니지 못했으나 인도 최고 난도의 행정고시(UPSC)에 전국 20위로 합격한 엘리트이며, 21년간 수차례 전근을 당하면서도 보복이나 전근 조치가 두렵지 않다고 밝혔습니다.</li>
+<li>현재 인스타그램 팔로워가 300만 명을 넘어섰고, 공개 행사에 등장하면 청중이 기립 박수를 보내며 부패 공무원을 처단하는 2001년 발리우드 영화 주인공에 빗대어 '나약(Nayak)'이라는 별명까지 얻었습니다.</li>
+<li>정계 진출 요구에 대해 그는 정치가 적성에 맞지 않으며 그저 해야 할 일을 하는 식품안전 담당관일 뿐이라고 선을 그으면서도, 국민의 생명을 다루는 업종에는 원칙대로 조치할 것이며 젊은 세대의 질문과 열의가 기관을 더욱 책임감 있고 투명하게 만든다고 강조했습니다.</li>
+</ul>
+<h3>4. 문데 열풍이 촉발한 모디 정부 비판과 소고기·종교 갈등 (<a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=765s">12:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=1173s">19:33</a>)</h3>
+<ul>
+<li>한 명의 공무원이 뇌물과 압력을 거부하고 원칙대로 단속하자 위생 상태가 달라지는 모습이 나타나면서, 그동안 위생 문제를 국민성이나 어쩔 수 없는 현실 탓으로 돌리던 모디 총리와 정치권을 향한 비판이 거세지고 있습니다.</li>
+<li>인도에는 이미 20여 년 전부터 현대적인 식품안전관리법이 마련되어 있었으나 실제로 지켜지지 않았고, 모디 정부는 단속보다 화장실·도로 등 인프라 확충과 노점상 보건 교육 위주의 정책을 펴 왔습니다.</li>
+<li>요즘 모디 정부가 더욱 힘을 싣고 있는 정책은 '소와 물소 공개 도살 금지'로, 이는 단순한 위생이 아니라 종교와 정치가 얽힌 사안입니다. 힌두교도에게 소는 신성한 동물이고 돼지는 불결한 동물이며, 인구의 14%를 차지하는 무슬림에게는 돼지고기가 엄격히 금지되어 있습니다.</li>
+<li>이 때문에 인도의 육류 소비 순위는 생선, 닭고기, 양고기, 소고기, 돼지고기(전체 육류 섭취의 약 1%) 순입니다. 리서치 센터 조사에서도 인도인의 약 80%가 육류 섭취를 제한하고, 72%는 소고기를 먹으면 힌두교도가 아니라고 응답할 만큼 음식 규범이 종교 정체성과 강하게 연결되어 있습니다.</li>
+</ul>
+<h3>5. 세계 5위 소고기 소비국 인도의 역설과 저소득층의 식단 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=1173s">19:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=1415s">23:35</a>)</h3>
+<ul>
+<li>국민 대다수가 소고기를 피하는데도 인도는 세계 5위 수준의 소고기 소비국입니다. 인구의 14%에 불과한 무슬림의 절대 인구가 2억 명을 넘어 돼지고기 대신 소고기를 집중적으로 소비하기 때문입니다.</li>
+<li>인구의 약 80%가 소비하지 않아 수요가 적고 길거리에도 소가 많을 만큼 공급은 넉넉하다 보니, 인도에서 소고기 가격은 닭고기의 절반 수준으로 매우 쌉니다. 그 결과 저소득 무슬림과 기독교인, 불가촉천민 계층에게 소고기가 주요 단백질 공급원이 되고 있습니다.</li>
+<li>그러나 힌두 민족주의를 기반으로 집권한 모디 정부와 여당이 소 도살 단속을 강화하고 여당의 지원을 받는 자칭 '소 보호대'까지 활동하면서, 빈곤층이 값싸게 얻을 수 있던 단백질원이 사라지고 무슬림과 힌두교도 간 갈등 우려도 커지고 있습니다.</li>
+<li>화자는 합리적으로 보면 위생 단속이 소 도살 금지보다 시급해 보이지만, 인도 정치에서는 표와 여론이 쏠리는 종교 정체성 문제인 소 보호가 위생 문제보다 우선시되는 구조라고 짚습니다.</li>
+</ul>
+<h3>6. 소똥 축제와 면역력 신화, 그리고 인도 위생 개혁의 전망 (<a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=1415s">23:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=cp7_u68GYLA&amp;t=1685s">28:05</a>)</h3>
+<ul>
+<li>인도에서 소가 지닌 신성함은 소똥을 활용하는 문화에서도 드러납니다. 힌두교도들은 신화 속 비레슈아라 스와미가 소똥에서 태어났다고 믿으며 소똥을 정화의 상징으로 여겨, 서로에게 소똥을 발라 주는 '고래하바 축제'를 열고 있으며 미국인 대형 유튜버가 이 축제를 체험해 큰 화제가 되기도 했습니다.</li>
+<li>코로나19 시기에는 일부 지역 힌두교도뿐만 아니라 의사들까지도 면역력을 높여 감염을 막겠다며 몸에 소똥과 소변을 바르는 사례가 보고될 만큼 소를 둘러싼 문화적·종교적 믿음이 깊습니다.</li>
+<li>이러한 정치·문화적 배경 때문에 현지에서는 문데 청장의 인기가 계속 높아지면 법원의 부정적 판단을 명분 삼아 주정부가 그를 다른 부서로 전근시킬 것이라는 전망이 많습니다. 실제로 6월에는 마하라슈트라 주 재무부 장관이 &quot;지역에서 양고기를 먹으면 한 달 동안 입원해야 할 것&quot;이라는 문데 청장의 발언을 지역 비하로 규정하며 공개 경고했습니다.</li>
+<li>그럼에도 화자는 위생을 내세우는 인물이 대중적 스타로 떠오른 현상 자체가 인도 사회의 소득 수준 향상과 맞물려 위생에 대한 인식이 높아지고 있음을 보여 주며, 길거리 노점상까지 바뀌기에는 시간이 걸리겠지만 변화는 분명히 시작되었다고 평가합니다.</li>
+</ul>
+</article></details><!--8fd2d956118754a821be3435e7a206db75eda966--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
