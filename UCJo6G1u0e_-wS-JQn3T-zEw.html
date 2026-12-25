@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCJo6G1u0e_-wS-JQn3T-zEw"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Money Comics</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="Ijjj6KPtX8o"><summary><span class="title">🔴 LIVE [슈카의 시황방송] 12월23일 l AI 모델 한정 판매, 문제와 정답을 모두 판매하려는 AI 업체들?</span><span class="core">연말 휴장 분위기로 국내 증시가 거래량 감소 속에 코스피 5,200선 부근에서 한산하게 움직인 가운데, 라이브 시황 방송에서는 두 가지 굵직한 소식이 중점적으로 다뤄졌습니다. 첫째, 오픈AI와 앤트로픽이 반도체 설계·보안 탐지 등에 특화된 최첨단 미공개 AI 모델을 특정 기업에만 1억 달러 이상에 제한 판매하는 방안을 검토하자 JP모건 제이미 다이먼, 엔비디아, 일론 머스크 등이 강하게 비판하고 나선 이슈입니다. 둘째, 2005년 이후 21년 만에 발표된 174개 공공기관(직접 이전 약 3만 5천 명) 2차 지방 이전 계획과 수도권 잔류 기준, 주거 지원 쟁점을 정리했습니다.</span><span class="meta">2026-12-23 · 1시간 1분 47초</span><button type="button" class="star" data-star="Ijjj6KPtX8o" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>연말 휴장 분위기로 국내 증시가 거래량 감소 속에 코스피 5,200선 부근에서 한산하게 움직인 가운데, 라이브 시황 방송에서는 두 가지 굵직한 소식이 중점적으로 다뤄졌습니다. 첫째, 오픈AI와 앤트로픽이 반도체 설계·보안 탐지 등에 특화된 최첨단 미공개 AI 모델을 특정 기업에만 1억 달러 이상에 제한 판매하는 방안을 검토하자 JP모건 제이미 다이먼, 엔비디아, 일론 머스크 등이 강하게 비판하고 나선 이슈입니다. 둘째, 2005년 이후 21년 만에 발표된 174개 공공기관(직접 이전 약 3만 5천 명) 2차 지방 이전 계획과 수도권 잔류 기준, 주거 지원 쟁점을 정리했습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 연말 한산한 국내 증시와 주요 종목 동향 (<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=3s">00:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=526s">08:46</a>)</h3>
+<ul>
+<li>전날 나스닥이 약 1% 하락하고 엔비디아·마이크론 등도 소폭 조정을 받았지만, 국내 증시는 연말 휴장 분위기로 거래량이 줄며 보합권 흐름을 보였습니다(장중 코스피 약 5,200선, 코스닥 약 740선).</li>
+<li>수급 면에서는 외국인 매도세가 다소 잦아든 가운데 개인이 약 1조 원가량을 매도하는 모습이 나타났습니다.</li>
+<li>종목별로는 원전주 강세로 두산에너빌리티가 장중 10% 가까이 올랐다가 7%대 상승세를 보였고, 게임주 시프트업도 5%대 강세를 기록했습니다(삼성전자는 장 초반 3.5% 상승 후 보합권으로 밀림).</li>
+</ul>
+<h3>2. 최첨단 미공개 AI 모델의 제한적 판매 검토 논란 (<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=526s">08:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=958s">15:58</a>)</h3>
+<ul>
+<li>오픈AI와 앤트로픽이 반도체 설계, 게임 개발, 사이버 공격 대응, 보안 탐지 등에 특화된 강력한 미공개 AI 모델(미토스 등 언급)을 특정 기업에만 제한적으로 판매하는 방안을 검토 중이라는 보도가 나왔습니다.</li>
+<li>거론된 이용 조건은 기업당 1억 달러 이상으로, 10개 기업에만 열어도 10억 달러(약 1조 4천억 원)에 달하는 규모입니다.</li>
+<li>JP모건 체이스의 제이미 다이먼은 AI가 일으킨 보안 문제를 해결하겠다며 보안용 AI를 비싸게 파는 격이라며 &quot;방화범에게 소화기를 사는 셈&quot;이라고 비판했습니다.</li>
+<li>엔비디아도 공식 계정을 통해 &quot;연구를 제한하려는 시도는 우리를 당혹스럽게 한다&quot;고 밝혔으며, 일론 머스크는 이에 &quot;좋은 지적(Good point)&quot;이라고 댓글을 달아 공감을 표했습니다.</li>
+<li>한편 발표자는 시청자와의 대화 중 현재 한국 경제 상황에 대해 기업과 국가는 고성장하는 반면 가계 소비 체감은 초저성장에 가깝다고 짚었습니다(<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=803s">13:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=838s">13:58</a>).</li>
+</ul>
+<h3>3. 2차 공공기관 지방 이전 계획 발표 (<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=1336s">22:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=1678s">27:58</a>)</h3>
+<ul>
+<li>2005년 이후 21년 만에 총 174개 공공기관, 직접 이전 약 3만 5천 명(가족 등 유발 인구 포함 7만 7천 명) 규모의 2차 지방 이전 계획이 발표되었습니다. 12개 혁신도시와 행복도시를 중심으로 배치됩니다.</li>
+<li>정부는 '나눠먹기식 배치 배제'와 기존 기관과의 기능 연계·지역 여건 고려를 내세웠으나, 발표자는 12개 혁신도시에 분산 배치한 점을 짚으며 한 곳에 집중 육성하는 방안과 대비해 의문을 표했습니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>주요 지역·기준</th>
+<th>언급된 기관 예시 (발표자 메모 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지방 이전</td>
+<td>세종 (27곳)</td>
+<td>한국은행, 예금보험공사, 한국방송광고진흥공사 등</td>
+</tr>
+<tr>
+<td>지방 이전</td>
+<td>대전 (19곳)</td>
+<td>한국과학기술연구원, 기술진흥원, 한국과학창의재단 등</td>
+</tr>
+<tr>
+<td>지방 이전</td>
+<td>충북 (16곳)</td>
+<td>한국공항공사, 대한체육회 등</td>
+</tr>
+<tr>
+<td>지방 이전</td>
+<td>광주 (16곳)</td>
+<td>수협, 한국지역난방공사 등</td>
+</tr>
+<tr>
+<td>지방 이전</td>
+<td>부산 (14곳)</td>
+<td>KOTRA(대한무역투자진흥공사), 한국국제협력단 등</td>
+</tr>
+<tr>
+<td>수도권 잔류</td>
+<td>경제 수도·금융·현장·접근성</td>
+<td>한국산업은행·한국수출입은행·중소기업은행(3대 국책은행), 금융감독원, 한국무역보험공사, 인천국제공항공사, 국립서울현충원, 국립중앙박물관, KBS, 서울대, 국립중앙의료원</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>발표자는 준비한 메모 기준이라 금융위원회 이전 여부 등 일부 세부 내용은 변동·오류가 있을 수 있다고 덧붙였습니다. 주거 지원으로는 이주자 전용 특화형 임대주택 공급이 예정되어 있으나, 주택 특별공급(특공)은 현재 검토하지 않는 것으로 발표되었습니다.</li>
+</ul>
+<h3>4. 여의도 증권사 일화와 ISA 계좌 안내 (<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=1695s">28:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=2584s">43:04</a>)</h3>
+<ul>
+<li>채널 사무실의 여의도 이전 계획을 이야기하던 중, 발표자는 2009년 리먼 사태 직후 증권사 기획팀 시절 경험담을 소개했습니다. 당시 자본금 약 2,000억 원 규모 회사가 800억~900억 원에 나온 여의도 대형 빌딩 매입을 검토했으나, 이사회가 &quot;증권사는 증권업을 해야 한다&quot;며 부결했던 일화입니다.</li>
+<li>방송 중 한국투자증권 중개형 ISA 계좌 이벤트(광고 포함)를 안내하며, 연말에 계좌만 개설해 두어도 올해 사용하지 않은 납입 한도 2,000만 원이 내년으로 이월돼 최대 4,000만 원까지 납입할 수 있다는 점을 설명했습니다.</li>
+<li>향후 코스피 흐름에 대해서는 현재 5,000~5,200선 횡보를 '원형 바닥' 구간으로 기대하며 내년(2027년) 2월경 6,500~7,000선 회복 가능성을 개인적 전망으로 언급했습니다.</li>
+</ul>
+<h3>5. 투자 철학 Q&amp;A와 개인 투자 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=2584s">43:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=3116s">51:56</a>)</h3>
+<ul>
+<li>&quot;마이크론 시가총액이 삼성전자보다 높은 것이 타당한가&quot;라는 질문에 대해, 발표자는 타당하지 않더라도 시장은 수학처럼 논리적으로만 움직이지 않으므로 단순 논리로만 매매하면 낭패를 볼 수 있다고 답했습니다.</li>
+<li>이삭토스트 바이럴에 따른 이삭엔지니어링 급등이나 과거 호주 토끼 퇴치용 철조망 테마 같은 현상은 예측할 수 없으므로 웃고 넘겨야 하며, 대다수 투자자에게는 S&amp;P 500·나스닥 등 주요 지수 하락 시 분할 매수하는 전략이 가장 유리하다고 조언했습니다.</li>
+<li>장기 보유 사례로는 2018년 북미 정상회담 무렵 매수한 KODEX 건설 ETF(한때 -70% 하락 후 약 7년 횡보 끝에 반등)와 2021년 무렵 19만~20만 원대에 매수한 현대차(약 5년 보유 후 매도했으나 이후 추가 상승)를 들었습니다.</li>
+</ul>
+<h3>6. 장 마감 동향 및 하이닉스·종목별 체크 (<a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=3116s">51:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Ijjj6KPtX8o&amp;t=3704s">1:01:44</a>)</h3>
+<ul>
+<li>마감 무렵 코스피는 약 1% 상승, 삼성전자는 약 1% 상승(18만 원선 언급), 코스닥과 SK하이닉스(약 117만~118만 원선)는 보합권으로 마무리되었습니다.</li>
+<li>두산에너빌리티(55,900원, +7%대), 시프트업(+6%), 삼성바이오로직스(+2%)가 강세를 보였고, 장 마감 전 사모펀드와 투신 등 기관 순매수가 유입된 점도 짚었습니다.</li>
+<li>SK하이닉스는 내년 상반기 140만~150만 원 수준 회복을 기대하되 180만 원대에 두터운 매물대가 있을 것으로 내다봤습니다. 연말을 맞아 큰손 투자자들까지 관망세에 들어간 만큼 차분한 휴장 분위기 속에 방송을 마쳤습니다.</li>
+</ul>
+</article></details><!--e36de7dfc59396f23289c0550d4297869abbc321--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
