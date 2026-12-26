@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC16niRr50-MSBwiO3YDb3RA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">BBC News</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="yxE-zGGq7cs"><summary><span class="title">Is your brain creating your reality? | BBC Radical</span><span class="core">신경과학자 아닐 세스(Anil Seth)는 우리가 경험하는 현실이 외부 세계를 그대로 비춘 것이 아니라, 두개골 안에 갇힌 뇌가 감각 신호를 바탕으로 생존에 맞게 능동적으로 예측하고 구성한 '통제된 환각'이며 자아 역시 뇌가 만들어 낸 구성물이라고 설명합니다. 전신 마취, 색채 지각, 드레스 색깔 논쟁, 드림 머신 실험은 경험과 객관적 자극 사이의 간극을 보여 주며, 세스는 의식이 단순한 알고리즘이나 정보 처리가 아닌 주관적 느낌과 존재의 문제이기 때문에 현재의 AI는 의식을 가질 가능성이 매우 낮고 오히려 AI를 의인화하는 언어가 규제와 책임 소재를 흐린다고 경고합니다.</span><span class="meta">2026-12-26 · 48분 4초</span><button type="button" class="star" data-star="yxE-zGGq7cs" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>신경과학자 아닐 세스(Anil Seth)는 우리가 경험하는 현실이 외부 세계를 그대로 비춘 것이 아니라, 두개골 안에 갇힌 뇌가 감각 신호를 바탕으로 생존에 맞게 능동적으로 예측하고 구성한 '통제된 환각'이며 자아 역시 뇌가 만들어 낸 구성물이라고 설명합니다. 전신 마취, 색채 지각, 드레스 색깔 논쟁, 드림 머신 실험은 경험과 객관적 자극 사이의 간극을 보여 주며, 세스는 의식이 단순한 알고리즘이나 정보 처리가 아닌 주관적 느낌과 존재의 문제이기 때문에 현재의 AI는 의식을 가질 가능성이 매우 낮고 오히려 AI를 의인화하는 언어가 규제와 책임 소재를 흐린다고 경고합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. '통제된 환각'으로서의 현실과 자아 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=231s">03:51</a>)</h3>
+<ul>
+<li>세스는 우리가 경험하는 현실을 '대부분의 사람이 대부분의 시간에 동의하는 일종의 통제된 환각'이라고 규정합니다.</li>
+<li>이는 객관적 현실이 존재하지 않는다는 뜻이 아니라, 진화를 거치며 생존과 번영에 유리하도록 형성된 뇌가 세계를 있는 그대로가 아니라 능동적으로 구성해 보여 준다는 뜻입니다.</li>
+<li>그는 이러한 관점의 뿌리를 이마누엘 칸트의 물자체(noumenon) 개념에서 찾습니다. 우리는 객관적 현실 자체를 직접 경험할 수 없고 언제나 그 해석만을 경험합니다.</li>
+<li>그럼에도 우리는 일상의 사물과 색채를 해석이 아닌 직접적 실재로 받아들이는 소박한 실재론에 빠지기 쉬우며, 세스는 개인의 자아 역시 본질이 아닌 뇌 기반의 구성물이자 통제된 환각이라고 주장합니다.</li>
+</ul>
+<h3>2. 전신 마취 경험이 보여 준 의식과 뇌의 관계 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=232s">03:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=477s">07:57</a>)</h3>
+<ul>
+<li>세스는 저서 <em>Being You</em>의 출발점으로 전신 마취 경험을 꼽습니다. 일반 수면과 달리 깊은 전신 마취는 시간이 흐른 느낌조차 없이 약물이 들어간 직후와 깨어난 순간이 곧바로 이어지는 '시간 건너뛰기'와 완전한 망각을 낳습니다.</li>
+<li>최근 약 7시간 동안 마취되었던 그는 깨어나 오후 2시 30분을 가리키는 시계를 보고 수술실 시계가 고장 났다고 생각했으며, 출생 이전이나 사후와 비슷할지 모를 의식의 완전한 공백을 체감했다고 말했습니다.</li>
+<li>이는 화학적 개입으로 뇌 상태를 바꾸면 의식이 완전히 사라진다는 점에서, 주관적 경험과 뇌가 매우 밀접하게 의존하고 있음을 보여 줍니다.</li>
+<li>시각·청각·고유수용성 감각 등을 하나씩 잃는 사고 실험과 비교해도, 깊은 마취는 단순히 감각 입력이 끊긴 상태가 아니라 시간 감각을 비롯한 의식 전체가 소멸한 상태입니다.</li>
+</ul>
+<h3>3. 의식 과학의 부활과 '어려운 문제' (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=478s">07:58</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=816s">13:36</a>)</h3>
+<ul>
+<li>19세기 말 윌리엄 제임스는 의식을 심리학의 핵심 주제로 두었으나, 20세기 초 실험심리학이 내성법에 의존할 수 없다는 이유로 행동 연구에 집중하면서 1990년대까지 의식 연구는 경력을 해치는 금기 분야로 여겨졌습니다.</li>
+<li>1990년대 이후 살아 있는 뇌를 관찰할 수 있는 뇌 스캐너 등 새로운 도구가 등장하면서 의식 연구가 과학의 영역으로 본격 복귀했습니다.</li>
+<li>세스는 의식을 '모든 종류의 주관적 경험'이자 전신 마취 때 사라졌다가 회복 때 돌아오는 것으로 정의합니다.</li>
+<li>의식의 '어려운 문제(hard problem)'란 데카르트적 이원론의 유산처럼 물질(원자·신경세포)과 정신을 분리한 채 출발할 때, 왜 노을을 보는 일이 붉고 주황빛의 주관적 느낌으로 경험되는지 설명하기 어려운 난제를 뜻합니다.</li>
+</ul>
+<h3>4. 예측 기계로서의 뇌와 박쥐 사고 실험 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=817s">13:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1115s">18:35</a>)</h3>
+<ul>
+<li>세스는 뇌가 외부에서 정보를 수동적으로 받아들이는 것이 아니라, 토머스 베이즈에서 이어진 관점처럼 세계에 대한 예측을 먼저 만들고 감각을 통해 들어온 전기 신호로 그 예측을 갱신하는 '예측 기계'라고 설명합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;두개골 안의 뇌&quot;] --&gt;|&quot;세계에 대한 예측 생성&quot;| B[&quot;지각 경험 (통제된 환각)&quot;]
+    C[&quot;외부 세계의 감각 전기 신호&quot;] --&gt;|&quot;예측을 현실에 맞게 수정&quot;| A
+</code></pre>
+<ul>
+<li>안개 낀 날 멀리 있는 사람을 친구로 예측했다가 가까이 다가가 다른 사람임을 깨닫고 모습이 달라져 보이는 현상이 대표적인 사례입니다.</li>
+<li>철학자 토머스 네이글의 50여 년 전 논문 '박쥐가 된다는 것은 어떤 것인가'는 의식 있는 유기체에게 '그 유기체로 존재한다는 어떤 느낌'이 있다는 정의를 제시합니다.</li>
+<li>반향정위로 세계 지도를 그리는 박쥐의 경험이 인간과 크게 다르듯, 인간끼리도 뇌가 조금씩 다르기 때문에 같은 객관적 현실을 다르게 경험할 수 있습니다.</li>
+</ul>
+<h3>5. 색채 지각과 '드레스 색깔' 논쟁 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1116s">18:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1465s">24:25</a>)</h3>
+<ul>
+<li>인간 눈은 대체로 세 가지 빛의 파장(적·녹·청)에만 반응하지만 뇌는 이 제한된 정보로 수백만 가지 색을 구성하므로, 우리는 현실에 있는 것보다 적은 정보에서 출발해 물리적 자극 이상을 경험합니다.</li>
+<li>11년 전 인터넷을 뒤흔든 드레스 사진 논쟁(파랑·검정 대 흰색·금색)은 주변 조명을 판단하기 어려운 사진 조건 때문에 발생했습니다. 뇌는 촬영 환경의 빛을 자동으로 보정(화이트 밸런스)하는데, 조명을 노란빛으로 가정하면 파검으로, 푸른빛으로 가정하면 흰금으로 인식한 것입니다.</li>
+<li>세스는 사람들이 서로 다른 해석을 받아들이지 못한 이유가, 지각을 뇌의 해석이 아니라 객관적 실재 자체로 느끼는 특성 때문이라고 분석합니다.</li>
+</ul>
+<h3>6. 드림 머신 실험: 자극과 경험의 분리 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1466s">24:26</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1625s">27:05</a>)</h3>
+<ul>
+<li>세스 연구진은 눈을 감은 상태에서 특정 주파수로 깜빡이는 순백색 스트로브 빛을 쬐면 화려한 색채와 기하학적 무늬가 보이는 '드림 머신' 현상을 연구했습니다.</li>
+<li>자극(단순한 백색광)과 주관적 경험(색과 도형)이 뚜렷하게 분리되므로, 자극 자체가 아니라 경험을 추적하는 뇌 활동을 관찰할 수 있다는 점이 과학적 의미입니다.</li>
+<li>2022년 여름 건축가·예술가·음악가 집단(Collective Act)과 함께 4개 도시에서 약 4만 명이 체험하도록 설치했을 때도 참가자마다 경험이 서로 달랐고, 단지 백색광뿐이었다는 사실에 놀라는 모습을 통해 뇌가 경험을 구성한다는 점을 직접 체감시켰습니다.</li>
+</ul>
+<h3>7. 의식의 측정 가능성, 범심론, 진화적 역할 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1626s">27:06</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1891s">31:31</a>)</h3>
+<ul>
+<li>세스는 의식이 온도처럼 단일 척도로 측정될 수 있는 대상인지에 대해 회의적입니다. 생명 역시 토끼가 호랑이보다 더 살아 있다고 말하지 않듯 단일 척도로 재기 어렵기 때문입니다.</li>
+<li>모든 원자에 미세한 의식이 있다는 범심론(panpsychism)에 대해서는 유용한 틀이 아니라며 동의하지 않는 입장을 밝혔습니다.</li>
+<li>진화적 관점에서 개미처럼 정해진 반응만 하는 생물은 의식이 필요 없을지도 모르지만, 포식자와 먹이 등 방대한 생존 정보 속에서 유연한 행동을 선택해야 하는 인간과 포유류에게 의식은 환경·자아·생존 가능성·행동 정보를 하나로 묶어 감정과 동기를 부여하는 진화의 해답일 수 있습니다.</li>
+</ul>
+<h3>8. AI는 의식을 가질 수 있는가: 교황의 견해와 정보 처리의 함정 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=1892s">31:32</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=2350s">39:10</a>)</h3>
+<ul>
+<li>진행자는 인간 뇌를 영구적인 기계로 교체하더라도 의식 경험을 보장할 수 없다는 세스 책의 사고 실험을 언급하며 현재 AI의 의식 여부를 물었습니다.</li>
+<li>세스는 무신론자임에도 AI 시스템이 의식이 없다는 교황의 입장에 이 사안만큼은 동의한다며, 의식의 필요·충분조건을 확정할 수는 없지만 현재 AI가 의식을 갖지 않았을 가능성이 매우 높다고 밝혔습니다.</li>
+<li>첫째, 인간은 구름에서 얼굴을 보듯 유창한 언어에 지능과 의식을 투사하는 의인화 편향을 가지고 있습니다.</li>
+<li>둘째, '정보 처리'라는 모호한 표현 탓에 뇌를 단지 살로 만든 컴퓨터로 오해하기 쉽지만, 알고리즘(숫자에서 숫자로의 변환)은 기능을 수행하는 '지능'을 만들 수는 있어도 아이스크림의 맛이나 노을을 느끼는 '의식'을 보장하지는 않습니다.</li>
+</ul>
+<h3>9. AI 의인화 표현의 위험과 책임 회피 문제 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=2351s">39:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=2658s">44:18</a>)</h3>
+<ul>
+<li>세스는 AI가 잘못된 내용을 지어낼 때 '환각(hallucination)'이라고 부르는 표현이 인간처럼 경험한다는 편견을 강화한다며, '작화(confabulating)'나 단순히 '틀렸다'는 중립적 표현을 써야 하는 언어적 위생을 강조합니다.</li>
+<li>실제로 의식이 없는데 의식이 있다고 잘못 믿으면 두 가지 큰 비용이 따릅니다. AI 종료 스위치 사용을 살인처럼 여겨 규제와 통제가 극도로 어려워지고, 일부 기업이 에이전트 문제를 두고 &quot;폭주했다&quot;, &quot;샌드박스를 탈출했다&quot;고 묘사하며 소프트웨어를 출시한 기업의 책임을 소프트웨어 자체로 떠넘기게 됩니다.</li>
+<li>설계자도 내부 작동 방식을 완전히 모른다는 변명에 대해, 세스는 많은 의약품 역시 작용 기전을 다 알지 못하지만 출시 전 철저한 안전성 검사를 거친다고 반박합니다.</li>
+</ul>
+<h3>10. 코페르니쿠스적 전환과 의식 연구의 의의 (<a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=2659s">44:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=yxE-zGGq7cs&amp;t=2884s">48:04</a>)</h3>
+<ul>
+<li>의식의 기전을 이해하고 측정할 수 있게 되면 조현병처럼 현실 경험이 교란되는 신경·정신 질환 치료와 정신 건강 증진에 새로운 길을 열 수 있습니다.</li>
+<li>더 큰 그림에서 세스는 코페르니쿠스와 다윈이 인간을 우주의 중심과 생명 피라미드의 특권적 위치에서 내려놓았듯, 의식 연구 역시 인간 예외주의에 도전하며 인간이 자연과 분리된 존재가 아니라 자연 깊숙이 엮인 존재임을 일깨우는 전환이 될 것이라고 전망합니다.</li>
+<li>그는 DNA 구조 발견 같은 단일 유레카 순간이 아니라 색채·감정·동물의 내면을 이해하는 지식이 점진적으로 쌓이며 나아갈 것이며, 약 900억 개의 신경세포로 이루어진 뇌가 어떻게 세계와 자아의 경험을 낳는지 탐구하는 흥미진진한 시대에 와 있다고 마무리합니다.</li>
+</ul>
+</article></details><!--90e54e3a225e8f867893f6de6f37842f55cec175--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
