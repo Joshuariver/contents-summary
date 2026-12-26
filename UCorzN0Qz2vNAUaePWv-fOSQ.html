@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCorzN0Qz2vNAUaePWv-fOSQ"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">철수씨</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="-TYwgxGc8vI"><summary><span class="title">Claude Code로 만든 비전 검사 시스템 | 중소 제조 AI 우수사례 세미나 발표 #1</span><span class="core">태림산업은 자동차용 강관의 용접부 검사를 Claude Code로 자동화했습니다. 학습 데이터가 100여 건에 불과해 비전 AI 모델을 학습시키기 어려웠고, AI에 사진을 그대로 넣는 방식은 결과가 매번 달라졌습니다. 그래서 AI는 측정 코드를 작성하고 실제 측정은 OpenCV 기반 코드가 맡는 구조를 택했습니다. 그 결과 재현성과 판정 근거를 확보했고, 토큰 사용량도 절반가량 줄였습니다.</span><span class="meta">2026-12-22 · 10분 20초</span><button type="button" class="star" data-star="-TYwgxGc8vI" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>태림산업은 자동차용 강관의 용접부 검사를 Claude Code로 자동화했습니다. 학습 데이터가 100여 건에 불과해 비전 AI 모델을 학습시키기 어려웠고, AI에 사진을 그대로 넣는 방식은 결과가 매번 달라졌습니다. 그래서 AI는 측정 코드를 작성하고 실제 측정은 OpenCV 기반 코드가 맡는 구조를 택했습니다. 그 결과 재현성과 판정 근거를 확보했고, 토큰 사용량도 절반가량 줄였습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 생산 공정과 기존 검사 방식 (<a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=147s">02:27</a>)</h3>
+<ul>
+<li>발표자는 태림산업의 박다년 대리입니다(이름은 자동 자막 기준입니다). 한국 본사는 자동차 부품을, 중국 법인은 자동차용 강관을 생산합니다.</li>
+<li>코일을 좁게 자른 스켈프를 언코일러에 넣고 원형으로 성형한 뒤, 이음매를 용접하고 튀어나온 비드를 깎아 강관을 만듭니다.</li>
+<li>생산 라인은 뒤에 이어지는 구간까지 약 100m이고 연간 생산량은 약 3만 톤입니다. 라인을 중간에 멈출 수 없어, 제품 끝을 잘라 검사한 뒤 가동 중인 라인의 파라미터를 조정합니다.</li>
+<li>시편은 표면 연마와 부식을 거쳐 현미경으로 촬영합니다. 기존에는 사진을 위챗 대화방에 올리면 전문가가 눈으로 보고 피드백했습니다.</li>
+</ul>
+<h3>2. 문제점과 접근 방식 선택 (<a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=148s">02:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=326s">05:26</a>)</h3>
+<ul>
+<li>검사자가 각도와 폭을 잴 지점을 손으로 찍어서 측정 편차가 생겼습니다.</li>
+<li>피드백이 메신저를 거쳐 현장에 도달하기까지 약 한 시간을 기다려야 했습니다.</li>
+<li>비전 AI 모델 학습에는 수천에서 수만 건의 데이터가 필요하다고 하지만, 남아 있는 이력은 100여 건 수준이었습니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>접근 방식</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사진으로 비전 AI 모델 학습</td>
+<td>데이터가 부족해 진행하지 못함</td>
+</tr>
+<tr>
+<td>AI에 사진과 매뉴얼을 그대로 입력</td>
+<td>결과는 꽤 괜찮았으나 같은 입력에 다른 답이 나오고, 근거가 말로만 제시됨</td>
+</tr>
+<tr>
+<td>Claude Code로 OpenCV 측정 코드 개발</td>
+<td>같은 입력에 항상 같은 결과가 나오고, 수치로 근거를 제시함</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>현장에서 피드백의 이유를 물으면 매뉴얼에 근거해 수치로 설명할 수 있게 되었습니다.</li>
+<li>AI가 사진을 직접 판독하지 않으므로, 실측한 토큰 사용량이 절반가량 줄었습니다.</li>
+</ul>
+<h3>3. 측정 방식의 표준화 (<a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=327s">05:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=380s">06:20</a>)</h3>
+<ul>
+<li>조직의 결이 뻗는 추세, 방향, 세기를 숫자로 바꾸고 색을 입혀 시각화했습니다.</li>
+<li>측정할 영역을 식별한 뒤 그 안의 각도를 평균 내도록 기준을 통일했습니다.</li>
+<li>내면 비드가 깎인 정도는 내경에 원을 맞춘 뒤 안쪽으로 파인 깊이를 재는데, 이 작업도 알고리즘 수식으로 구현했습니다.</li>
+</ul>
+<h3>4. 하네스를 이용한 코드 개발과 검증 (<a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=381s">06:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=439s">07:19</a>)</h3>
+<ul>
+<li>현장의 판독 방법을 자연어 설명과 이미지로 AI에게 전달합니다. AI는 코드를 개발할 때에만 이미지를 직접 판독하고 측정 코드를 작성합니다.</li>
+<li>하네스는 작성된 코드를 자동으로 검증하고, 품질에 문제가 있다고 판단하면 개발 루프를 다시 돕니다.</li>
+<li>핵심은 회귀 검증입니다. 정답이 있는 이미지 세트를 만들어 두고, 새 기준을 알고리즘에 추가해도 기존에 잘 측정하던 결과가 깨지지 않는지 확인합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;현장 판독 방법 설명 + 이미지&quot;] --&gt; B[&quot;AI가 측정 코드 작성&quot;]
+    B --&gt; C[&quot;하네스 자동 검증 (회귀 검증 포함)&quot;]
+    C --&gt;|&quot;품질 문제 있음&quot;| B
+    C --&gt;|&quot;통과&quot;| D[&quot;측정 알고리즘에 반영&quot;]
+</code></pre>
+<h3>5. 예외 처리와 성과 (<a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=440s">07:20</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=525s">08:45</a>)</h3>
+<ul>
+<li>조도나 선명도가 나쁜 시편은 측정할 수 없다고 명확히 알립니다. 판정 기준을 만들 데이터조차 없는 예외 사례는 사람이 판정합니다.</li>
+<li>오검출한 사례는 따로 모아 Claude Code와 함께 분석하고, 이전 결과를 깨뜨리지 않으면서 개선했습니다. 그 결과 내경과 외경의 경계를 문제없이 검출하게 되었습니다.</li>
+<li>측정 항목은 서너 개에서 크게 늘었고, 측정 편차는 없어졌습니다.</li>
+<li>전문가 승인 없이 결과를 현장에 바로 보낸다고 <strong>가정하면</strong>, 60분 걸리던 처리 시간을 1분까지 줄일 수 있다고 산정했습니다.</li>
+</ul>
+<h3>6. 현장 적용과 시연 (<a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=526s">08:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=-TYwgxGc8vI&amp;t=618s">10:18</a>)</h3>
+<ul>
+<li>검사자가 사진을 올리면 전문가는 측정 근거를 참고해 결과를 승인합니다.</li>
+<li>측정 수치와 과거 이력은 매뉴얼 개정에도 활용하며, 실제로 공정 매뉴얼을 한 번 개정했습니다.</li>
+<li>프로토타입으로 개념을 검증한 뒤, CV 알고리즘을 웹 플랫폼에 이식해 현재 조관 공정에서 사용합니다.</li>
+<li>승인된 결과는 현장의 패널 PC로 전달되므로 휴대전화를 꺼낼 필요 없이 확인하고, 조치 실적도 같은 화면에서 기록합니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;검사자: 사진 업로드&quot;] --&gt; B[&quot;코드가 자동 측정&quot;]
+    B --&gt; C[&quot;전문가: 근거 확인 후 승인&quot;]
+    C --&gt; D[&quot;현장 패널 PC에 결과 표시&quot;]
+    D --&gt; E[&quot;조치 실적 기록&quot;]
+</code></pre>
+</article></details><!--e1cadaa7b9aab881347e5ca4eae18c239ff53b85--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

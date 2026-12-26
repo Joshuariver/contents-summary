@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC1ifSsWUG241rRfK0ezYCgA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">KNN NEWS</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="YBh2FWcu2Lk"><summary><span class="title">&quot;총학생회장 폭로합니다!!&quot; 제주대 총회 &#x27;발칵&#x27; 뒤집혔다 / KNN</span><span class="core">제주대학교 전체 학생 총회 폐회 직전 마지막 발언에서 언론홍보학과 21학번 이누리 학생은 총학생회가 학생들을 대변하지 않고 자체적으로 안건을 밀어붙였다고 비판하며, 총학생회장이 카카오톡 단체방에서 표결을 1안으로 진행하라고 지시했다는 제보를 공개했습니다. 발언자는 총학생회장이 총회 취지를 흐리고 개인 정치를 위해 행동했다고 주장하면서 공식 해명과 책임을 요구했고, 탄핵안이 발의된다면 찬성하겠다고 밝혔습니다. 이에 총학생회장은 오해가 있는 부분과 자신이 잘못한 부분에 관해 추후 입장문을 올리겠다고 답한 뒤 총회 폐회를 선언했습니다.</span><span class="meta">2026-12-25 · 5분 27초</span><button type="button" class="star" data-star="YBh2FWcu2Lk" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>제주대학교 전체 학생 총회 폐회 직전 마지막 발언에서 언론홍보학과 21학번 이누리 학생은 총학생회가 학생들을 대변하지 않고 자체적으로 안건을 밀어붙였다고 비판하며, 총학생회장이 카카오톡 단체방에서 표결을 1안으로 진행하라고 지시했다는 제보를 공개했습니다. 발언자는 총학생회장이 총회 취지를 흐리고 개인 정치를 위해 행동했다고 주장하면서 공식 해명과 책임을 요구했고, 탄핵안이 발의된다면 찬성하겠다고 밝혔습니다. 이에 총학생회장은 오해가 있는 부분과 자신이 잘못한 부분에 관해 추후 입장문을 올리겠다고 답한 뒤 총회 폐회를 선언했습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 발언 시작 및 총학생회 운영 방식 비판 (<a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=90s">01:30</a>)</h3>
+<ul>
+<li>폐회 선언을 앞둔 마지막 발언자로 제주대학교 언론홍보학과 21학번 이누리 학생이 단상에 올랐습니다.</li>
+<li>발언자는 선거로 선출된 총학생회와 총학생회장을 존중하며 총회에 참여해 왔으나, 총학생회는 집행부 자체 의견을 내세우는 조직이 아니라 학생들을 대변하는 기구라고 강조했습니다.</li>
+<li>앞서 발언자가 단상에 올라가 현재 안건에 학생들이 동의하지 못해 회의가 진행되지 않고 있으니 학생 의견을 우선해 해당 안건부터 다뤄 달라고 요청했지만, 총학생회는 이를 반영하지 않고 회의를 그대로 진행했다고 비판했습니다.</li>
+</ul>
+<h3>2. 표결 유도 의혹 카카오톡 제보 폭로 (<a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=91s">01:31</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=170s">02:50</a>)</h3>
+<ul>
+<li>발언자는 회의가 끝나갈 무렵 카카오톡 내용 한 건을 제보받았다고 밝히며, 총학생회장(자막 표기: 양유준)이 카카오톡 대화방에 표결을 1안으로 해야 한다는 메시지를 보낸 사실을 확인했다고 폭로했습니다.</li>
+<li>해당 메시지에는 작성 시각이 적혀 있어 임의로 공유할 수는 없으나, 제보를 받은 이상 공론화하는 것이 옳다고 판단해 발언에 나섰다고 설명했습니다.</li>
+<li>발언자는 학생들이 항공권 비용을 들여가며 밤늦게까지 잠도 자지 못하고 참석한 상황에서 총학생회장이 대화방에서 1안으로 진행하자고 언급하는 것이 타당한지 되물으며, &quot;우리가 정치인의 따까리입니까?&quot;, &quot;총학생회장이 자기 정치 하려고 하는 겁니까?&quot;라고 강하게 비판했고, 현장의 학생들은 &quot;아닙니다&quot;라고 호응하며 환호했습니다.</li>
+</ul>
+<h3>3. 새 안건 제안 비판 및 탄핵안 찬성 표명 (<a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=171s">02:51</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=275s">04:35</a>)</h3>
+<ul>
+<li>발언자는 앞서 총학생회장이 새로운 안건을 제안했을 때 학생들이 분노한 이유를 두고, 기존 안건이 끝나지 않은 상태에서 새 안건을 제시했기 때문이라는 총학생회장의 설명을 반박했습니다.</li>
+<li>실제 분노한 이유는 일반 학생의 발언이 아니라 회의를 이끄는 총학생회장이 총회에 모인 목적을 흐트러뜨리고 자신의 이익을 위해 새 안건을 제안했기 때문이라고 지적했습니다.</li>
+<li>대부분의 학생이 조희대 대법원장 탄핵안을 규탄하기 위해 자리에 나왔다고 언급하면서, 총학생회장 자리는 개인 정치 경력을 쌓기 위해 거쳐 가는 단계가 아니라 학생들의 모든 의견을 반영해야 하는 자리임을 분명히 했습니다.</li>
+<li>발언자는 1안으로 진행해야 한다고 발언한 사실에 관해 명확한 책임과 공식 입장을 요구하며, 이전까지는 과도한 대응이나 탄핵안에 중립적인 태도를 유지했으나 해당 발언을 확인한 이상 민주주의 원칙에 위해를 가하는 행동(자막 표기: 문치주의)으로 판단해 탄핵안이 발의된다면 찬성하겠다고 밝혔습니다. 이에 청중석에서 박수와 환호가 이어졌습니다.</li>
+</ul>
+<h3>4. 총학생회장의 입장 발표 및 폐회 선언 (<a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=276s">04:36</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=YBh2FWcu2Lk&amp;t=316s">05:16</a>)</h3>
+<ul>
+<li>발언 직후 총학생회장은 해당 사안과 관련하여 오해가 있는 부분과 자신이 잘못한 부분에 관해 추후 입장문을 다시 올리겠다고 밝혔습니다.</li>
+<li>이어서 늦은 밤 추운 날씨에도 참석해 준 구성원들에게 감사를 전하고, 잘못된 부분은 계속 말씀드리겠다고 언급했습니다.</li>
+<li>총학생회장은 2차 본회의이자 전체 학생 총회를 마무리한다며 폐회를 선언했고, 선언 과정에서 현장에 있던 학생들의 야유와 비명이 들리며 영상이 끝납니다.</li>
+</ul>
+</article></details><!--37492cb7f172408ab3eef4195a96832e3e9c6eb9--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
