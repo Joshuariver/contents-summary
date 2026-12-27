@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCIUni4ScRp4mqPXsxy62L5w"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Understanding : All the Knowledge in the World</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="2_YLhdVhb3Y"><summary><span class="title">한국 제조업은 어떻게 살아남았나, 세계 경제 질서의 변화가 한국에 다시 기회가 된 이유 (압권 권순우 기자)</span><span class="core">한국이 세계적으로 드문 제조업 생태계를 유지할 수 있었던 배경에는 내부의 과감한 투자 노력뿐 아니라, 냉전 시기에 미국과 일본이 안보상 이유로 네 차례의 외환 위기를 막아 주며 수십 년간의 적자를 버티게 해 준 환경과 자유무역 시기에 중국의 세계무역기구(WTO) 가입으로 과잉 설비가 대규모 수요와 맞물린 우연이 있었습니다. 이후 중국과의 불공정 경쟁, 코로나19, 미국 러스트 벨트의 붕괴를 거치며 자유무역이 저물고 신뢰 무역의 시대가 열리면서, 제조업 기반이 남은 한국에는 정부와 기업이 협력해 향후 20~30년의 공급망을 새로 구축할 중요한 기회가 찾아왔습니다.</span><span class="meta">2026-12-24 · 1시간 12분 40초</span><button type="button" class="star" data-star="2_YLhdVhb3Y" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>한국이 세계적으로 드문 제조업 생태계를 유지할 수 있었던 배경에는 내부의 과감한 투자 노력뿐 아니라, 냉전 시기에 미국과 일본이 안보상 이유로 네 차례의 외환 위기를 막아 주며 수십 년간의 적자를 버티게 해 준 환경과 자유무역 시기에 중국의 세계무역기구(WTO) 가입으로 과잉 설비가 대규모 수요와 맞물린 우연이 있었습니다. 이후 중국과의 불공정 경쟁, 코로나19, 미국 러스트 벨트의 붕괴를 거치며 자유무역이 저물고 신뢰 무역의 시대가 열리면서, 제조업 기반이 남은 한국에는 정부와 기업이 협력해 향후 20~30년의 공급망을 새로 구축할 중요한 기회가 찾아왔습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 도입: 제조업은 넘어가야 할 산업이 아니라 핵심 자산 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=332s">05:32</a>)</h3>
+<ul>
+<li>삼프로TV 권순우 취재팀장은 1차, 2차, 3차 산업을 거쳐 제조업에서 서비스업으로 이동해야 한다는 기존 교과서적 인식이 더 이상 유효하지 않다고 진단합니다. 세계 경제 질서가 냉전 시대와 자유무역 시대를 지나 이른바 신뢰 무역의 시대로 넘어가면서 제조업을 보유한 사실 자체가 국가적으로 결정적인 가치가 되었다는 것입니다.</li>
+<li>영상에서 인용된 최근 통계는 한국의 1인당 국민소득(GNI)이 작년 3만 달러대에서 올해 약 4만 5,000달러로 추정되고, 2027년에는 5만 달러를 넘을 것으로 전망합니다. 권 팀장은 2002년 월드컵 당시 한국의 1인당 국민소득이 약 1만 달러에 불과했으나 이후 20여 년 동안 세 배 이상 성장한 이유에 주목합니다.</li>
+<li>강만수 전 장관의 저서를 인용해, 한국은 IMF 외환위기 외에도 1970~1980년대 등에 걸쳐 달러 부족으로 인한 외환 위기를 네 번이나 겪었다고 설명합니다. 공장을 지어 달러를 벌어들이기 전에 빌린 달러를 갚지 못해 파산할 뻔했으나, 미국과 일본의 지원으로 네 번 모두 표면적인 부도 없이 넘겼다는 분석입니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;냉전 시대 (1960~1980년대)&quot;] --&gt; B[&quot;미국·일본의 안보 지원으로 제조업 육성&quot;]
+    B --&gt; C[&quot;자유무역 시대 (1990년대~2010년대)&quot;]
+    C --&gt; D[&quot;중국 WTO 가입과 기존 설비의 대규모 활용&quot;]
+    D --&gt; E[&quot;신뢰 무역 시대 (현재~향후)&quot;]
+    E --&gt; F[&quot;비중국 공급망과 현지화·합작 기회&quot;]
+</code></pre>
+<h3>2. 제조업 생태계의 구축 난이도와 베네수엘라의 실패 사례 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=333s">05:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=582s">09:42</a>)</h3>
+<ul>
+<li>우크라이나 전쟁 이후 각국이 한국에 무기를 요청하고 원전 산업을 찾는 이유는, 제조업은 30~40년 동안 사업을 중단하면 수요와 공장, 기술자가 함께 사라지기 때문입니다. 미국도 1979년 쓰리마일섬 사고 이후 신규 원전 인허가를 장기간 중단했다가 2009년에야 소수 원전의 인허가를 다시 진행하는 등 공백이 길었습니다.</li>
+<li>자동차 한 대를 만드는 데 부품 3만~4만 개와 도로, 물류, 에너지가 필요하듯, 제조업은 부품 생태계와 클러스터가 완성되고 품질과 생산성이 오르기까지 매우 긴 시간과 안정적인 자금이 요구됩니다.</li>
+<li>베네수엘라는 석유 판매 수익에 중국 자본을 끌어들여 고속철도와 가전, 체리 자동차 공장을 세우며 제조업을 시도했으나, 유가가 떨어지자 중국이 자금을 회수했습니다. 그 결과 고속철도는 중단된 채 방치되었고, 버스는 부품 생태계가 갖춰지지 않아 수리하지 못한 채 서 있게 되었습니다.</li>
+</ul>
+<h3>3. 냉전 환경이 막아 준 네 차례의 부도 위기 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=583s">09:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=1065s">17:45</a>)</h3>
+<ul>
+<li>한국도 베네수엘라와 마찬가지로 경제개발 계획을 세워 대규모 투자를 집행할 때마다 외환 부족으로 부도 위기에 직면했습니다. 다만 냉전 구도에서 한국이 무너지면 동북아 안보가 위협받는다는 미국과 일본의 판단 덕분에 매번 외부 자금을 확보할 수 있었습니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>위기 시기 및 계기</th>
+<th>극복 과정과 외부 지원</th>
+<th>이후 이어진 성과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1차 경제개발 계획 투자 후 부도 위기</td>
+<td>미국이 한일 국교 정상화를 압박해 청구권 자금 8억 달러 확보 (당시 수출액 약 1억 달러의 8배)</td>
+<td>제조업 초기 투자 지속</td>
+</tr>
+<tr>
+<td>2차 경제개발 계획 투자 후 부도 위기</td>
+<td>베트남 전쟁 참전을 대가로 공사 수주 및 군수품 납품 달러 확보</td>
+<td>미국의 보증을 바탕으로 현대건설이 태국 고속도로 첫 해외 수주</td>
+</tr>
+<tr>
+<td>1차 오일 쇼크 (원유 수입 부담 급증)</td>
+<td>기밀 해제 문서상 미 국무부(헨리 키신저)와 재무부가 월스트리트 은행의 점보론 대출을 독려</td>
+<td>신용도 개선과 태국 시공 이력을 토대로 중동 건설 시장 진출</td>
+</tr>
+<tr>
+<td>2차 오일 쇼크 (1979년 10·26, 12·12, 1980년 5·18 겹침)</td>
+<td>동북아 방파제론을 내세워 미국과 일본 정계(이토추 상사 회장, CIA 국장 방일 등)에 접촉, 총리 교체 후 나카소네 내각으로부터 차관 도입</td>
+<td>일본 총리의 첫 방한과 장기 자금 수혈</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>권 팀장은 내부의 산업 정책과 기업인들의 노력도 중요했지만, 부도 위기가 반복될 때 냉전이라는 환경이 수십 년간 버팀목 역할을 하지 않았다면 한국 제조업은 완성되기 어려웠을 것이라고 평가합니다.</li>
+</ul>
+<h3>4. 무모한 동시 투자와 40년의 적자 인내 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=1066s">17:46</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=1319s">21:59</a>)</h3>
+<ul>
+<li>세계은행은 다른 나라 제철소들이 수요 부족으로 망한다는 이유로 포항제철 건설에 돈을 빌려주지 않고 일본산 철강 수입을 권유했습니다. 그러나 한국은 한일 청구권 자금을 투입해 포항제철을 지었고, 특히 조선용 후판 공장을 먼저 건설했습니다.</li>
+<li>같은 시기에 울산에서는 현대가 주문부터 받아 놓고 조선소와 선박을 동시에 지었으며, 옆에서는 현대자동차 공장을 함께 세웠습니다. 철강의 수요처와 공급처를 동시에 만든 이례적인 투자였습니다.</li>
+<li>1차 오일 쇼크로 그리스 선주와 홍콩 선주가 발주한 첫 선박 4척 가운데 3척의 인수를 거부하면서 조선소가 무너질 위기에 놓였습니다. 정주영 회장은 남은 유조선 3척으로 직접 석유 운송업을 시작해 아세아해운을 세웠고, 이 회사는 현대상선을 거쳐 현재의 HMM으로 이어졌습니다.</li>
+<li>월간 경상수지를 누적해 계산해 보면 1985~1989년 3저 호황기에 잠시 흑자를 기록했을 뿐, 2000년에 들어설 때까지 계속 적자였습니다. 한국은 약 40년 동안 돈을 벌지 못하면서도 대규모 투자를 지속해 제조업 기반을 구축했습니다.</li>
+</ul>
+<h3>5. 냉전 종식, IMF 위기, 그리고 중국 WTO 가입이라는 행운 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=1320s">22:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=1968s">32:48</a>)</h3>
+<ul>
+<li>1991년 소련 붕괴 이후 냉전이 끝나고 자유무역과 신자유주의가 확산되었습니다. 1995년 멕시코 위기 이후 무조건적인 구제금융은 구조조정을 막아 위기를 반복시킨다는 인식이 커졌으며, 맥도날드가 진출한 국가끼리는 전쟁하지 않는다는 황금 아치 이론처럼 시장 개방과 자본 유입이 평화와 성장을 함께 가져올 것이라는 기대가 지배했습니다.</li>
+<li>이에 따라 냉전 시기처럼 폐쇄적 경제를 유지하던 한국을 계속 지원할 명분이 사라졌고, 한국은 IMF 외환위기를 거치며 시장을 개방하고 구조조정을 단행했습니다. 공교롭게도 40년간 축적한 제조업 경쟁력을 갖춘 직후인 2001년에 중국이 WTO에 가입하면서 거대한 해외 수요가 열렸습니다.</li>
+<li>중국이 세계의 공장으로 부상하면서 중동 원유, 칠레 구리, 브라질·호주 철광석과 석탄이 중국으로 모이고 완제품이 미국과 유럽으로 나가는 글로벌 공급망이 형성되었습니다. 일본이 오일 쇼크 이후 조선과 석유화학 설비를 합리적으로 축소한 반면, 한국은 세계 최대 규모의 도크와 광양제철소, 석유화학 단지를 그대로 보유하고 있어 이 수요를 흡수하며 설비를 두세 배 더 확장했습니다.</li>
+<li>이 시기에 두산인프라코어는 대우가 선진국 시장을 피해 미리 자리 잡았던 중국 기반을 인수한 뒤, 공사 중단을 막아 주는 적극적인 사후 서비스(AS)를 앞세워 중국 건설기계 시장 1위에 올랐습니다. 포스코는 스테인리스강 소재인 열연 제품을 공급해 25%의 영업이익률을 기록했고, SK 그룹의 에틸렌 합작 사업, 현대차(베이징 택시 시장 장악), 스마트폰(중국 점유율 20% 이상) 등이 자유무역의 최대 수혜를 누렸습니다.</li>
+</ul>
+<h3>6. 자유무역의 균열과 제조업 붕괴의 사회적 후유증 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=1969s">32:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=2386s">39:46</a>)</h3>
+<ul>
+<li>중국은 막대한 보조금 지급과 기술 탈취로 불공정 경쟁을 벌였으나, 전 세계가 저렴한 중국산 공산품과 중국 시장에 깊이 의존해 실질적인 제재에 나서지 못했습니다. 권 팀장은 만약 자유무역 체제 아래 중국과의 경쟁이 앞으로 5~10년 더 이어졌다면 한국 제조업 역시 버티기 어려웠을 것이라고 봅니다.</li>
+<li>코로나19로 중국발 물류가 막히자 각국은 마스크 하나조차 스스로 만들기 힘들다는 사실과 제조업 클러스터의 중요성을 뒤늦게 깨달았습니다.</li>
+<li>제조업이 무너진 뒤 서비스업으로 회복하기가 얼마나 어려운지는 스웨덴 말뫼 사례에서 드러납니다. 덴마크와 다리로 연결하고 바이오 단지를 조성해 회복했다는 평가 이면에서, 기존 조선업 지역은 경찰도 진입하기 꺼리는 우범지대가 되었고 스웨덴 방화율 1위 도시가 되었습니다.</li>
+<li>미국 러스트 벨트 역시 막대한 예산과 직업 교육을 투입했지만 '재교육의 역설'이 나타났습니다. 역량이 있는 사람은 재교육 없이 바로 취업하는 반면 오래 재교육을 받은 사람은 지역 내 일자리 자체가 없어 결국 저임금 일자리로 이동하게 된 것입니다.</li>
+<li>실리콘밸리, 월스트리트, 월마트·아마존 같은 수입 유통상만 크게 성장하고 제조업 지역 전체가 몰락하자, 이는 개인의 노력이 아니라 구조적 문제라는 인식이 퍼졌습니다. J.D. 밴스의 문제의식과 MAGA 움직임은 이러한 불만에서 출발해 결국 자유무역의 단절로 이어졌습니다.</li>
+</ul>
+<h3>7. 신뢰 무역의 부상과 한국 전력기기·가스 터빈·파트너십 기회 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=2387s">39:47</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=3334s">55:34</a>)</h3>
+<ul>
+<li>미국이 중국을 배제하거나 복수 공급망을 통해 회복 탄력성을 높이려 하면서, 반도체·자동차·전력기기·원전·방산·철강·화학·화장품과 콘텐츠까지 폭넓게 보유한 한국이 대체 파트너로 부상했습니다. 신장 위구르 지역 인권 탄압 제재 이후 중국산과 비중국산 폴리실리콘의 국제 시세가 5배 이상 벌어지는 등 원산지 자체가 가격 경쟁력을 가르는 시장이 열리고 있습니다.</li>
+<li>미국은 주주 자본주의 아래 CEO 임기(약 3년)와 전력망 회수 기간(약 40년)이 어긋나면서 1970년대 이후 40~50년간 전력망 투자를 거의 하지 않았고, 국내 전력기기 공장들이 사라졌습니다. 이후 바이든 행정부의 IRA 및 BBB 법안과 송전망 확충, AI 데이터센터 전력 수요가 겹치며 공급 부족이 폭발했습니다.</li>
+<li>2008년 금융위기 무렵 저가 변압기로 미국에 진입했다가 덤핑 관세를 맞고 현지 공장을 준비하던 한국 기업들에 극적인 타이밍이 찾아왔습니다. 2022년 ABB가 전력기기 사업을 히타치에 넘기고 미쓰비시가 미국 초고압 변압기 공장을 효성중공업에 매각한 직후인 2023년부터 수요가 폭증해, 효성중공업은 미국 내 유일한 초고압 변압기 공장을 보유하게 되었고 HD현대일렉트릭은 미국 중변압기 점유율 1위에 올랐습니다.</li>
+<li>중국이 납품한 항만 크레인에서 주문하지 않은 모뎀이 발견되고 중국 측이 원격 수리 서비스라고 해명한 사건 이후, 정보 유출이나 장비 정지(킬 스위치) 우려가 커지며 전력망 같은 국가 기간산업에서 중국산을 배제하는 규제가 강화되었습니다.</li>
+<li>세계 5위권 후발 주자여서 미국 내 20~30년 가동 이력(트랙 레코드)이 없던 두산에너빌리티의 가스 터빈도 사우디아라비아와 데이터센터 발주로 1~4위 물량이 소진되자 일론 머스크 측이 실무 화상회의에 직접 참여할 정도로 급하게 구매하며 첫 미국 이력을 확보했습니다. LS 역시 배전반과 데이터센터용 부품 분야에서 티어1 공급사로 올라섰으나, D램처럼 80% 마진을 요구할 만큼 가격 협상력이 자리 잡은 단계는 아닙니다.</li>
+<li>아랍에미리트(UAE)는 미국 빅테크 독점 플랫폼이나 중국 AI 대신 바라카 원전 건설 이력과 반도체·송전망·AI 모델을 모두 갖춘 한국과의 데이터센터 협업을 검토하고 있으며, 올라 칼레니우스 메르세데스-벤츠 회장도 방한 자리에서 배터리, 디스플레이, 반도체, 자율주행용 콘텐츠와 음악까지 협력 가능한 모든 분야를 한국과 함께하고 싶다고 언급했습니다. 권 팀장은 기회가 있어도 잡지 못하면 실패한다며, 정부와 기업이 한 팀으로 통상과 공급망을 설계하면 향후 20~30년치 먹거리를 마련할 수 있다고 강조합니다.</li>
+</ul>
+<h3>8. 현지화 요구에 대한 해법: 방산 모델, 마더 팩토리, 그리고 협상력 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=3335s">55:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=3904s">1:05:04</a>)</h3>
+<ul>
+<li>자유무역 시절처럼 한국에서 완제품을 만들어 관세 없이 수출하는 방식은 더 이상 유지되기 어렵습니다. 미국의 현지 공장 건설 요구로 '반도체 착시'나 공허한 성장이 우려된다는 질문에 대해, 권 팀장은 방위산업의 합작 모델과 국내 마더 팩토리 연계 구조를 해법으로 제시합니다.</li>
+<li>폴란드 K2 전차 사업의 경우, 유럽의 저리 대출 지원인 세이프 자금은 역내 생산 비중 65% 이상을 요구하므로 직접 수출만으로는 진출할 수 없습니다. 그러나 폴란드와 합작해 현지 공장을 세우면 나머지 35%와 국내 기자재·부품 생태계, 향후 기술 업그레이드 협력까지 확보할 수 있습니다.</li>
+<li>태양광 산업도 2012년 오바마 행정부부터 규제가 시작되어 중국이 대만, 베트남, 라오스, 에티오피아, 케냐로 우회했지만 결국 외국 우려 집단 지정으로 미국 시장 진입이 막혔습니다. 한화처럼 미국에 공장을 세우더라도 한국이 연구개발(R&amp;D)을 담당하는 마더 팩토리로서 라이선스 수익과 부품을 공급하는 연계 모델을 구축할 수 있습니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;국내 마더 팩토리 (R&amp;D·핵심 부품·기자재)&quot;] --&gt; B[&quot;현지 공장 및 합작법인 (미국·폴란드 등)&quot;]
+    B --&gt; C[&quot;현지 규제 충족 및 동맹국 시장 진입&quot;]
+    C --&gt; D[&quot;자본 차익·라이선스·부품 수출 수익 회수&quot;]
+    D --&gt; A
+</code></pre>
+<ul>
+<li>미국이 신뢰할 수 있는 파트너인지에 대한 의구심에는, 신뢰란 호의적 감정이 아니라 경제적 이해관계와 상호 의존으로 성립한다고 답합니다. 고려아연이 미국 공장에서 비중국 공급망으로 희귀금속 16종 중 11종을 제공하기로 한 사례나 미국의 군함 건조 수요처럼, 한국을 배제하기 어려운 현실적 카드를 바탕으로 협상력을 키워 나가야 한다는 것입니다.</li>
+</ul>
+<h3>9. 결론: 마지막 선진국행 버스와 분단이라는 지정학적 역설 (<a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=3905s">1:05:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=2_YLhdVhb3Y&amp;t=4337s">1:12:17</a>)</h3>
+<ul>
+<li>과거 중국이 시장을 내세워 선진국 기술을 흡수하며 제조업을 키운 과정은 이제 전 세계가 제조업의 중요성을 알고 있기 때문에 다시 허용되기 어렵습니다. 저임금 개발도상국에 수십 년간 버틸 자금줄이 없는 만큼, 한국은 사실상 마지막 선진국행 버스에 탄 드문 사례로 평가됩니다.</li>
+<li>한국도 신발·섬유 같은 경공업을 정리하고 철강과 화학 등 중공업 축소를 고민하던 시점에 세계 질서 재편을 맞았습니다. 진행자와 권 팀장은 브라질이 외국 브랜드 조립에 머물며 아직도 고유 자동차 모델이 없는 반면, 한국은 1970년대 초 북한과의 체제 경쟁과 방위산업 육성 압박 속에서 박정희 정부가 현대차에 독자 모델 개발과 수출을 강제해 포니를 만들어 냈다는 점을 짚습니다.</li>
+<li>두 사람은 북한의 존재 자체에 감사할 일은 아니지만, 만약 1945년 분단 없이 출발했다면 네 차례의 위기 지원도 독자 모델 강제도 없었을 것이며, 한국이 중진국 함정을 벗어나지 못한 채 석유조차 없는 보통의 중진국에 머물렀을 가능성이 크다는 지정학적 역설을 언급하며 대담을 마무리합니다.</li>
+</ul>
+</article></details><!--03f868a901168c8ffa877a06a733de1d72e5ef03--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
