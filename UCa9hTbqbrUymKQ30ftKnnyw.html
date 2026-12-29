@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCa9hTbqbrUymKQ30ftKnnyw"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">오늘의 AI</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="vgozDn5JQVc"><summary><span class="title">깃허브를 뒤집은 올해의 AI 오픈소스 TOP10 (2026 결산)</span><span class="core">올해 새로 받은 별을 기준으로 깃허브의 AI 오픈소스 10개를 꼽은 결산 영상이다. 상위 10개 중 절반이 AI에게 일하는 방식을 알려 주는 스킬과 설명서여서, AI에게 어떻게 시키느냐가 중요해졌다고 말한다. 1위 '레아'는 50만 개의 별을 받았고, 그중 41만 개를 한 달 만에 모았다.</span><span class="meta">2026-12-26 · 10분 47초</span><button type="button" class="star" data-star="vgozDn5JQVc" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>올해 새로 받은 별을 기준으로 깃허브의 AI 오픈소스 10개를 꼽은 결산 영상이다. 상위 10개 중 절반이 AI에게 일하는 방식을 알려 주는 스킬과 설명서여서, AI에게 어떻게 시키느냐가 중요해졌다고 말한다. 1위 '레아'는 50만 개의 별을 받았고, 그중 41만 개를 한 달 만에 모았다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 선정 기준과 용어 (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=36s">00:36</a>)</h3>
+<ul>
+<li>작년에 별을 가장 많이 받은 저장소는 1년 동안 13만 개를 받았는데, 올해는 이 수치로는 10위 안에도 들지 못한다.</li>
+<li>별은 좋아요 같은 표시이고, 에이전트는 일을 직접 하는 AI이며, 스킬은 AI에게 주는 업무 설명서다.</li>
+<li>별이 많다고 꼭 좋은 도구는 아니지만, 사람들이 무엇을 원했는지는 보여 준다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>순위</th>
+<th>이름</th>
+<th>한 줄 설명</th>
+<th>영상에서 언급한 별</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>레아</td>
+<td>프로그램을 분석해 작동 원리를 알아냄</td>
+<td>50만 (한 달에 41만)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>오픈 클로</td>
+<td>메신저로 일을 시키는 내 컴퓨터의 AI 비서</td>
+<td>24일 만에 5만에서 20만</td>
+</tr>
+<tr>
+<td>3</td>
+<td>맷 포콕의 스킬</td>
+<td>개발자가 매일 쓰는 스킬 모음</td>
+<td>35만</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Superpowers</td>
+<td>만들기 전에 묻고 설계부터 확인</td>
+<td>언급 없음</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ECC</td>
+<td>스킬과 에이전트 종합 모음</td>
+<td>언급 없음</td>
+</tr>
+<tr>
+<td>6</td>
+<td>딥시크 하네스</td>
+<td>모델과 도구를 갈아 끼우는 실행 환경</td>
+<td>8월에만 20만</td>
+</tr>
+<tr>
+<td>7</td>
+<td>헤르메스 에이전트</td>
+<td>사용자를 기억하는 비서</td>
+<td>4월에만 10만</td>
+</tr>
+<tr>
+<td>8</td>
+<td>카파시 스킬</td>
+<td>작업 규칙을 담은 글 파일 한 장</td>
+<td>24만</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ponytail</td>
+<td>코드를 적게 쓰게 하는 규칙</td>
+<td>언급 없음</td>
+</tr>
+<tr>
+<td>10</td>
+<td>오르카</td>
+<td>여러 AI에게 동시에 일을 시킴</td>
+<td>12월에만 5만 8천 이상</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 10위 오르카, 9위 Ponytail (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=38s">00:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=155s">02:35</a>)</h3>
+<ul>
+<li>오르카는 에이전트마다 작업 공간을 따로 줘서 서로 부딪치지 않고 일을 나란히 진행하게 한다. 끝나면 휴대전화로 합칠지 묻는다.</li>
+<li>클로드 코드나 코덱스를 그대로 연결해 쓰지만, 사용량이 빨리 닳는다.</li>
+<li>Ponytail은 코드를 줄이게 한다. 날짜 선택 칸 예시에서 일반 AI는 335줄을 썼고, Ponytail은 브라우저에 있는 기능을 찾아 10줄을 썼다.</li>
+<li>영상은 코드가 절반으로 줄면서 위험한 부분에 테스트를 붙인 비율은 68%에서 98%로 올랐고, 토큰은 45%, 요금은 26%, 시간은 41% 줄었다고 소개한다.</li>
+</ul>
+<h3>3. 8위 카파시 스킬, 7위 헤르메스 에이전트 (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=158s">02:38</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=274s">04:34</a>)</h3>
+<ul>
+<li>카파시 스킬은 65줄짜리 파일이다. 카파시가 직접 만든 것이 아니라, 그의 지적을 다른 개발자가 정리한 것이다.</li>
+<li>규칙은 먼저 생각하기, 단순하게 하기, 시킨 곳만 고치기, 될 때까지 확인하기의 네 가지다.</li>
+<li>헤르메스는 취향과 지난 대화를 기억하고, 한 번 해낸 일을 스스로 스킬로 저장한다.</li>
+<li>말로 정기 작업을 예약해 텔레그램이나 디스코드로 결과를 받을 수 있고, 월 5달러 수준의 작은 서버에서도 돌아간다.</li>
+</ul>
+<h3>4. 6위 딥시크 하네스 (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=277s">04:37</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=351s">05:51</a>)</h3>
+<ul>
+<li>하네스는 AI가 파일을 열고 도구를 실행해 실제로 일을 하게 하는 손과 발이다.</li>
+<li>모델, 화면, 도구가 모두 플러그인이어서 블록처럼 바꿔 끼울 수 있고, 한 회사에 묶이지 않는다. 프로그램은 무료다.</li>
+<li>아직 개발자 미리보기 단계라 크게 바뀔 수 있다.</li>
+<li>어려운 코딩은 클로드 오퍼스, 쉬운 번역은 딥시크 플래시에 맡길 수 있다. 영상은 같은 양을 써도 20달러와 1달러 20센트로 16배 넘게 차이가 난다고 설명한다.</li>
+</ul>
+<h3>5. 5위 ECC, 4위 Superpowers (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=356s">05:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=437s">07:17</a>)</h3>
+<ul>
+<li>ECC(예전 everything Claude Code)는 스킬 329개와 에이전트 72개로, 계획·검토·보안 담당이 알아서 순서대로 일한다.</li>
+<li>비공식 복사본에는 악성 코드가 있을 수 있다고 제작자가 경고하므로, 공식 주소에서 받아야 한다.</li>
+<li>Superpowers는 바로 만들지 않고 누가 쓰는지 등을 되물은 뒤, 설계를 승인받고 시작한다.</li>
+<li>실패하는 테스트를 먼저 만들고 통과할 때까지 고치며, 혼자 두어 시간씩 일하기도 한다.</li>
+</ul>
+<h3>6. 3위 맷 포콕의 스킬 (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=439s">07:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=501s">08:21</a>)</h3>
+<ul>
+<li>목소리 코치 출신으로 버셀에서 일했고 지금은 AI 개발을 가르치는 맷 포콕이 매일 쓰는 스킬을 공개한 것이다.</li>
+<li>가장 인기 있는 <code>grill me</code>는 계획의 빈틈이 없어질 때까지 질문하고, 질문마다 추천 답을 제시한다. 코딩이 아닌 일에도 쓸 수 있다.</li>
+<li>필요한 것만 골라 쓰는 방식이다.</li>
+</ul>
+<h3>7. 2위 오픈 클로 (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=501s">08:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=557s">09:17</a>)</h3>
+<ul>
+<li>첫 주에 받은 별은 232개였으나 이후 급증해 3월에는 React를 제쳤고, 엔비디아의 젠슨 황이 이 그래프를 무대에서 소개했다.</li>
+<li>왓츠앱이나 텔레그램으로 말을 걸면 집에 있는 컴퓨터가 청구서 정리, 메일 발송, 예약 작업을 처리한다.</li>
+<li>권한이 크므로 공식 보안 안내를 읽고, 모르는 사람의 메시지를 믿지 말아야 한다.</li>
+</ul>
+<h3>8. 1위 레아와 고르는 법 (<a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=561s">09:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=vgozDn5JQVc&amp;t=638s">10:38</a>)</h3>
+<ul>
+<li>레아는 완성된 프로그램을 AI가 분석해 작동 원리를 증거와 함께 알아내게 한다.</li>
+<li>공룡 게임의 속도가 6에서 0.001씩 13까지 올라간다는 규칙을 찾아내고, 그 규칙으로 속도 조절기가 달린 세그웨이를 만든 예시를 보여 준다.</li>
+<li>자신의 것이거나 허락받은 프로그램에만 써야 한다.</li>
+<li>생각 정리는 3위, 여러 AI를 돌릴 때는 10위, 반복 업무는 7위, 작동 원리가 궁금하면 1위를 추천한다.</li>
+</ul>
+</article></details><!--1511723ead34991e882e6698a8363b775b988208--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
