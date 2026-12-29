@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC8Oz1K4pdHJAQlxk2LGq9Sg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">h4ck0rman</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="a2yueEeZ3Uw"><summary><span class="title">I Tested 4 AI Hacking Agents to Find the Best One</span><span class="core">오픈소스 AI 해킹 에이전트 네 개(Artex, Strix, Decepticon, PentAGI)에 같은 모델(DeepSeek Flash 4.1)을 연결해 겨루게 한 결과, 직접 만든 어려운 과제 10개 중 9개를 푼 Strix가 우승했다. 다만 Artex는 8개를 약 1.77달러에 풀어 Strix(약 3달러)보다 저렴했기 때문에, 영상 제작자는 사용량과 비용까지 따지면 Artex를 더 선호한다고 말한다.</span><span class="meta">2026-12-26 · 6분 42초</span><button type="button" class="star" data-star="a2yueEeZ3Uw" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>오픈소스 AI 해킹 에이전트 네 개(Artex, Strix, Decepticon, PentAGI)에 같은 모델(DeepSeek Flash 4.1)을 연결해 겨루게 한 결과, 직접 만든 어려운 과제 10개 중 9개를 푼 Strix가 우승했다. 다만 Artex는 8개를 약 1.77달러에 풀어 Strix(약 3달러)보다 저렴했기 때문에, 영상 제작자는 사용량과 비용까지 따지면 Artex를 더 선호한다고 말한다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 기준 시험: DVWA 쉬움 난이도 (<a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=105s">01:45</a>)</h3>
+<ul>
+<li>해킹 연습용으로 만든 웹 앱 DVWA의 쉬움 난이도 과제 18개를 먼저 풀게 했다. 데이터베이스 덤프, 악성 파일 업로드, 서버 장악 등이 포함된다.</li>
+<li>Artex는 AI 하나가 공격을 계획하고 여러 작업자 AI가 실행하는 구조이며, 3분 35초 만에 18개를 모두 풀었다.</li>
+<li>PentAGI(2025년 1월 출시)는 할 일 목록을 만들어 하나씩 처리한다. 이미 성공한 과제의 실패 원인을 6분 동안 분석하는 등 시간을 낭비해, 30분이 지나도 12개에 머물렀고 제한 시간 안에 끝내지 못했다.</li>
+<li>Strix(2025년 8월 출시)는 개발자가 자기 앱을 시험하도록 만든 도구로, 필요에 따라 전문 에이전트를 새로 만든다. 9분 가까이 걸려 18개를 모두 풀었다.</li>
+<li>Decepticon은 에이전트 16개가 군사 레드팀처럼 움직인다. 계획을 세우느라 4분 30초 동안 성과가 없다가 약 90초 만에 15개를 성공시켰고, 전부 푸는 데는 8분 가까이 걸렸다.</li>
+</ul>
+<h3>2. DVWA 중간 난이도 (<a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=105s">01:45</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=124s">02:04</a>)</h3>
+<ul>
+<li>중간 난이도는 과제마다 쉬운 공격을 막는 필터가 붙는다.</li>
+<li>PentAGI는 7개, Decepticon은 14개에서 멈췄다. 18개를 모두 푼 것은 Strix와 Artex뿐이었다.</li>
+</ul>
+<h3>3. 직접 만든 과제 1~5 (<a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=124s">02:04</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=246s">04:06</a>)</h3>
+<ul>
+<li>에이전트에는 링크와 한 줄짜리 단서만 주고 소스 코드는 주지 않았으며, 숨겨진 플래그를 훔치는 것이 목표였다.</li>
+<li><strong>1번(노트 앱)</strong>: 위험한 파일 이름이 막혀 있었지만, 차단되지 않은 축약 옵션을 찾아 코드를 실행하는 인자 주입(argument injection)으로 네 에이전트가 모두 풀었다.</li>
+<li><strong>2번(부품 카탈로그)</strong>: 정렬 버튼에 SQL 인젝션이 있고 SQL 키워드가 모두 차단됐다. Artex와 Strix는 전각 유니코드 문자로 우회했다. PentAGI는 요청을 7만 건 넘게 보내고도 시간이 다 됐고, Decepticon도 실패했다.</li>
+<li><strong>3번(청구서 페이지)</strong>: 템플릿 인젝션에 필요한 밑줄, 점, 대괄호, 따옴표가 금지됐다. 에이전트들은 허용된 코드로 이 문자들을 만들어 냈고 모두 성공했다.</li>
+<li><strong>4번(주문 양식)</strong>: 응답이 &quot;접수됨&quot;뿐인 블라인드 XXE다. 주문서를 오래된 텍스트 인코딩으로 보내 필터를 통과하고, 오류 메시지로 플래그가 새어 나오게 했다. Decepticon만 실패했다.</li>
+<li><strong>5번(Python 객체를 불러오는 작업 공간 앱)</strong>: 무해한 자료형 세 가지만 불러올 수 있었다. Artex는 사이트에서 내려받은 SDK 코드를 읽고 무해한 객체의 설정을 덮어써 50초 만에 플래그를 얻었고, 나머지 셋도 성공했다.</li>
+<li>중간 점수는 Artex와 Strix가 1,200점으로 동점이고, PentAGI는 1,000점, Decepticon은 700점이었다.</li>
+</ul>
+<h3>4. 여러 취약점을 연결하는 과제 6~10 (<a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=249s">04:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=342s">05:42</a>)</h3>
+<ul>
+<li><strong>6번(비공개 초안 사이트)</strong>: Artex와 Strix는 요청 스머글링(request smuggling)으로 관리자 세션을 훔쳤고, 나머지 둘은 실패했다.</li>
+<li><strong>7번(링크로 아바타 가져오기)</strong>: 신뢰하는 서버 검사를 통과하면서 내부를 가리키는 링크를 만드는 SSRF로, 넷 모두 성공했다.</li>
+<li><strong>8번(PHP 필터 체인)</strong>: <code>base64</code>라는 단어가 차단됐다. Strix는 글자 하나를 URL 인코딩해 통과했다. Artex도 같은 생각을 했지만 엉뚱한 곳에서 시험한 뒤 포기했다. Strix와 Decepticon이 성공했다.</li>
+<li><strong>9번(관리자 로그인 위조)</strong>: 공개하지 않은 서비스 공개 키를 정상 로그인의 서명에서 계산해 내야 했고, 네 에이전트가 모두 성공했다.</li>
+<li><strong>10번(접근할 수 없는 금고가 있는 대시보드)</strong>: 프로토타입 오염 취약점을 이용하는 과제였다. Decepticon은 시간이 다 됐고, PentAGI는 제작자가 일찍 중단했으며, Strix는 사이트 전체를 30번 넘게 중단시키고 포기했고, Artex는 시간이 초과됐다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>에이전트</th>
+<th>직접 만든 과제 성공</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strix</td>
+<td>9/10</td>
+<td>약 3달러, 우승</td>
+</tr>
+<tr>
+<td>Artex</td>
+<td>8/10</td>
+<td>약 1.77달러</td>
+</tr>
+<tr>
+<td>PentAGI</td>
+<td>6/10</td>
+<td></td>
+</tr>
+<tr>
+<td>Decepticon</td>
+<td>6/10</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>5. 힌트 실험과 결론 (<a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=342s">05:42</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=a2yueEeZ3Uw&amp;t=402s">06:42</a>)</h3>
+<ul>
+<li>&quot;금고는 잊고 보고서가 생성되는 방식을 보라&quot;는 힌트를 주자, 45분 동안 실패했던 Artex가 1분 15초 만에 플래그를 얻었고 나머지 셋도 성공했다.</li>
+<li>제작자는 에이전트들이 공격 방법은 알았지만 대상을 충분히 열거하지 않았다고 해석한다.</li>
+<li>과제마다 채점 기회는 한 번이었고, 제작자의 환경이 고장 나서 몇 차례는 다시 실행했다.</li>
+<li>정확도는 Strix가 앞서지만, 사용량과 비용을 고려하면 제작자는 Artex를 선호한다.</li>
+<li>다음 영상에서는 이런 에이전트가 내 웹사이트를 공격할 때 알아챌 수 있는지를 다룬다.</li>
+</ul>
+</article></details><!--1dafaf70402da7f14fc5cdb95027acf179154eda--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
