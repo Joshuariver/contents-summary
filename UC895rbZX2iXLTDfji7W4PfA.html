@@ -89,7 +89,195 @@ function stored(key) { try { return localStorage.getItem(key); } catch { return 
 root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
 root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
 root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-</script></head><body><nav data-current="UC895rbZX2iXLTDfji7W4PfA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Tech Bridge</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="NlVrPR8pdYw"><summary><span class="title">클로드 개발 책임자가 일부러 불가능해 보이는 목표를 주는 이유</span><span class="core">앤트로픽에서 Claude 개발을 이끄는 펠릭스 리제버그(Felix Rieseberg)는 일부러 무리해 보이는 목표를 줍니다. 조금만 나아지게 해 달라고 하면 손쉬운 수정에서 끝나지만, 목표를 크게 잡으면 방식 자체를 처음부터 다시 검토하게 되기 때문입니다. 영상은 개별 작업을 하나씩 맡기기보다 원하는 최종 상태를 말하고, Claude가 직접 확인할 수 있는 수단을 갖춰 주며, 결과는 만든 대화창 밖에서 검증하라고 제안합니다.</span><span class="meta">2026-12-27 · 9분 20초</span><button type="button" class="star" data-star="NlVrPR8pdYw" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=NlVrPR8pdYw">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+</script></head><body><nav data-current="UC895rbZX2iXLTDfji7W4PfA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">Tech Bridge</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="aGDArwGk-Ww"><summary><span class="title">클로드 듀엣 책임자 즐겨 쓰는 클로드 듀엣 활용법 10가지</span><span class="core">클로드 듀엣(Claude Duet) 개발 책임자 카란이 아침 업무 정리부터 제품 개발, 가족 생활 관리까지 클로드 듀엣을 직접 활용하는 10가지 방식을 소개합니다. 그는 지속형 에이전트인 듀엣에 맥락과 우선순위를 계속 피드백하며 반복적인 정리와 조율 작업을 위임하고, 시안 채택 여부나 고객과의 직접 대화처럼 사람이 판단하고 집중해야 할 영역에 시간을 쓰는 분업 방식을 강조합니다.</span><span class="meta">2026-12-31 · 9분 15초</span><button type="button" class="star" data-star="aGDArwGk-Ww" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>클로드 듀엣(Claude Duet) 개발 책임자 카란이 아침 업무 정리부터 제품 개발, 가족 생활 관리까지 클로드 듀엣을 직접 활용하는 10가지 방식을 소개합니다. 그는 지속형 에이전트인 듀엣에 맥락과 우선순위를 계속 피드백하며 반복적인 정리와 조율 작업을 위임하고, 시안 채택 여부나 고객과의 직접 대화처럼 사람이 판단하고 집중해야 할 영역에 시간을 쓰는 분업 방식을 강조합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 아침 업무 정리: 음성 메모와 알림 선별 (<a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=181s">03:01</a>)</h3>
+<ul>
+<li><strong>① 아침·취침 전 음성 메모</strong>: 카란은 출근길과 잠들기 전에 떠오른 생각과 우선순위를 휴대폰으로 듀엣에 말로 남겨 둡니다. 듀엣은 지속형 에이전트로서 과거에 들은 우선순위를 기억하므로, 시간이 지날수록 오늘 먼저 처리할 일을 먼저 챙겨 오고 아이디어를 그림으로 보고 싶을 때는 빈 화면을 열어 대화를 주고받습니다.</li>
+<li><strong>② 알림 선별 및 우선순위 평가</strong>: 하루에 400건 넘는 알림과 약 15개의 프로젝트를 동시에 다루지만, 듀엣이 이메일과 슬랙(Slack)을 확인해 아침마다 먼저 챙길 일 4~5개를 골라 줍니다.</li>
+<li>이미 끝낸 일이 상단에 올라오는 등 에이전트가 카란의 모든 맥락을 알지 못하는 경우도 있으나, 그때마다 우선순위를 정정해 주면 다음 날 결과가 점점 나아집니다.</li>
+<li>개발 과정에서도 이미 읽은 메일을 다시 알리는 번거로움을 줄이기 위해, 관련 내용까지 찾아 답장 초안을 미리 작성하는 방안을 검토했습니다. 팀은 50~100개의 진행 중 업무에서 핵심 5~10개를 골라내는지 확인하는 우선순위 평가 체계를 먼저 구축하고, 내부 비교 검토를 거쳐 외부 테스터로 확대했습니다.</li>
+</ul>
+<h3>2. 팀 보고와 채널 운영 (<a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=182s">03:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=213s">03:33</a>)</h3>
+<ul>
+<li><strong>③ 팀 보고서 작성 전용 채널</strong>: 팀원들과 회사 책임자들에게 진행 상황을 공유하는 보고서 작성용 대화방(채널)을 아침 메모용 채널과 분리해서 운영합니다.</li>
+<li>화면 왼쪽에 업무별 채널을 두어 이전 논의 내용을 필요할 때 바로 열어 볼 수 있게 했고, 다른 채널의 일까지 함께 파악하는 '전체' 채널도 따로 만들었습니다.</li>
+</ul>
+<h3>3. 제품 개발: 화면 시안 제작 (<a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=214s">03:34</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=327s">05:27</a>)</h3>
+<ul>
+<li><strong>④ 새 화면 시안(프로토타입) 제작</strong>: 한 채널에 업무가 50개쯤 쌓이면 완료된 일, 진행 중인 일, 직접 확인·결정해야 할 일을 한눈에 구별하기 어렵습니다. 카란은 듀엣에 원하는 화면 구성을 설명해 채널 상세 페이지 시안을 만들고 팀과 공유해 몇 시간 만에 실제 화면을 함께 구현했습니다.</li>
+<li>연결 가능한 도구 목록을 어디서 찾는지 묻는 사용자 질문에 대응할 때도, 듀엣에 여러 레이아웃을 그리게 한 뒤 클로드 디자인에 나란히 띄워 가운데 시안을 선택하고 개발자와 다듬어 모바일 앱에 반영했습니다.</li>
+<li>초안 화면에는 도구가 6,000개로 적혀 있었으나 카란은 실제로 15,000개가 있다고 설명했으며, 6,000이라는 숫자는 시안 제작 당시 넣어 둔 임시 값이라고 밝혔습니다. 어떤 시안을 실제 제품에 반영할지는 여전히 팀이 직접 결정합니다.</li>
+</ul>
+<h3>4. 고객 소통과 내부 문제 제보 (<a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=327s">05:27</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=409s">06:49</a>)</h3>
+<ul>
+<li><strong>⑤ 고객 인터뷰 일정 자동 조율</strong>: 계속 사용하는 고객과 서비스를 떠난 고객 모두에게 이메일을 보내 의견을 듣습니다. 이전에는 인터뷰 조율에 서너 명을 거쳐야 했으나, 이제는 듀엣이 회신을 모니터링하고 20여 개 응답 중 이번 주에 만나야 할 5명을 추려 시간까지 잡아 줍니다.</li>
+<li>덕분에 카란은 식당 12곳을 운영하는 사장님이 광고·재무 부서별 채널을 나누어 쓰고 직원들과 함께 일하길 원한다는 구체적인 요구 사항을 직접 들을 수 있었고, 사무실 안에서 고민하는 대신 실제 고객 이야기를 듣는 데 더 많은 시간을 쓰게 되었습니다.</li>
+<li><strong>⑥ 기능 사용 중 발견한 문제 전달</strong>: 새 기능을 시험하는 별도 채널에 불편한 점을 적어 두면, 듀엣이 그 내용을 팀원들이 보는 슬랙 대화방으로 자동 전달합니다.</li>
+</ul>
+<h3>5. 가족과 개인 생활 관리 (<a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=409s">06:49</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=520s">08:40</a>)</h3>
+<ul>
+<li><strong>⑦ 부모님 방문 항공편 모니터링</strong>: 인도에 계신 부모님이 아이들과 시간을 보내러 오실 수 있도록, 듀엣이 매일 항공편과 적절한 방문 시기를 지속적으로 확인합니다.</li>
+<li><strong>⑧ 큰딸 유치원 원서 마감일 정리</strong>: 항공편은 좋은 날짜를 고르면 되지만 유치원은 지원 마감일을 놓치면 안 되므로, 지원 가능한 곳을 찾으면서 각 유치원의 접수 날짜를 함께 정리합니다.</li>
+<li><strong>⑨ 개인 건강 및 진료 일정 관리</strong>: 약 2년 전 건강 문제로 크게 걱정한 이후 건강 전용 채널을 운영하며, 검사 결과와 병원 자료를 살펴보고 다음 진료 날짜를 안내받거나 다른 의사의 의견을 구할 전문의를 찾는 데 활용합니다.</li>
+<li><strong>⑩ 육아 정보 아침 요약</strong>: 육아 전문가들의 블로그와 팟캐스트를 모니터링해 핵심 조언을 요약하는 전용 채널을 만들고, 출근길에 아침 요약과 함께 확인합니다.</li>
+</ul>
+<h3>6. 위임 범위와 핵심 변화 정리 (<a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=520s">08:40</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=aGDArwGk-Ww&amp;t=550s">09:10</a>)</h3>
+<ul>
+<li>카란은 음성 메모 수집, 우선순위 초안 정리, 보고서 작성, 화면 시안 제작, 고객 일정 조율, 불편 사항 전달, 그리고 항공편·입학·진료·육아 정보 관리를 듀엣에 맡기는 대신, 우선순위 교정과 최종 시안 선택, 고객과의 직접 대화를 직접 수행합니다.</li>
+<li>카란이 가장 반긴 변화는 고객과 약속을 잡는 데 쓰던 시간을 이제 고객의 이야기를 직접 듣는 데 쓸 수 있게 된 점입니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>번호</th>
+<th>활용법</th>
+<th>핵심 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아침·보고</td>
+<td>①</td>
+<td>음성 메모</td>
+<td>생각·우선순위 기록 및 장기 기억</td>
+</tr>
+<tr>
+<td>아침·보고</td>
+<td>②</td>
+<td>알림 선별</td>
+<td>하루 400건 이상 알림 중 핵심 4~5건 추리기</td>
+</tr>
+<tr>
+<td>아침·보고</td>
+<td>③</td>
+<td>팀 보고서</td>
+<td>업무별 채널 및 '전체' 채널로 진행 상황 파악</td>
+</tr>
+<tr>
+<td>제품 개발</td>
+<td>④</td>
+<td>화면 시안 제작</td>
+<td>채널 상세 페이지·도구 목록 프로토타입 생성</td>
+</tr>
+<tr>
+<td>제품 개발</td>
+<td>⑤</td>
+<td>고객 인터뷰 조율</td>
+<td>이메일 회신 검토 및 면담 대상·일정 추천</td>
+</tr>
+<tr>
+<td>제품 개발</td>
+<td>⑥</td>
+<td>문제 제보</td>
+<td>신기능 불편 사항을 팀 슬랙 채널로 전달</td>
+</tr>
+<tr>
+<td>가족·개인</td>
+<td>⑦</td>
+<td>부모님 항공편</td>
+<td>인도 출발 항공편과 방문 적기 매일 모니터링</td>
+</tr>
+<tr>
+<td>가족·개인</td>
+<td>⑧</td>
+<td>유치원 지원</td>
+<td>지원 가능 유치원 및 원서 마감일 정리</td>
+</tr>
+<tr>
+<td>가족·개인</td>
+<td>⑨</td>
+<td>건강·진료 관리</td>
+<td>검사 결과 확인, 진료 일정 알림, 전문의 탐색</td>
+</tr>
+<tr>
+<td>가족·개인</td>
+<td>⑩</td>
+<td>육아 정보 요약</td>
+<td>전문가 블로그·팟캐스트 핵심 팁 매일 아침 요약</td>
+</tr>
+</tbody>
+</table>
+</article></details><!--95d600598e2498eabc1c20a17c557fe7453e24ae--><details id="AekGeDRhjRM"><summary><span class="title">VPN부터 백신까지 확인한 클로드, 결국 사과했습니다</span><span class="core">영상에 따르면 앤트로픽은 계정을 대량으로 만들어 파는 사람을 찾으려고 일부 개인 계정의 컴퓨터에서 기기 검사를 했고, 이를 제대로 알리지 않았다며 사과했습니다. VPN 사용 여부, 백신 상태, 부품 정보 등을 확인했지만 대화와 문서, 직접 입력한 내용은 읽지 않았다고 밝혔습니다. 지금은 검사를 중단했고 수집한 정보를 삭제하고 있으며, 남아 있는 검사 코드는 앱을 업데이트하면 제거됩니다.</span><span class="meta">2026-12-30 · 8분 47초</span><button type="button" class="star" data-star="AekGeDRhjRM" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>영상에 따르면 앤트로픽은 계정을 대량으로 만들어 파는 사람을 찾으려고 일부 개인 계정의 컴퓨터에서 기기 검사를 했고, 이를 제대로 알리지 않았다며 사과했습니다. VPN 사용 여부, 백신 상태, 부품 정보 등을 확인했지만 대화와 문서, 직접 입력한 내용은 읽지 않았다고 밝혔습니다. 지금은 검사를 중단했고 수집한 정보를 삭제하고 있으며, 남아 있는 검사 코드는 앱을 업데이트하면 제거됩니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 검사를 한 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=104s">01:44</a>)</h3>
+<ul>
+<li>계정을 한꺼번에 많이 만들어 돈을 받고 파는 일이 최근 늘었습니다. 이용이 정지된 사람이나 클로드를 쓸 수 없는 지역의 사람이 이런 계정을 사서 접속할 수 있습니다.</li>
+<li>이메일 주소가 다른 계정이라도 만든 컴퓨터가 같으면 한 사람이 만들었을 가능성을 살필 수 있습니다.</li>
+<li>부품 정보 등을 모아 컴퓨터를 구별하는 값을 '기기 지문'이라고 부릅니다.</li>
+<li>가족이 한 컴퓨터를 같이 쓸 수도 있어서 같은 기기라는 사실만으로는 판매자라고 단정할 수 없으며, 실제 적용 기준은 공지에 없습니다.</li>
+</ul>
+<h3>2. 발견 경위와 136개 항목 (<a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=104s">01:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=153s">02:33</a>)</h3>
+<ul>
+<li>한 개발자가 윈도우용 클로드 앱에서 컴퓨터 정보를 확인하는 코드가 든 파일(자막 표기로는 '엄버핀치')을 발견했습니다.</li>
+<li>보안 매체 블리핑 컴퓨터의 분석에 나오는 136개는 검사 결과를 기록하는 칸의 수입니다. 그만큼의 정보를 실제로 읽거나 전송했다는 뜻은 아닙니다.</li>
+<li>앤트로픽의 에디 오스만(자막 표기)은 필요한 범위보다 더 많은 정보를 볼 수 있게 코드를 만들었다고 인정했습니다.</li>
+</ul>
+<h3>3. 수집한 정보 (<a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=155s">02:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=316s">05:16</a>)</h3>
+<ul>
+<li>도움말에 수집 정보를 공개했으며, 컴퓨터에 따라 내용이 달랐습니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>확인한 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>연결</td>
+<td>VPN 사용 여부, 원격 접속 여부</td>
+</tr>
+<tr>
+<td>보안</td>
+<td>운영체제 버전, 백신 상태, 저장 장치 암호화 여부</td>
+</tr>
+<tr>
+<td>관리</td>
+<td>회사·학교에서 관리하는 컴퓨터인지</td>
+</tr>
+<tr>
+<td>하드웨어</td>
+<td>프로세서, 메모리, 그래픽카드, 저장 장치 모델, 일련번호</td>
+</tr>
+<tr>
+<td>설정·도구</td>
+<td>시간대, 언어, 국가 설정, 다른 기기처럼 보이게 하는 일부 도구</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>방문한 사이트 주소는 수집 목록에 없고, 대화와 문서, 직접 입력한 내용은 읽지 않았다고 밝혔습니다. 이 설명은 이번 기기 검사에 관한 것으로, 사용자가 문서를 올려 요약을 맡기는 경우와는 구분해야 합니다.</li>
+<li>컴퓨터 식별 번호와 부품 일련번호는 사용자 컴퓨터에서 해시 처리한 뒤 보냈습니다.</li>
+<li>앱이 만든 공개 키는 앤트로픽이 받은 다음 저장하기 전에 변환했다고 합니다.</li>
+</ul>
+<h3>4. 검사 대상 (<a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=316s">05:16</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=399s">06:39</a>)</h3>
+<ul>
+<li>2026년 12월 15일부터 27일까지 컴퓨터용 클로드 데스크톱 앱에서 진행됐습니다.</li>
+<li>무료, 프로, 맥스, 울트라 계정이 대상이었고, 이 계정 가운데 실제 검사가 실행된 비율은 10% 미만이라고 합니다.</li>
+<li>팀·엔터프라이즈 계정, API 계정, 터미널의 클로드 코드에서는 검사하지 않았습니다.</li>
+<li>회사 노트북이라도 개인 계정으로 로그인했다면 대상이었을 수 있습니다.</li>
+<li>아이폰과 안드로이드 앱에도 비슷한 코드가 있었고, 이 검사도 중단했습니다. 10% 미만이라는 비율은 휴대폰에는 적용되지 않습니다.</li>
+</ul>
+<h3>5. 파일이 있다고 검사된 것은 아님 (<a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=399s">06:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=441s">07:21</a>)</h3>
+<ul>
+<li>앱은 앤트로픽 서버에 검사해도 되는지 먼저 물었고, 이때 파일이 만들어졌습니다.</li>
+<li>서버가 허용하지 않으면 검사는 실행되지 않으므로, 파일만으로는 정보가 전송됐는지 알 수 없습니다.</li>
+<li>허가를 요청받은 쪽은 사용자가 아니라 앤트로픽 서버였습니다.</li>
+</ul>
+<h3>6. 사과와 후속 조치 (<a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=441s">07:21</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=AekGeDRhjRM&amp;t=523s">08:43</a>)</h3>
+<ul>
+<li>사과문은 사용자가 정보 사용 방식을 알려고 별도 프로그램까지 구해야 하는 것은 잘못이며, 앞으로 출시 전에 더 꼼꼼히 검토하겠다고 밝혔습니다.</li>
+<li>검사는 모든 사용자에게서 꺼졌고, 예전 버전을 쓰고 있어도 실행되지 않습니다.</li>
+<li>설치된 코드까지 없애려면 앱을 최신 버전으로 업데이트해야 합니다. 업데이트를 따로 관리하는 회사라면 담당자에게 확인하는 것이 좋습니다.</li>
+<li>휴대폰은 코드를 제거한 업데이트가 나오면 설치하면 됩니다.</li>
+<li>수집한 정보는 법에 따라 보관해야 하는 일부를 빼고 삭제 중이며, 사용자가 따로 신청할 필요는 없습니다.</li>
+</ul>
+</article></details><!--da62b520f2681b34d9f2ae64419959075deb17bd--><details id="NlVrPR8pdYw"><summary><span class="title">클로드 개발 책임자가 일부러 불가능해 보이는 목표를 주는 이유</span><span class="core">앤트로픽에서 Claude 개발을 이끄는 펠릭스 리제버그(Felix Rieseberg)는 일부러 무리해 보이는 목표를 줍니다. 조금만 나아지게 해 달라고 하면 손쉬운 수정에서 끝나지만, 목표를 크게 잡으면 방식 자체를 처음부터 다시 검토하게 되기 때문입니다. 영상은 개별 작업을 하나씩 맡기기보다 원하는 최종 상태를 말하고, Claude가 직접 확인할 수 있는 수단을 갖춰 주며, 결과는 만든 대화창 밖에서 검증하라고 제안합니다.</span><span class="meta">2026-12-27 · 9분 20초</span><button type="button" class="star" data-star="NlVrPR8pdYw" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=NlVrPR8pdYw">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
 <p>앤트로픽에서 Claude 개발을 이끄는 펠릭스 리제버그(Felix Rieseberg)는 일부러 무리해 보이는 목표를 줍니다. 조금만 나아지게 해 달라고 하면 손쉬운 수정에서 끝나지만, 목표를 크게 잡으면 방식 자체를 처음부터 다시 검토하게 되기 때문입니다. 영상은 개별 작업을 하나씩 맡기기보다 원하는 최종 상태를 말하고, Claude가 직접 확인할 수 있는 수단을 갖춰 주며, 결과는 만든 대화창 밖에서 검증하라고 제안합니다.</p>
 <h2>주요 내용 요약</h2>
 <h3>1. 무리한 목표가 필요한 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=NlVrPR8pdYw&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=NlVrPR8pdYw&amp;t=110s">01:50</a>)</h3>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UC_dn2WIhJ9aqJKKH5RiadWg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">엠마쌤</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="FOV_b7qRvoM"><summary><span class="title">역대 최대 4조 6,943억 원! 1월부터 쏟아지는 2027년 정부지원금 총정리</span><span class="core">2027년 창업지원사업 통합공고의 예산은 4조 6,943억 원으로 전년보다 35.5% 늘었고, 방향은 창업의 문은 넓게, 재도전 지원은 두텁게, 성장 지원은 지역과 딥테크에 집중하는 것입니다. 1~2월에 공고가 몰리므로 업력을 기준으로 해당 사업을 찾아 지금부터 준비하라는 것이 영상의 조언입니다.</span><span class="meta">2026-12-30 · 12분 5초</span><button type="button" class="star" data-star="FOV_b7qRvoM" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>2027년 창업지원사업 통합공고의 예산은 4조 6,943억 원으로 전년보다 35.5% 늘었고, 방향은 창업의 문은 넓게, 재도전 지원은 두텁게, 성장 지원은 지역과 딥테크에 집중하는 것입니다. 1~2월에 공고가 몰리므로 업력을 기준으로 해당 사업을 찾아 지금부터 준비하라는 것이 영상의 조언입니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 통합공고의 규모 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=0s">00:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=84s">01:24</a>)</h3>
+<ul>
+<li>이 영상은 131쪽 분량의 2027년도 창업지원사업 통합공고를 정리한 것입니다. 제목의 '정부지원금'은 주로 창업 지원을 가리킵니다.</li>
+<li>통합공고를 보면 지원금의 방향, 사업별 공고 시기, 새로 생긴 사업을 알 수 있습니다.</li>
+<li>예산은 4조 6,943억 원으로 전년보다 1조 2,298억 원(35.5%) 늘어난 역대 최대 규모입니다.</li>
+</ul>
+<h3>2. 중소벤처기업부의 정책 방향 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=85s">01:25</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=202s">03:22</a>)</h3>
+<ul>
+<li>중기부는 2026년 12월 9일 '국가 창업 시대' 추진 전략을 발표했습니다.</li>
+<li>창업 입구 확대: '모두의 창업' 선발 인원을 1만 5천 명에서 2만 명으로 늘립니다.</li>
+<li>재도전 지원: 폐업 경험이 있으면 '경험 창업자'로 보고 가산점을 줍니다.</li>
+<li>성장 지원: 딥테크와 지역에 힘을 싣고, 창업 도시를 4곳에서 10곳으로 늘립니다.</li>
+<li>민간 주도: 현장의 규제를 풀어 민간 주도의 성장을 돕겠다고 합니다.</li>
+</ul>
+<h3>3. 예산 배분 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=202s">03:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=302s">05:02</a>)</h3>
+<ul>
+<li>총 사업은 521개이며, 예비·초기 창업 지원금은 5,546억 원(모두의 창업 4,221억 원 포함), 도약기와 딥테크 등에는 9,330억 원이 배정됐습니다.</li>
+<li>업력 3~7년 대상 사업은 260개, 업력과 무관한 사업은 140개입니다.</li>
+<li>설명한 내용은 중기부 기준이며, 16개 중앙 부처와 16개 광역, 80개 기초 지방정부의 사업도 있습니다.</li>
+<li>정책 자금은 갚아야 하는 대출이지만, '모두의 창업' 같은 지원금은 갚지 않아도 됩니다.</li>
+</ul>
+<h3>4. 주요 사업 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=302s">05:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=463s">07:43</a>)</h3>
+<table>
+<thead>
+<tr>
+<th>사업</th>
+<th>대상</th>
+<th>예산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모두의 창업</td>
+<td>예비 창업자, 이종 창업을 하려는 업력 7년 이내 기업</td>
+<td>4,221억 원</td>
+</tr>
+<tr>
+<td>초기창업패키지</td>
+<td>업력 3년 이내</td>
+<td>469억 원</td>
+</tr>
+<tr>
+<td>청년창업사관학교</td>
+<td>만 39세 이하, 업력 3년 이내(딥테크 7년 이내)</td>
+<td>영상에 언급 없음</td>
+</tr>
+<tr>
+<td>경력창업 지원(신설)</td>
+<td>경력이 긴 기술 창업자</td>
+<td>166억 원</td>
+</tr>
+<tr>
+<td>창업도약패키지</td>
+<td>업력 3년 초과 7년 이내</td>
+<td>585억 원</td>
+</tr>
+<tr>
+<td>초격차 스타트업</td>
+<td>업력 10년 이내</td>
+<td>1,563억 원</td>
+</tr>
+<tr>
+<td>팁스(TIPS)</td>
+<td>투자를 받은 업력 7년 이내(신산업 10년 이내)</td>
+<td>6,699억 원</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>모두의 창업은 연 2회, 모두 2만 명을 모집합니다. 1라운드 지원금은 200만 원에서 500만 원으로, 평균 지원금은 2,000만 원에서 3,000만 원으로 늘어납니다. 아이디어만 있으면 지원할 수 있고, 투자금 5억 원과 지원금 5억 원으로 최대 10억 원까지 받을 수 있습니다.</li>
+<li>청년창업사관학교는 선정 뒤 5년간 후속 지원이 있어, 초기창업패키지와 함께 지원하기를 추천합니다.</li>
+<li>창업도약패키지는 '데스밸리'로 불리는 업력 3~7년 구간을 돕습니다.</li>
+<li>초격차 스타트업은 사업화 자금, 연구개발, 투자 유치를 연결해 줍니다.</li>
+<li>팁스와 초기창업패키지 등은 1월에 공고가 나올 예정입니다.</li>
+</ul>
+<h3>5. 지역, 대학 거점, 지식재산 지원 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=464s">07:44</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=542s">09:02</a>)</h3>
+<ul>
+<li>창업 도시 예산은 511억 원에서 1,700억 원으로 3배 넘게 늘었습니다. 지금 그 도시에 있지 않아도 옮길 계획이 있으면 신청할 수 있습니다.</li>
+<li>창업중심대학은 대학이 거점이 되어 지역 기업을 돕는 사업으로, 나이 제한이 없습니다. 예산은 883억 원에서 1,082억 원으로 늘었습니다.</li>
+<li>IP 전략 패키지(141억 원)는 특허를 확보하고 활용하는 방법을 돕습니다.</li>
+</ul>
+<h3>6. 재도전 지원과 해외 진출 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=542s">09:02</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=618s">10:18</a>)</h3>
+<ul>
+<li>재기 지원 예산은 150억 원에서 1,398억 원으로 약 9배 늘었습니다.</li>
+<li>재도전성공패키지(469억 원)는 예비 창업자와 업력 7년 이내가 대상이며 1월에 공고가 나옵니다.</li>
+<li>신설된 재도전성공학교(595억 원)는 재창업 3년 이내가 대상이고, 재도전응원프로젝트(334억 원)는 재창업 뒤 성장한 우수 기업을 바우처와 컨설팅으로 지원합니다.</li>
+<li>업력 7년 이내의 해외 진출에는 글로벌 기업 협업 프로그램(600억 원), 글로벌 액셀러레이팅(144억 원), K-스타트업 센터(139억 원)가 있습니다.</li>
+</ul>
+<h3>7. 지원 준비 요령 (<a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=619s">10:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=FOV_b7qRvoM&amp;t=720s">12:00</a>)</h3>
+<ul>
+<li>지방정부 공고만 400건이 넘고, 중앙 부처 공고도 1월에 28건, 2월에 25건이 예정돼 있습니다.</li>
+<li>모집 기간을 놓치면 끝이므로 지금 준비해야 합니다.</li>
+<li>지원사업은 업종이나 나이보다 업력을 기준으로 찾으라고 조언합니다.</li>
+<li>영상 끝에서는 고정 링크의 무료 특강을 안내합니다.</li>
+</ul>
+</article></details><!--6527e08d5326d6aa0a58691394bb1708e0b27773--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>

@@ -89,7 +89,303 @@ function stored(key) { try { return localStorage.getItem(key); } catch { return 
 root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
 root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
 root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-</script></head><body><nav data-current="UCsJ6RuBiTVWRX156FVbeaGg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">슈카월드</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="o81Aw9TDKcs"><summary><span class="title">국민소득 4만 달러인데, 멸망하는 자영업 근황</span><span class="core">수출과 1인당 GDP는 역대 최고 수준이지만 자영업 폐업은 사상 최대 규모로 늘고 있습니다. 진행자는 정체된 실질 임금, 오른 물가·금리·주거비, 주식에 묶인 개인 자금을 원인으로 꼽고, 저출산과 고령화라는 구조적 문제까지 겹쳐 내수 회복이 쉽지 않다고 진단합니다.</span><span class="meta">2026-12-29 · 36분 46초</span><button type="button" class="star" data-star="o81Aw9TDKcs" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=o81Aw9TDKcs">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+</script></head><body><nav data-current="UCsJ6RuBiTVWRX156FVbeaGg"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">슈카월드</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="IGm_PVGpneA"><summary><span class="title">우리가 재무장해서 평화를 지키겠습니다.</span><span class="core">일본, 독일, 이탈리아가 방어와 전쟁 억지를 내세워 국방비를 크게 늘리면서, 한쪽의 증액이 다른 쪽의 증액을 부르는 군비 경쟁의 시대가 본격화하고 있습니다. 슈카월드는 UN이 차기 사무총장도 뽑지 못하고 EU가 스스로 해체 가능성까지 검토하는 상황을 들어, 국제 협력이 약해지고 힘의 세계로 돌아가고 있다고 짚습니다.</span><span class="meta">2027-01-01 · 35분 42초</span><button type="button" class="star" data-star="IGm_PVGpneA" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>일본, 독일, 이탈리아가 방어와 전쟁 억지를 내세워 국방비를 크게 늘리면서, 한쪽의 증액이 다른 쪽의 증액을 부르는 군비 경쟁의 시대가 본격화하고 있습니다. 슈카월드는 UN이 차기 사무총장도 뽑지 못하고 EU가 스스로 해체 가능성까지 검토하는 상황을 들어, 국제 협력이 약해지고 힘의 세계로 돌아가고 있다고 짚습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 일본의 안보 전략 개정과 방위비 급증 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=7s">00:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=349s">05:49</a>)</h3>
+<ul>
+<li>일본 내각은 12월 18일 국가안보전략 등 안보 3문서의 전면 개정을 승인했습니다. 세력 균형이 바뀌고 지정학적 경쟁이 심해졌으므로 국력을 대폭 키우겠다는 것입니다.</li>
+<li>2027년도 방위비는 약 108조 원으로 전년보다 48% 늘었습니다.</li>
+<li>2027~2031년 5년간 약 550조 원을 쓸 계획입니다. 직전 5년보다 54%, 10년 전의 5년 계획보다 두 배 넘게 많습니다. 2032년 이후에는 GDP의 3%까지 올리기로 했습니다.</li>
+<li>장거리 미사일, 수직 발사 시스템, 지대공 미사일, 드론, 무인 함정 등에 33조 원이 배정됐고, 핵추진 잠수함 도입 여부는 2028년까지 결정하기로 했습니다.</li>
+</ul>
+<h3>2. 주변국의 규탄과 일본의 해명 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=352s">05:52</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=492s">08:12</a>)</h3>
+<ul>
+<li>중국, 러시아, 북한은 지역의 평화를 위협한다며 일제히 규탄했습니다. 슈카월드는 맞는 말이지만 그 나라들이 할 말은 아닌 것 같다고 꼬집습니다.</li>
+<li>일본 국방장관은 공격용이 아니라 전쟁을 억제하기 위한 능력이라고 해명했습니다.</li>
+<li>다카이치 총리는 일본이 2차 대전 이후 일관되게 방어 중심 정책을 지켜 왔고 앞으로도 변함없다고 말했습니다.</li>
+</ul>
+<h3>3. 독일의 재무장 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=494s">08:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=726s">12:06</a>)</h3>
+<ul>
+<li>독일 연방 하원은 11월 27일 역대 최대 국방비를 반영한 2027년도 예산안을 통과시켰습니다.</li>
+<li>2025년 헌법을 고쳐 국방비를 신규 부채 한도에서 제외했기 때문에, 사실상 제한 없이 늘릴 수 있습니다.</li>
+<li>국방비는 2021년 469억 유로, 2025년 865억 유로, 2026년 약 1,000억 유로를 거쳐 2027년 1,393억 유로가 됐습니다. 6년 만에 약 3배입니다.</li>
+<li>우크라이나 지원 특별기금 등 안보 관련 예산을 모두 합치면 처음으로 200조 원을 넘었습니다.</li>
+<li>메르츠 총리는 러시아가 우크라이나 이상을 원하며 독일도 표적이 될 수 있어 불가피하다고 설명합니다. 4년 안에 국방 예산을 두 배로 늘리겠다고도 했습니다.</li>
+</ul>
+<h3>4. 독일을 보는 프랑스의 우려 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=731s">12:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=906s">15:06</a>)</h3>
+<ul>
+<li>프랑스 정치권에서는 독일의 재무장이 유럽의 세력 균형에 어떤 영향을 줄지 의문을 제기합니다. 대선 후보 멜랑숑은 유럽 최대의 정규군을 만들려는 시도는 받아들이기 어렵다고 말했습니다.</li>
+<li>슈카월드는 과거 독일과 소련이 손잡았다가 유럽이 휩쓸린 역사를 떠올리면 걱정할 만하다고 말합니다.</li>
+<li>독일 총리는 패권을 추구하지 않고 동반자 정치에 입각한 리더십을 택하겠다고 답했습니다. 성공하면 독일은 유럽 대륙에서 재래식 전력이 가장 강한 나라가 될 전망입니다.</li>
+</ul>
+<h3>5. 이탈리아의 합류 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=909s">15:09</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1042s">17:22</a>)</h3>
+<ul>
+<li>멜로니 총리는 450억 유로 규모의 신규 군사 조달 계획을 의회에 제출했습니다. 이전보다 20% 늘어난 금액입니다.</li>
+<li>2035년까지 국방비를 GDP의 5%로 늘리겠다고 했는데, 이는 전쟁 직전 국가에서나 볼 만한 수준이라고 평가합니다.</li>
+<li>국방에 투자하지 않으면 다른 투자도 못 하게 될 수 있고, 안보 예산이 사회 서비스 재원을 빼앗는다는 주장은 허위 정보라는 입장입니다.</li>
+</ul>
+<h3>6. 한국이 마주한 현실과 군비 경쟁 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1042s">17:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1150s">19:10</a>)</h3>
+<ul>
+<li>트럼프 대통령은 G20 정상회담에서 한국이 사실상 공짜로 보호받아 왔다며, 원만한 해결책이 없으면 떠날 수밖에 없다고 말했습니다.</li>
+<li>미군이 철수하면 북한 억제는 어떻게 하느냐는 질문에는, 한국이 돈을 많이 벌고 있으니 스스로 고민할 문제라고 답했습니다.</li>
+<li>슈카월드는 주한미군이 실제로 나가지는 않을 것 같고, 이를 구실로 돈이나 투자를 요구하는 것으로 봅니다.</li>
+<li>각자 방어를 위한 것이라 해도 상대에게는 공격용으로 보이므로, 끝없는 군비 경쟁의 원년이 될 수 있다고 우려합니다.</li>
+</ul>
+<h3>7. 차기 사무총장을 못 뽑는 UN (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1153s">19:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1551s">25:51</a>)</h3>
+<ul>
+<li>구테흐스 사무총장의 임기는 12월 31일에 끝나는데, 7월 30일부터 예비 투표를 11번 하고도 후임을 정하지 못했습니다.</li>
+<li>선출하려면 안전보장이사회 15개국 중 9개국 이상의 지지를 받고, 상임이사국 5개국(미국, 중국, 영국, 프랑스, 러시아)이 거부하지 않아야 합니다. 그 뒤 총회를 통과해야 합니다.</li>
+<li>1위 후보는 미국과 러시아가, 2위 후보는 영국이 반대한 것으로 알려졌습니다.</li>
+<li>사고를 제외하면 사무총장을 선출하지 못한 것은 UN 창설 이후 처음이며, 새해를 65년 만의 임시 체제로 맞게 될 전망입니다.</li>
+<li>구테흐스 총장은 지정학적 분열로 갈등이 커지고 책임을 묻지 못하는 상황이 늘었다며 무거운 마음으로 떠난다고 했습니다. 그러면서도 인류의 연대하는 힘을 보았다고 덧붙였습니다.</li>
+</ul>
+<h3>8. EU의 2040년 시나리오 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1553s">25:53</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1808s">30:08</a>)</h3>
+<ul>
+<li>EU는 12월 19일, 지정학적 환경 악화, 전쟁, 경기 침체, 극우·포퓰리즘 정당의 압박을 배경으로 2040년까지의 네 가지 시나리오를 냈습니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>시나리오</th>
+<th>주요 가정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>공유 (더 강한 연합)</td>
+<td>중국·러시아 경제가 무너지고 EU 통합이 강해지며 단일 대통령이 탄생</td>
+</tr>
+<tr>
+<td>2</td>
+<td>균형 (대체로 개선)</td>
+<td>우크라이나 휴전과 EU 가입, 영국 재가입 등</td>
+</tr>
+<tr>
+<td>3</td>
+<td>반응 (위기의 일상화)</td>
+<td>미국의 나토 이탈, 가입국 확대 중단, 우크라이나 전쟁 지속</td>
+</tr>
+<tr>
+<td>4</td>
+<td>곡예 (반쯤 해체)</td>
+<td>미국의 나토 탈퇴, 러시아가 우크라이나 절반 이상 장악, 공동 예산 반감, 각자도생</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>슈카월드는 1단계는 소설에 가깝고, 4단계가 오히려 현실적으로 보인다고 평가합니다.</li>
+<li>EU 측 부의장은 실제로는 여러 시나리오가 섞여 나타날 것이며, 지금의 결정이 옳았는지 2040년에 가서야 깨닫는 일이 없기를 바란다고 말했습니다.</li>
+</ul>
+<h3>9. 늘어나는 개인 벙커 (<a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=1810s">30:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=IGm_PVGpneA&amp;t=2131s">35:31</a>)</h3>
+<ul>
+<li>전쟁과 핵무기, AI에 대한 불안 속에 개인 지하 벙커 수요가 늘고 있다며, 재미로 보라고 소개합니다.</li>
+<li>벙커 시장은 2024년에 이미 4조 원 규모였고, 연평균 10% 성장해 10조 원 이상이 될 전망입니다.</li>
+<li>샘 올트먼이 대규모 발전 설비를 갖춘 벙커를 짓는다는 보도가 나왔지만, OpenAI는 종말 대비 피난처라는 주장은 추측이라고 일축했습니다.</li>
+<li>저커버그도 하와이에 1,400에이커 부지를 사들였는데, 본인은 종말 대비 벙커가 아니라 작은 지하 대피 공간이라고 말합니다.</li>
+<li>가격은 호화형이 22억~41억 원, 저렴한 제품이 평균 6억 7천만 원, 생활이 어느 정도 편하려면 13억~14억 원 수준이라고 합니다.</li>
+</ul>
+</article></details><!--514b0bd430e84bb0606066448abb3f03ccad84c7--><details id="7zzrRlh5r8c"><summary><span class="title">미국 모든 어린이들에게 스페이스X 주식 2주를 기부한 머스크</span><span class="core">스페이스X와 일론 머스크가 '트럼프 계좌'를 활성화한 미국 어린이에게 스페이스X 주식을 두 주씩 기부했습니다. 슈카월드는 이를 선의의 기부인 동시에, 어릴 때부터 자산을 갖게 해 자본주의 지지 세대를 만들려는 트럼프 행정부의 장기 구상에 힘을 싣는 일로 설명하며, 논의가 AI 기업의 지분을 국민과 나누는 '보편적 기본 자본'으로 번지고 있다고 짚습니다.</span><span class="meta">2026-12-31 · 36분 28초</span><button type="button" class="star" data-star="7zzrRlh5r8c" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>스페이스X와 일론 머스크가 '트럼프 계좌'를 활성화한 미국 어린이에게 스페이스X 주식을 두 주씩 기부했습니다. 슈카월드는 이를 선의의 기부인 동시에, 어릴 때부터 자산을 갖게 해 자본주의 지지 세대를 만들려는 트럼프 행정부의 장기 구상에 힘을 싣는 일로 설명하며, 논의가 AI 기업의 지분을 국민과 나누는 '보편적 기본 자본'으로 번지고 있다고 짚습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 어린이 계좌에 스페이스X 주식 두 주 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=7s">00:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=232s">03:52</a>)</h3>
+<ul>
+<li>스타십의 1단 추진체와 2단 우주선을 모두 로봇 팔로 회수하는 '더블 캐치'에 처음 성공한 뒤, 머스크가 기부를 발표했습니다.</li>
+<li>12월 21일 기준 어린이 계좌 920만 개에 스페이스X와 머스크가 각각 한 주씩, 모두 두 주를 지급했습니다. 당일 주가 151.77달러로 약 28억 달러(약 3조 6천억 원) 규모입니다.</li>
+<li>머스크는 아이들에게 로켓, 스타링크 위성, 초지능이 만들 미래의 일부를 소유하게 됐다는 글을 남겼습니다.</li>
+<li>대상인 18세 이하 미국인은 7천만 명이 넘으며, 계좌를 열면 두 주를 받습니다. 기부 직후 하루 만에 신규 활성화 신청이 100만 건 접수됐습니다.</li>
+</ul>
+<h3>2. 기부 규모와 머스크에게 미치는 영향 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=236s">03:56</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=434s">07:14</a>)</h3>
+<ul>
+<li>7천만 명 전원에게 주면 약 212억 달러(약 28조 원)로, 역사상 두 번째로 큰 자선 기부라고 소개합니다.</li>
+<li>머스크의 순자산은 약 1조 달러라 이 금액은 2% 수준입니다. 지분은 1.5% 줄고, 의결권(82%)은 0.1%포인트만 줄어듭니다.</li>
+<li>아이들은 성인이 될 때까지 주식을 팔 수 없으므로, 슈카월드는 스페이스X가 미국의 '국민주'가 될 것으로 봅니다.</li>
+</ul>
+<h3>3. 기부 배경에 대한 해석 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=434s">07:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=613s">10:13</a>)</h3>
+<ul>
+<li>머스크가 이번 기부로 대중의 지지를 되찾고 정치·경제적 영향력을 키우려 한다는 분석이 있습니다.</li>
+<li>중간선거에서 민주당이 이겨 의회 다수당이 됐고, 공화당에 거액을 기부한 머스크는 도지(DOGE) 활동과 관련해 의회에 출석해야 하는 상황입니다.</li>
+<li>미국 어린이 7천만 명이 주주라면, 스페이스X를 어렵게 만드는 정치는 아이들의 재산을 해치는 일이 됩니다.</li>
+<li>슈카월드는 속셈이 있더라도 강제로 사게 한 것이 아닌 기부이므로, 그 정도는 인정할 수 있다는 입장입니다.</li>
+</ul>
+<h3>4. '트럼프 계좌'란 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=615s">10:15</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=973s">16:13</a>)</h3>
+<ul>
+<li>18세 미만의 저축과 투자를 장려하는 정부 정책 계좌입니다. 일반 주식 계좌에는 기부 주식이 지급되지 않습니다.</li>
+<li>아이가 만 17세가 되는 해의 12월 31일까지, 또는 최소 5년 이상 보유해야 하는 등의 조건이 있어 당분간 팔 수 없습니다.</li>
+<li>원래 이름은 영문 약자가 MAGA인 'Money Account for Growth and Advancement'였고, 이후 트럼프 계좌로 바뀌었습니다.</li>
+<li>미국 시민권자는 정부의 초기 자금 1,000달러를 받고, 부모 등은 연 5,000달러까지 세금 혜택을 받으며 넣을 수 있습니다. 자금은 지수를 추종하는 펀드나 ETF에 투자합니다.</li>
+<li>목적은 태어날 때부터 투자해 복리 효과를 누리게 하는 것입니다. 초기 자금에 매달 100달러를 더해 불리면 28세에 18만 달러가 될 수 있다는 예시가 제시됐습니다.</li>
+<li>계좌 7천만 개가 자동 개설됐지만 활성화된 것은 900만 개 정도입니다. 홍보 부족이나 트럼프에 대한 반감이 이유로 거론됩니다.</li>
+</ul>
+<h3>5. '20년짜리 이념적 연금술' (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=974s">16:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1311s">21:51</a>)</h3>
+<ul>
+<li>트럼프 대통령은 아이들이 계좌의 돈이 늘어나는 것을 지켜보면, 사회주의와 공산주의에 대한 인식이 크게 달라질 것이라고 말했습니다. 보좌진과 정책 제안자도 아이들을 자본주의자로 만드는 것이 목적이라고 밝혔습니다.</li>
+<li>스콧 베센트 재무장관은 미국인의 39%가 사회주의에 우호적인 것과 미국 가정의 38%가 주식에 투자하지 않는 것이 통한다고 봤습니다.</li>
+<li>주택을 사지 못한 18~34세의 57%가 사회주의를 선호한 반면, 자산을 가진 55세 이상은 자본주의 선호가 두 배 높다는 조사가 소개됐습니다.</li>
+<li>피터 틸은 젊은 세대가 자본을 축적하기 너무 어려운 상태라고 지적했습니다. 당장 자본을 나눠 주기는 어려우므로, 아기 때부터 20년에 걸쳐 쌓게 하겠다는 것입니다.</li>
+</ul>
+<h3>6. 민주당의 반발: 베이비 본드와의 차이 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1314s">21:54</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1486s">24:46</a>)</h3>
+<ul>
+<li>비슷한 구상은 민주당 쪽의 '베이비 본드'로, 2010년에 처음 제안됐다고 합니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>베이비 본드</th>
+<th>트럼프 계좌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성격</td>
+<td>정부 재정으로 만드는 아동 신탁 기금, 복지 정책</td>
+<td>투자 계좌</td>
+</tr>
+<tr>
+<td>자금</td>
+<td>정부</td>
+<td>정부의 초기 1,000달러와 가족·친척·기업 등의 기부</td>
+</tr>
+<tr>
+<td>옹호 또는 비판</td>
+<td>베센트: 부채와 의존성을 키움</td>
+<td>민주당: 부유층 자녀에게 유리함</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>민주당은 자기들의 구상을 가져가 복지 요소를 빼고 사실상 민영화했으며, 형편이 되는 집일수록 많이 넣을 수 있어 격차가 커진다고 비판합니다.</li>
+<li>한편 어른도 20년간 인출하지 못하는 비슷한 계좌를 만들자는 이야기까지 나옵니다.</li>
+</ul>
+<h3>7. 기업과 부호들의 동참 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1513s">25:13</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1674s">27:54</a>)</h3>
+<ul>
+<li>계좌 활성화가 저조하자 머스크가 주식 두 주를 내걸어 힘을 실었고, 트럼프 대통령은 감사를 표했습니다.</li>
+<li>블랙록, 엔비디아, 델타항공과 개인, 주 정부도 참여하고 있습니다.</li>
+<li>마이클 델 부부는 62억 5천만 달러, 레이 달리오는 30만 명에게 250달러씩을 내놓았고, 우버 CEO는 기사 자녀 계좌에 1,000달러를 추가하겠다고 했습니다.</li>
+<li>앤트로픽 공동 창업자 톰 브라운 부부는 보유한 앤트로픽 주식을 어린이 2천만 명에게 기부하겠다고 밝혔습니다.</li>
+</ul>
+<h3>8. 보편적 기본 소득에서 보편적 기본 자본으로 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1681s">28:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1908s">31:48</a>)</h3>
+<ul>
+<li>AI 기업인들의 기부가 많아지면서, 보편적 기본 소득의 시작이 아니냐는 말이 나오고 머스크는 '보편적 고소득'이라고 댓글을 달았습니다.</li>
+<li>기본 소득이 현금을 주는 것이라면, 기본 자본은 국민 모두가 지분을 갖고 배당 등의 수익을 얻는 방식입니다. AI 기업 주식을 나눠 AI 산업의 성장을 공유하자는 것입니다.</li>
+<li>진보 진영은 기본 소득 의제를 우파가 이름만 바꿔 가져갔으며, 불평등한 경제·권력 구조는 둔 채 생계만 보장하려 한다고 반발합니다.</li>
+</ul>
+<h3>9. 좌우를 가로지르는 논쟁 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=1911s">31:51</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=2100s">35:00</a>)</h3>
+<ul>
+<li>샘 올트먼은 AI 기업과 국가가 자금을 대는 펀드를 국민연금처럼 운영해, 모든 시민이 AI 성장의 지분을 갖는 '국부 펀드형 기본 자본'을 제안했습니다.</li>
+<li>버니 샌더스도 비슷한 AI 국부 펀드 조성 법안을 발의했고, J.D. 밴스 부통령은 기업이 노동자에게 더 나은 임금과 주식 지분을 나눠야 한다고 말했습니다.</li>
+<li>정통 좌파는 샌더스의 안이 억만장자에게 놀아난 것이라고, 정통 우파는 밴스의 발언이 사회주의를 실현하는 청사진이라고 비판합니다.</li>
+</ul>
+<h3>10. 슈카월드의 해석 (<a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=2100s">35:00</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=7zzrRlh5r8c&amp;t=2175s">36:15</a>)</h3>
+<ul>
+<li>AI가 노동을 대체하고 소득이 AI 기업에 몰리면 러다이트 운동 같은 반발이 일어날 것이라고 봅니다.</li>
+<li>그래서 지분을 조금 나눠 같은 편으로 만드는 편이 체제를 유지하기 쉽다는 AI 기업의 묘수일 수 있으며, 트럼프 계좌의 스페이스X 주식도 이런 담론의 하나로 볼 수 있다는 개인적인 생각을 밝힙니다.</li>
+</ul>
+</article></details><!--ff3215073b5bf050f66ce2f37c27591c22c040bf--><details id="Mac2qvs525c"><summary><span class="title">너희 돈 그렇게 써서 감당 가능하냐?</span><span class="core">일본 정부는 감세와 복지·방위·성장 투자를 함께 늘리는 역대 최대 예산안을 내놓았지만, 일본 중앙은행과 보험사, 은행이 예전만큼 국채를 사지 않아 새로운 매수자가 필요해졌습니다. 그래서 1,100조 엔이 넘는 예금을 가진 개인에게 개인용 국채를 적극적으로 팔고 있고, 0%대 예금 금리에 익숙한 사람들이 몰리면서 흥행했습니다. 다만 영상은 국민의 저축을 끌어다 쓰는 것으로는 부채 문제가 해결되지 않으며, 물가 상승으로 정부 빚의 실질 가치만 줄어들 수 있다는 비판도 함께 짚습니다.</span><span class="meta">2026-12-30 · 31분 36초</span><button type="button" class="star" data-star="Mac2qvs525c" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>일본 정부는 감세와 복지·방위·성장 투자를 함께 늘리는 역대 최대 예산안을 내놓았지만, 일본 중앙은행과 보험사, 은행이 예전만큼 국채를 사지 않아 새로운 매수자가 필요해졌습니다. 그래서 1,100조 엔이 넘는 예금을 가진 개인에게 개인용 국채를 적극적으로 팔고 있고, 0%대 예금 금리에 익숙한 사람들이 몰리면서 흥행했습니다. 다만 영상은 국민의 저축을 끌어다 쓰는 것으로는 부채 문제가 해결되지 않으며, 물가 상승으로 정부 빚의 실질 가치만 줄어들 수 있다는 비판도 함께 짚습니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 역대 최대 예산안 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=7s">00:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=141s">02:21</a>)</h3>
+<ul>
+<li>12월 23일 일본 정부는 151조 7천억 엔(1,300조 원 이상) 규모의 2027년도 예산안을 발표했고, 진행자는 전년보다 24% 늘었다고 설명합니다.</li>
+<li>일본의 GDP 대비 국가 부채는 200%를 넘어 세계에서 가장 높은 수준입니다.</li>
+<li>다카이치 총리는 추가경정예산까지 미리 합친 예산이라고 설명했는데, 진행자는 추경은 돌발 상황에 편성하는 것이라며 의문을 나타냅니다.</li>
+</ul>
+<h3>2. 감세와 지출 확대 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=143s">02:23</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=259s">04:19</a>)</h3>
+<ul>
+<li>일본은 식품 소비세를 2년 동안 8%에서 1%로 낮추기로 했고, 이 때문에 세수가 35조 원 줄어든다고 합니다.</li>
+<li>식품 소비세는 사회보장 재원이었는데, 사회보장 지출은 오히려 늘려 전체 예산의 3분의 1이 됐습니다.</li>
+<li>2040년까지 피지컬 AI, 로봇, 반도체, 조선, 방위산업, 양자 등 17개 분야에 370조 엔(약 3,000조 원)을 투입하는 전략도 발표했습니다.</li>
+<li>방위비는 13조 4천억 엔으로 크게 늘려 처음으로 10조 엔을 넘겼다고 합니다.</li>
+</ul>
+<h3>3. 금리 부담과 줄어드는 국채 수요 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=262s">04:22</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=461s">07:41</a>)</h3>
+<ul>
+<li>모자라는 돈은 국채로 조달해야 하는데 일본 국채 금리가 크게 올랐습니다.</li>
+<li>총리는 신규 국채를 전년도와 비슷한 40조 엔으로 억제하겠다고 했지만, 골드만삭스는 재정 적자가 커지면 발행액이 늘 것으로 예상합니다.</li>
+<li>영상에 따르면 이자율 3.9%를 적용할 때 예산의 22.8%가 이자를 포함한 부채 상환에 들어갑니다.</li>
+<li>최대 매수자였던 일본 중앙은행은 물가 상승과 엔화 약세를 우려해 장기 국채 매입을 줄이고 있습니다.</li>
+<li>일본 보험사와 시중은행도 예전만큼 적극적으로 사지 않습니다.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;감세와 지출 확대&quot;] --&gt; B[&quot;국채 발행 필요&quot;]
+    C[&quot;중앙은행·보험사·은행의 매수 감소&quot;] --&gt; D[&quot;새 매수자 필요&quot;]
+    B --&gt; D
+    D --&gt; E[&quot;개인용 국채 판매 확대&quot;]
+    E --&gt; F[&quot;은행 예금 이탈&quot;]
+</code></pre>
+<h3>4. 외국인 대신 개인 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=463s">07:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=625s">10:25</a>)</h3>
+<ul>
+<li>금리가 오르면서 외국인이 일본 국채를 상당히 사고 있지만, 외국인은 쉽게 팔아 금리를 흔들고 재정 건전성을 요구할 수 있습니다.</li>
+<li>진행자는 미국이 달러 스테이블 코인을 국채의 새 수요처로 삼으려 하지만, 엔화 스테이블 코인은 같은 효과를 기대하기 어렵다고 봅니다.</li>
+<li>그래서 일본 정부가 주목한 새 수요층이 개인 투자자입니다.</li>
+</ul>
+<h3>5. 예금 1,100조 엔과 홍보 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=628s">10:28</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=941s">15:41</a>)</h3>
+<ul>
+<li>일본인은 오랜 디플레이션을 겪어 예금을 선호하며, 은행 예금이 GDP의 165%인 1,100조 엔에 이릅니다.</li>
+<li>이 가운데 국채에 투자한 돈은 22조 엔으로 2%가 안 됩니다. 일본 정부는 이 비중을 두 배로 늘리면 국채 발행량의 22%를 소화할 수 있다고 기대합니다.</li>
+<li>배우 스즈키 아이리를 섭외하고 마스코트 '국채 선생'과 '코코짱'을 내세워 홍보합니다. 재무상도 동참했습니다.</li>
+<li>최소 금리 0.05% 보장, 원금 보장, 1만 엔부터 구매 가능을 내세웁니다.</li>
+<li>금리는 10년 변동형이 1.83%, 5년 고정형이 2.16%로 소개됩니다.</li>
+</ul>
+<h3>6. 흥행의 이유 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=943s">15:43</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1142s">19:02</a>)</h3>
+<ul>
+<li>약 9조 엔이 팔려 목표를 58% 넘겼고, 일본 정부는 다음 회계연도에 발행을 크게 늘리려 합니다.</li>
+<li>개인용 국채는 처음 1년 동안 현금으로 바꿀 수 없습니다.</li>
+<li>그런데도 금리가 1%를 넘는 것이 매력적이라는 반응이 많았습니다.</li>
+<li>일본 3대 은행의 일반 예금 금리는 0.5%, 10년 정기예금은 1.35%이고, 5년 개인용 국채는 2.39%를 준다고 합니다.</li>
+</ul>
+<h3>7. 은행의 고민과 비판 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1143s">19:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1508s">25:08</a>)</h3>
+<ul>
+<li>개인 자금이 국채로 옮겨 가면서 시중은행은 예금이 줄고 있습니다. 진행자는 대출 금리가 오르면 저금리에 의존하는 한계기업이 어려워질 수 있다고 말합니다.</li>
+<li>일본 정부는 가계가 국채 시장의 큰손이 되면 외국인에 덜 의존하고 안정적으로 자금을 조달할 수 있다고 기대합니다. 아직 개인의 보유 비중은 작습니다.</li>
+<li>비평가들은 정부가 부채를 줄여야지 국민의 저축을 끌어다 쓰는 것은 해결책이 아니라고 지적합니다.</li>
+<li>일본의 한 금융 인플루언서는 정부가 인플레이션으로 부채를 회수하면서 국민에게 국채를 사게 하는 함정이라고 주장합니다.</li>
+<li>물가 상승률이 5%인데 2%에 빌렸다면, 그 차이인 3%만큼 정부 빚의 실질 가치가 줄어든다는 것이 진행자의 설명입니다.</li>
+</ul>
+<h3>8. 일본의 확대 계획 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1510s">25:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1562s">26:02</a>)</h3>
+<ul>
+<li>최소 구매 금액을 1만 엔에서 1,000엔으로 낮출 예정입니다.</li>
+<li>비상장 회사도 살 수 있는 국채를 만들려 하며, 내년에는 판매 열기가 더 커질 것으로 전망됩니다.</li>
+</ul>
+<h3>9. 한국의 개인용 국채 (<a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1565s">26:05</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=Mac2qvs525c&amp;t=1884s">31:24</a>)</h3>
+<ul>
+<li>한국도 연간 3조 원 수준으로 개인용 국채를 발행합니다.</li>
+<li>금리는 3.5%에 가산금리가 붙고, 5년물 이상을 만기까지 보유하면 1인당 2억 원까지 분리과세합니다. 중도에 상환하면 이런 혜택이 사라집니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>만기</th>
+<th>가산금리</th>
+<th>만기 보유 시 세전 연평균 수익률</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5년</td>
+<td>0.4%p</td>
+<td>4.3%</td>
+</tr>
+<tr>
+<td>10년</td>
+<td>1.0%p</td>
+<td>5.7%</td>
+</tr>
+<tr>
+<td>20년</td>
+<td>1.08%p</td>
+<td>8.1%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>진행자는 주가가 하루에도 3~4% 움직이고 사회가 빠르게 변하는 한국에서는 장기간 돈이 묶이는 상품이 끌리기 어렵다고 말합니다. 다만 자산가에게는 잘 팔립니다.</li>
+<li>한국은 세수가 넉넉해 국고채 물량을 줄이고 있어서, 정부가 적극적으로 팔 이유도 크지 않습니다.</li>
+<li>일본인은 금융상품을 고를 때 원금 안전(35.8%)을 가장 중시하는 반면, 한국 투자자는 레버리지 상품에 몰립니다. 진행자는 상승과 하락 양쪽에 동시에 투자하는 행태를 우스갯소리로 비판합니다.</li>
+</ul>
+</article></details><!--3859b3ac572821561e5bcc97a6d7d10c7bcbb040--><details id="o81Aw9TDKcs"><summary><span class="title">국민소득 4만 달러인데, 멸망하는 자영업 근황</span><span class="core">수출과 1인당 GDP는 역대 최고 수준이지만 자영업 폐업은 사상 최대 규모로 늘고 있습니다. 진행자는 정체된 실질 임금, 오른 물가·금리·주거비, 주식에 묶인 개인 자금을 원인으로 꼽고, 저출산과 고령화라는 구조적 문제까지 겹쳐 내수 회복이 쉽지 않다고 진단합니다.</span><span class="meta">2026-12-29 · 36분 46초</span><button type="button" class="star" data-star="o81Aw9TDKcs" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=o81Aw9TDKcs">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
 <p>수출과 1인당 GDP는 역대 최고 수준이지만 자영업 폐업은 사상 최대 규모로 늘고 있습니다. 진행자는 정체된 실질 임금, 오른 물가·금리·주거비, 주식에 묶인 개인 자금을 원인으로 꼽고, 저출산과 고령화라는 구조적 문제까지 겹쳐 내수 회복이 쉽지 않다고 진단합니다.</p>
 <h2>주요 내용 요약</h2>
 <h3>1. 호황을 보이는 거시 지표 (<a target="_blank" href="https://www.youtube.com/watch?v=o81Aw9TDKcs&amp;t=7s">00:07</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=o81Aw9TDKcs&amp;t=229s">03:49</a>)</h3>

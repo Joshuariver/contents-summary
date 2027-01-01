@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'"><title>Contents Summary</title><style>
+:root{color-scheme:light;--fg:#1d2330;--bg:#fff;--side:#f6f7f9;--line:#dde1e8;--muted:#6b7386;--on:#dfe9f7;--link:#1a5fb4;--star:#b86e00}
+:root[data-theme=dark]{color-scheme:dark;--fg:#e6e8ee;--bg:#14161b;--side:#1b1e25;--line:#30353f;--muted:#9aa3b5;--on:#263652;--link:#7db3f5;--star:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.7 "Noto Serif KR","Noto Serif CJK KR",serif;color:var(--fg);background:var(--bg)}
+h1,h2,h3,h4,nav,.title,.tools,#news,summary .ch,.meta{font-family:Pretendard,"Pretendard Variable","Malgun Gothic",sans-serif}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+nav{width:220px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--side)}
+nav h2{font-size:18px;margin:0 8px 12px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:inherit}
+nav a[aria-current]{background:var(--on);font-weight:700}
+nav a[hidden],.item[hidden]{display:none}
+nav .toggle{margin-bottom:8px}
+nav .toggle button{flex:1;height:32px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+article img{max-width:100%;height:auto}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px}
+main{flex:1;min-width:0;padding:24px 28px 90px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:22px} header h1{margin:0}
+.credit,.board{margin:4px 0 0;color:var(--muted);font-size:13px}
+.board a{color:inherit}
+header>div:first-child{min-width:0;flex:1 1 320px}
+header.reading h1{font-size:28px;line-height:1.35}
+.tools{display:flex;flex:none;align-items:center;gap:12px}
+.tools button{height:38px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{height:36px;padding:0 16px}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.divider{width:1px;height:22px;background:var(--line)}
+.tools .icon{width:38px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+#news{position:fixed;right:24px;bottom:24px;padding:12px 18px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.core,.back{display:none}
+.meta,.ch{color:var(--muted);font-size:13px;white-space:nowrap}
+/* A .c0 to .c7 class gives --ch to the channel's name and post titles. Bodies keep the text color. */
+nav a[class],header h1,.title{color:var(--ch,inherit)}
+nav a[class]{font-weight:600} nav a[aria-current]{font-weight:700}
+.ch{color:var(--ch,var(--muted))}
+.row,summary{display:flex;gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row{color:inherit} summary{cursor:pointer} .title{flex:1;font-weight:700}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item .row{flex:1;min-width:0;border-bottom:0}
+.star,.delete{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+summary .star,summary .delete{align-self:center}
+.star:hover,.delete:hover{background:var(--side);color:var(--fg)}
+.star[aria-pressed=true]{color:var(--star)}
+[data-filter=starred] .item:not([data-starred]){display:none}
+.empty{color:var(--muted);padding:24px 4px}
+article{max-width:760px;margin:0 0 24px 18px}
+article h1{font-size:20px} article h2{font-size:19px;margin-top:32px;border-bottom:1px solid var(--line)} article h3{font-size:16px}
+article hr{border:0;border-top:1px solid var(--line)}
+pre{overflow:auto;background:var(--side);padding:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--side)}
+.diagram{margin:16px 0;overflow:auto} .diagram svg{max-width:100%;height:auto}
+.diagram-error{color:var(--muted);font-size:13px}
+/* The card view lays out the same rows as cards; a targeted post takes the whole width. */
+[data-view=card] .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+[data-view=card] .item{position:relative;display:block;border-bottom:0}
+[data-view=card] .item .row,[data-view=card] summary{flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px;border:1px solid var(--line);border-top:3px solid var(--ch,var(--line));border-radius:10px}
+[data-view=card] .item .row:hover{text-decoration:none;border-color:var(--link)}
+[data-view=card] details:not(:target)>summary:hover{border-color:var(--link)}
+[data-view=card] details>summary{position:relative}
+[data-view=card] .item .star,[data-view=card] summary .star{position:absolute;top:12px;right:12px}
+[data-view=card] details:target>summary .star{top:0;right:0}
+[data-view=card] .item .delete,[data-view=card] summary .delete{position:absolute;top:12px;right:44px}
+[data-view=card] details:target>summary .delete{top:0;right:32px}
+[data-view=card] .title{flex:none;font-size:17px;line-height:1.45;padding-right:34px}
+[data-view=card] .item:has(.delete) .title,[data-view=card] summary:has(.delete) .title{padding-right:66px}
+[data-view=card] .core{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+[data-view=card] .core~span{margin-top:auto} [data-view=card] .core~span~span{margin-top:0}
+[data-view=card] main:has(details:target) .back{display:block;max-width:760px;margin:0 auto 8px}
+[data-view=card] main:has(details:target) .posts{display:block;max-width:760px;margin:0 auto}
+[data-view=card] details:target>summary{height:auto;padding:0 0 12px;border-width:0 0 1px;border-radius:0;cursor:default}
+[data-view=card] details:not(:target)>article,[data-view=card] details:target .core,[data-view=card] main:has(details:target) details:not(:target){display:none}
+[data-view=card] details:target article{margin:16px auto}
+[data-view=card] details:target{scroll-margin-top:100vh}
+.c0{--ch:#1f5fa8}:root[data-theme=dark] .c0{--ch:#8ab8ee}
+.c1{--ch:#8a4b12}:root[data-theme=dark] .c1{--ch:#dcab76}
+.c2{--ch:#1f6f54}:root[data-theme=dark] .c2{--ch:#7fcbaa}
+.c3{--ch:#7a3f91}:root[data-theme=dark] .c3{--ch:#c9a0dc}
+.c4{--ch:#9c3848}:root[data-theme=dark] .c4{--ch:#e69aa6}
+.c5{--ch:#0f6b75}:root[data-theme=dark] .c5{--ch:#7cc7d0}
+.c6{--ch:#5b5f1e}:root[data-theme=dark] .c6{--ch:#c3c77c}
+.c7{--ch:#4a52a8}:root[data-theme=dark] .c7{--ch:#a9b0ee}
+</style><script>
+const root = document.documentElement;
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+root.dataset.view = stored('board-view') === 'card' ? 'card' : 'list';
+root.dataset.sort = stored('board-sort') === 'saved' ? 'saved' : 'published';
+root.dataset.theme = stored('board-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script></head><body><nav data-current="UCw-kH-Od73XDAt7qtH9uBYA"><h2>보드</h2></nav><main><header><div><h1>Contents Summary</h1><p class="board">World Economic Forum</p></div><div class="tools"><div class="toggle"><button type="button" data-set-view="list">목록</button><button type="button" data-set-view="card">카드</button></div><span class="divider"></span><div class="toggle"><button type="button" data-set-sort="published">게시일순</button><button type="button" data-set-sort="saved">요약일순</button></div><span class="divider"></span><button type="button" class="icon" id="theme"></button><button type="button" class="icon" id="reload" title="새로고침" aria-label="새로고침">↻</button></div></header><a class="back" href="#">← 목록으로</a><div class="posts"><details id="SS1-WwSupHk"><summary><span class="title">Road to Davos: why music, dance and art matter</span><span class="core">세계경제포럼의 팟캐스트 라디오 다보스는 예술과 문화가 다보스 연차총회의 데이터 중심 논의에 상상력과 공감, 살아 있는 경험을 더해 문제 해결을 돕는다고 말합니다. 음악가 존 바티스트는 인터뷰에서 음악이 언어와 장벽을 넘어 사람들을 잇는다고 말합니다. 또한 AI의 문제는 기술 자체보다 효율과 규모를 사람보다 앞세우는 가치 체계에 있으며, 인간이 주도하고 여러 분야가 함께 방향을 정해야 한다고 강조합니다.</span><span class="meta">2026-12-30 · 47분 9초</span><button type="button" class="star" data-star="SS1-WwSupHk" aria-pressed="false" title="별표 표시" aria-label="별표 표시">☆</button></summary><article><p><a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk">유튜브에서 보기</a></p><h2>핵심 메시지</h2>
+<p>세계경제포럼의 팟캐스트 라디오 다보스는 예술과 문화가 다보스 연차총회의 데이터 중심 논의에 상상력과 공감, 살아 있는 경험을 더해 문제 해결을 돕는다고 말합니다. 음악가 존 바티스트는 인터뷰에서 음악이 언어와 장벽을 넘어 사람들을 잇는다고 말합니다. 또한 AI의 문제는 기술 자체보다 효율과 규모를 사람보다 앞세우는 가치 체계에 있으며, 인간이 주도하고 여러 분야가 함께 방향을 정해야 한다고 강조합니다.</p>
+<h2>주요 내용 요약</h2>
+<h3>1. 다보스에서 예술과 문화의 역할 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=33s">00:33</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=245s">04:05</a>)</h3>
+<ul>
+<li>진행자 Robin Pomeroy가 동료 Kateryna Gordiychuk, 세계경제포럼 예술문화 책임자 Joseph Fowler와 함께 이야기합니다.</li>
+<li>포럼은 해마다 미술가, 사진가, 영화감독, 음악가, 작가, 배우, 무용수 등 문화 리더를 다보스에 초청해 작품을 선보이고 토론 프로그램에도 참여하게 합니다.</li>
+<li>Fowler는 문화 리더들이 수치와 사실 중심의 대화에 온기를 주고, 공감과 상상력, 창의성을 더한다고 설명합니다.</li>
+</ul>
+<h3>2. AI 시대의 인간적 요소 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=250s">04:10</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=389s">06:29</a>)</h3>
+<ul>
+<li>생성형 AI가 퍼지면서 창의성 같은 인간적인 능력이 다시 중요해졌습니다.</li>
+<li>문화계에서는 저작권과 창작물 보호를 걱정하는 목소리가 있지만, Fowler는 AI의 쓰임을 새롭게 상상하는 데 창작자의 참여가 꼭 필요하다고 말합니다.</li>
+<li>진행자는 음악가 나일 로저스가 AI를 유용할 수 있다고 보면서도, 자신의 밴드 Chic은 녹음 없이 전부 라이브로 연주한다고 말했던 일을 소개합니다.</li>
+</ul>
+<h3>3. 2027년 연차총회 미리보기 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=389s">06:29</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=548s">09:08</a>)</h3>
+<ul>
+<li>월요일 저녁 개막 공연에는 피아니스트 랑랑의 독주와, Tamara Rojo가 안무한 샌프란시스코 발레단의 영상 작품이 오릅니다.</li>
+<li>후반부에는 나일 로저스와 Chic이 공연합니다. 로저스는 다보스에 세 번째로 오지만 연주는 처음입니다.</li>
+<li>개막 공연은 생중계되며 다시 볼 수도 있습니다.</li>
+</ul>
+<h3>4. 춤이 주는 것 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=551s">09:11</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=755s">12:35</a>)</h3>
+<ul>
+<li>올해(2026년) 공연에서는 브라질 출신 발레 무용수 Ingrid Silva가 바티스트의 「Hallelujah」 연주에 맞춰 함께 춤췄습니다.</li>
+<li>Fowler는 누구나 춤을 추며, 춤은 사람들을 하나로 잇는다고 말합니다.</li>
+<li>가사가 있는 노래나 줄거리가 있는 오페라와 달리, 춤은 말로 옮기기 어려운 감정을 직접 전달합니다.</li>
+</ul>
+<h3>5. 전시와 초청 인사 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=755s">12:35</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=875s">14:35</a>)</h3>
+<ul>
+<li>케냐 사진가 Thandiwe Muriu의 사진전, 게임 전시, 조향사 Francis Kurkdjian의 향기 몰입형 전시, 증강현실 전시가 열립니다.</li>
+<li>배우 프랜 드레셔와 질리언 앤더슨, 게티의 CEO Katherine Fleming, Tamara Rojo가 참여합니다.</li>
+<li>가레스 사우스게이트 경은 소년과 젊은 남성이 사회에서 겪는 어려움을 이야기할 예정입니다.</li>
+</ul>
+<h3>6. 문화 리더의 이야기가 주는 것 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=879s">14:39</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=1156s">19:16</a>)</h3>
+<ul>
+<li>Gordiychuk은 바티스트가 방에 들어서자 격식 있던 분위기가 곧바로 풀렸다고 회상합니다.</li>
+<li>바티스트는 아이의 순수한 에너지와 선조의 지혜 양쪽에서 영감을 얻으려 합니다.</li>
+<li>Fowler는 문화 리더가 겪은 어려움과 조언은 다른 직업에도 적용된다며, 서두르지 않고 귀 기울이게 하는 점이 다보스에서 특히 값지다고 말합니다.</li>
+</ul>
+<h3>7. 바티스트: 음악과 연결 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=1157s">19:17</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=1576s">26:16</a>)</h3>
+<ul>
+<li>바티스트는 음악으로 공간의 분위기를 바꿀 수 있다고 말합니다. 권력이 모이는 곳에서도 사람들이 공통된 인간성을 깨닫게 할 수 있다는 것입니다.</li>
+<li>그는 다보스 공연에서 관객을 무대로 이끌었고, 베토벤 5번 교향곡을 아프리카 디아스포라, 콩고, 아바나의 음악과 엮은 편곡도 연주했습니다.</li>
+<li>음악은 의도를 전하고 그 씨앗이 생각과 행동으로 자라며, 먼 미래의 사람에게도 영향을 줄 수 있습니다.</li>
+<li>음악은 언어와 장벽을 넘어 마음에 말을 걸고, 정책 입안자와 기술자의 대화에서 '왜 이 일을 하는가'라는 의미를 만들어 줍니다.</li>
+</ul>
+<h3>8. 바티스트: 하나의 세계와 뿌리 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=1579s">26:19</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2043s">34:03</a>)</h3>
+<ul>
+<li>역사에는 예술과 창의성이 미래를 설계하는 논의로 다시 돌아오는 흐름이 있으며, 지금이 그런 시기라고 봅니다.</li>
+<li>그는 장르가 따로 떨어져 있지 않다고 말하며, 환경, 도시, 경제처럼 세상의 모든 것이 연결돼 있다고 덧붙입니다.</li>
+<li>뉴올리언스에서는 태어남과 죽음 같은 삶의 모든 순간에 음악이 있었고, 음악은 오락을 넘어 삶의 일부였습니다.</li>
+<li>전통은 공동체의 승리와 슬픔을 담은 기록입니다. 민권 운동의 음악처럼 기록해 두어야 그 시대를 느낄 수 있습니다.</li>
+</ul>
+<h3>9. 바티스트: 자기 자신으로 사는 것 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2043s">34:03</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2281s">38:01</a>)</h3>
+<ul>
+<li>비판을 받을 때도 자기 자신으로 살지 말지는 결국 선택의 문제이며, 그가 진실하게 살면 다른 사람도 그래도 된다고 느끼게 됩니다.</li>
+<li>젊은 세대에게는 자기 분야를 충분히 익히고, 조용한 시간에 내면의 목소리를 들으며, 소음을 끄고 신호에 집중하라고 권합니다.</li>
+</ul>
+<h3>10. 바티스트: AI와 음악 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2281s">38:01</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2734s">45:34</a>)</h3>
+<ul>
+<li>바티스트는 기술이 적이 아니며, 문제는 효율과 규모를 인간성 보존과 소외된 공동체의 성장보다 앞세우는 가치 체계라고 말합니다.</li>
+<li>가치가 바로 서면 깨끗한 물과 식량, 희귀병 치료에 기술을 쓰고 음악에서도 쓸모를 찾을 수 있습니다.</li>
+<li>그는 책임 있는 사람들이 기술로 해낼 일을 낙관하며, 인간이 주도하는 협업과 다양한 분야의 연합이 AI의 '헌법'에 가까운 원칙을 만들어야 한다고 말합니다.</li>
+<li>그가 다보스에서 가장 전하고 싶은 말은 인간의 영혼과 회복력이 지구에서 가장 큰 자원이라는 것입니다.</li>
+<li>앞으로 5년 이상 기술 혁명의 과제에 예술가이자 세계 시민으로서 어떻게 책임 있게 대응할지에 열정을 쏟겠다고 밝힙니다.</li>
+</ul>
+<h3>11. 마무리 (<a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2774s">46:14</a> ~ <a target="_blank" href="https://www.youtube.com/watch?v=SS1-WwSupHk&amp;t=2817s">46:57</a>)</h3>
+<ul>
+<li>이 편은 2027년 1월 연차총회를 앞두고 제작하는 '다보스로 가는 길' 시리즈의 하나입니다.</li>
+</ul>
+</article></details><!--e94f3ddfb25788caa1c3ff92a5a6233bab7d2aba--></div></main><button type="button" id="news" hidden></button><script src="pretendard.js"></script><script src="boards.js"></script></body></html>
